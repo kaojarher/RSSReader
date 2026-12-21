@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>X4 風格 RSS 閱讀器</title>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.4.18/dist/purify.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/rss-parser@3.13.0/dist/rss-parser.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<style>
+:root{--bg:#e9e9e4;--ink:#111;--fs:18px}
+body.inv{--bg:#111;--ink:#ddd}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:flex;justify-content:center;align-items:center;background:#555;font-family:"Noto Serif TC","Songti TC",serif}
+#dev{width:min(100vw,480px);height:min(100%,800px);display:flex;flex-direction:column;background:var(--bg);color:var(--ink);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header,#info,nav,#menu{display:flex;gap:6px;padding:6px 10px;align-items:center}
+header{border-bottom:2px solid}
+#menu{flex-wrap:wrap;border-bottom:1px solid}
+#menu[hidden]{display:none}
+#menu{max-height:40%;overflow:auto}
+#menu input[type=search]{flex:1;min-width:120px;font-size:16px;padding:5px}
+button,select,.btn{font:15px system-ui,sans-serif;background:var(--bg);color:var(--ink);border:1px solid;border-radius:3px;padding:6px 8px;cursor:pointer}
+header select{flex:1;min-width:0}
+#view{flex:1;overflow:hidden;margin:10px 18px;min-height:0}
+#flow{height:100%;column-gap:36px;column-fill:auto;font-size:var(--fs);line-height:var(--lh,1.7);overflow-wrap:anywhere}
+#flow h2{font-size:1.2em;line-height:1.4;margin:0 0 .5em}
+#flow img{display:block;max-width:100%;max-height:45vh;margin:8px auto;filter:grayscale(1) contrast(1.15);break-inside:avoid}
+#flow a{color:inherit}
+.row{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid;border-radius:0;padding:8px 4px;font:inherit;line-height:1.45;break-inside:avoid}
+.row span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.row small{font-size:.7em}
+.row.sel{background:var(--ink);color:var(--bg)}
+#info{justify-content:space-between;font:12px system-ui}
+nav{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid}
+nav button{padding:12px 0}
+</style>
+</head>
+<body>
+<div id="dev">
+<header><select id="feed" aria-label="新聞來源"></select><button id="toggle">選單</button></header>
+<div id="menu" hidden>
+ <select id="lang" aria-label="語言"><option value="zh-TW">繁中</option><option value="zh-CN">简中</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option></select>
+ <input type="search" id="q" placeholder="搜尋全文" aria-label="搜尋全文">
+ <select id="mode" aria-label="篩選"><option value="all">全部</option><option value="unread">未讀</option><option value="star">收藏（所有來源）</option></select>
+ <button id="allread">全部已讀</button><button id="lh">行距</button>
+ <button id="up">來源前移</button><button id="del">刪除來源</button><button id="opmlout">匯出 OPML</button>
+ <label class="btn">匯入 OPML<input type="file" id="opmlin" accept=".opml,.xml" hidden></label>
+ <button id="epub">匯出 EPUB</button>
+ <button id="small">A−</button><button id="big">A+</button><button id="inv">黑白反轉</button>
+ <button id="reload">重新整理</button><button id="add">新增來源</button><button id="star">收藏/取消</button><button id="txt">匯出 TXT</button>
+ <label class="btn">匯入 XML<input type="file" id="file" accept=".xml,.rss" hidden></label>
+</div>
+<div id="view"><div id="flow"></div></div>
+<div id="info"><span id="status" role="status"></span><span id="pos"></span></div>
+<nav><button id="back">返回</button><button id="ok">確認</button><button id="prev">◀ 上</button><button id="next">下 ▶</button></nav>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const load_ = (k,d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } };
+const save = (k,v) => { try { localStorage.setItem(k,JSON.stringify(v)) } catch {} };
+const feeds = load_("feeds", [
+  {name:"Trump’s Truth", url:"https://www.trumpstruth.org/feed", lang:"en"},
+  {name:"苦勞網", url:"https://www.coolloud.org.tw/rss.xml", lang:"zh-TW"}
+]);
+const read = new Set(load_("read",[])), stars = load_("stars",{}), tr = load_("tr",{});
+const nav_ = navigator.language.toLowerCase();
+let lang = load_("lang", nav_.startsWith("zh") ? (/cn|sg|hans/.test(nav_) ? "zh-CN" : "zh-TW") : ["ja","ko"].find(x => nav_.startsWith(x)) || "en");
+let fs = load_("fs",18), items = [], sel = 0, open = null, page = 0, original = false, loaded = 0, seq = 0;
+const pos = load_("pos",{});
+let lh = load_("lh",1.7), resume = 0, vis = [];
+const filter = () => {
+  const m = $("mode").value, q = $("q").value.trim().toLowerCase();
+  return (m === "star" ? Object.values(stars) : items).filter(i =>
+    (m !== "unread" || !read.has(i.id)) && (!q || (i.title + " " + i.text).toLowerCase().includes(q)));
+};
+const restore = () => { if (open && resume) page = Math.round(resume * pages()) };
+const cur = () => feeds[$("feed").value];
+const status = s => $("status").textContent = s;
+const h = (tag, text) => { const n = document.createElement(tag); if (text != null) n.textContent = text; return n };
+
+async function get(url){
+  const r = await fetch(url, {signal: AbortSignal.timeout(12000)});
+  if (!r.ok) throw 0;
+  return r.text();
+}
+// RSS／Atom 解析交給開源套件 rss-parser（MIT）
+const rss = new RSSParser({customFields: {item: [["media:content","media",{keepArray:true}], ["media:thumbnail","thumbs",{keepArray:true}]]}});
+async function parse(xml){
+  const feed = await rss.parseString(xml);
+  return feed.items.map(it => {
+    const link = it.link || "", raw = new DOMParser().parseFromString(it["content:encoded"] || it.content || it.summary || "", "text/html");
+    const box = h("div");
+    box.innerHTML = DOMPurify.sanitize((raw.querySelector(".field-name-body") || raw.body).innerHTML,
+      {FORBID_TAGS:["style","form"], FORBID_ATTR:["style","class","id","width","height","srcset"]});
+    box.querySelectorAll("a[href],img[src]").forEach(e => {
+      const a = e.tagName === "IMG" ? "src" : "href";
+      try { e.setAttribute(a, new URL(e.getAttribute(a), link).href) } catch {}
+      if (a === "href") { e.target = "_blank"; e.rel = "noopener" }
+    });
+    [...(it.thumbs || []), ...(it.media || []).flatMap(m => m["media:thumbnail"] || [])].forEach(m => { if (!/^https?:/.test(m.$?.url)) return; const i = h("img"); i.src = m.$.url; box.append(i) });
+    const c = box.cloneNode(true);
+    c.querySelectorAll("br,p,li,h2,h3,blockquote").forEach(e => e.after("\n"));
+    return {id: it.guid || it.id || link, link, title: (it.title || "（無標題）").replace(/\s+/g," "), date: it.pubDate ? new Date(it.pubDate).toLocaleString() : "",
+      html: box.innerHTML, text: c.textContent.replace(/\n\s*\n+/g,"\n").trim()};
+  });
+}
+async function refresh(){
+  const f = cur(), mine = ++seq, key = "xml:" + f.url;
+  items = []; open = null; sel = 0; status("讀取中…"); render();
+  const p = encodeURIComponent(f.url);
+  // GitHub Actions 預先抓好的同網站檔案
+  const local = f.file && "feeds/" + f.file;
+  for (const u of [...(local && location.protocol.startsWith("http") ? [local+"?t="+Date.now()] : []), ...(location.protocol.startsWith("http") ? ["/proxy?url="+p] : []), f.url, "https://api.allorigins.win/raw?url="+p, "https://api.codetabs.com/v1/proxy?quest="+p, "https://corsproxy.io/?url="+p]) {
+    try {
+      const xml = await get(u), list = await parse(xml);
+      if (mine !== seq) return;
+      items = list; loaded = Date.now(); save(key, xml); status("已更新"); return render();
+    } catch {}
+    if (mine !== seq) return;
+  }
+  const old = load_(key);
+  if (old) { const list = await parse(old); if (mine !== seq) return; items = list; status("離線快取") } else status("讀取失敗，請匯入 XML");
+  render();
+}
+
+function chunks(s, max){
+  const out = [];
+  while (s.length > max) {
+    let i = Math.max(...["\n","。",". "," "].map(x => s.lastIndexOf(x, max-1)));
+    i = i < max/3 ? max : i+1;
+    out.push(s.slice(0,i)); s = s.slice(i);
+  }
+  return out.concat(s);
+}
+async function translate(text, from = cur().lang){
+  if (from === lang) return text;
+  const to = lang, key = to + "|" + text;
+  if (tr[key]) return tr[key];
+  const zh = from.startsWith("zh");
+  const engines = [
+    [zh ? 500 : 1200, async t => JSON.parse(await get(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=${from}&tl=${to}&dt=t&q=${encodeURIComponent(t)}`))[0].map(x => x[0]).join("")],
+    [zh ? 150 : 450, async t => { const j = JSON.parse(await get(`https://api.mymemory.translated.net/get?langpair=${from}|${to}&q=${encodeURIComponent(t)}`)); if (+j.responseStatus !== 200) throw 0; return j.responseData.translatedText }]
+  ];
+  for (const [max, run] of engines) {
+    try {
+      let out = "";
+      for (const c of chunks(text,max)) out += await run(c) + (c.endsWith("\n") ? "\n" : "");
+      tr[key] = out;
+      save("tr", Object.fromEntries(Object.entries(tr).slice(-150)));
+      return out;
+    } catch {}
+  }
+  status("翻譯失敗，顯示原文");
+  return null;
+}
+
+const step = () => $("view").clientWidth + 36;
+const pages = () => Math.max(1, Math.round(($("flow").scrollWidth + 36) / step()));
+function turn(){
+  page = Math.max(0, Math.min(page, pages()-1));
+  $("flow").style.transform = `translateX(${-page*step()}px)`;
+  $("pos").textContent = open ? `${page+1} / ${pages()} 頁` : vis.length ? `${sel+1} / ${vis.length} 則` : "";
+}
+const perPage = () => Math.max(1, Math.floor($("view").clientHeight / (fs*4.2)));
+
+function render(){
+  const flow = $("flow"), from = open?.lang || cur().lang, need = from !== lang;
+  document.documentElement.style.setProperty("--lh", lh);
+  document.documentElement.style.setProperty("--fs", fs+"px");
+  flow.style.columnWidth = $("view").clientWidth + "px";
+  flow.style.transform = "";
+  flow.replaceChildren();
+  if (!open) {
+    page = 0;
+    vis = filter(); sel = Math.max(0, Math.min(sel, vis.length-1));
+    if (!vis.length && items.length) flow.append(h("p","沒有符合的文章"));
+    const n = perPage(), start = Math.floor(sel/n)*n;
+    vis.slice(start, start+n).forEach((it,k) => {
+      const i = start+k, b = h("button"), t = h("span", it.title);
+      b.className = "row" + (i === sel ? " sel" : "");
+      b.append(t, h("small", `${read.has(it.id) ? "已讀" : "● 未讀"}　${stars[it.id] ? "★　" : ""}${it.date}`));
+      b.onclick = () => { sel = i; show() };
+      flow.append(b);
+      const src = it.lang || cur().lang;
+      if (src !== lang) translate(it.title.slice(0,120), src).then(x => { if (x) t.textContent = x });
+    });
+    return turn();
+  }
+  const it = open, title = h("h2", it.title), body = h("div");
+  body.innerHTML = DOMPurify.sanitize(it.html || "", {ADD_ATTR:["target"]});
+  if (!it.html) body.textContent = it.text;
+  flow.append(title, h("p", it.date), body);
+  const a = h("a","來源頁面"); a.href = /^https?:/.test(it.link) ? it.link : "#"; a.target = "_blank"; a.rel = "noopener";
+  flow.append(a);
+  flow.querySelectorAll("img").forEach(i => i.onload = i.onerror = () => { restore(); turn() });
+  restore(); turn();
+  if (need && !original) {
+    status("翻譯中…");
+    Promise.all([translate(it.title, from), it.text ? translate(it.text, from) : ""]).then(([t,x]) => {
+      if (open !== it || original || !body.isConnected || x === null) return;
+      if (t) title.textContent = t;
+      const imgs = [...body.querySelectorAll("img")];
+      body.replaceChildren(...x.split("\n").filter(Boolean).map(s => h("p",s)), ...imgs);
+      status("機器翻譯（按確認看原文）"); restore(); turn();
+    });
+  }
+}
+function show(){ open = vis[sel]; resume = pos[open.id] || 0; page = 0; original = false; read.add(open.id); save("read",[...read].slice(-500)); status(""); render() }
+function move(d){
+  if (open) { page += d; turn(); resume = page/pages(); pos[open.id] = resume; return save("pos", Object.fromEntries(Object.entries(pos).slice(-300))) }
+  sel = Math.max(0, Math.min(sel+d, vis.length-1)); render();
+}
+$("prev").onclick = () => move(-1);
+$("next").onclick = () => move(1);
+$("back").onclick = () => { open = null; status(""); render() };
+$("ok").onclick = () => { if (open) { original = !original; page = 0; status(original ? "原文" : ""); render() } else if (vis[sel]) show() };
+$("toggle").onclick = () => { $("menu").hidden = !$("menu").hidden; render() };
+$("lang").onchange = () => { lang = $("lang").value; save("lang",lang); render() };
+const size = d => { fs = Math.max(14, Math.min(28, fs+d)); save("fs",fs); page = 0; render() };
+$("small").onclick = () => size(-2);
+$("big").onclick = () => size(2);
+$("inv").onclick = () => save("inv", document.body.classList.toggle("inv"));
+$("reload").onclick = refresh;
+$("feed").onchange = refresh;
+function options(){ $("feed").replaceChildren(...feeds.map((f,i) => new Option(f.name,i))) }
+$("add").onclick = () => {
+  const url = prompt("RSS 網址（https）");
+  if (!url || !/^https:\/\//.test(url)) return;
+  const l = prompt("內容語言代碼（例如 en、zh-TW、ja）","en") || "en";
+  feeds.push({name: new URL(url).hostname, url, lang: l}); save("feeds",feeds); options(); $("feed").value = feeds.length-1; refresh();
+};
+$("star").onclick = () => {
+  const it = open || vis[sel]; if (!it) return;
+  stars[it.id] ? delete stars[it.id] : stars[it.id] = {...it, lang: it.lang || cur().lang};
+  save("stars",stars); status(stars[it.id] ? "已收藏" : "已取消收藏"); if (!open) render();
+};
+// 匯出給 X4 讀的 TXT：文章頁匯出該篇，清單頁匯出收藏
+$("txt").onclick = () => {
+  const list = open ? [open] : Object.values(stars);
+  if (!list.length) return status("請先收藏或開啟文章");
+  const a = h("a");
+  a.href = URL.createObjectURL(new Blob([list.map(i => `${i.title}\n\n${i.text}\n\n${i.link}`).join("\n\n----\n\n")], {type:"text/plain;charset=utf-8"}));
+  a.download = "rss-x4.txt"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+$("file").onchange = async e => {
+  try { const xml = await e.target.files[0].text(), list = await parse(xml); seq++; items = list; open = null; sel = 0; save("xml:"+cur().url, xml); status("已匯入"); render() }
+  catch { status("無效的 RSS 檔") }
+};
+addEventListener("keydown", e => {
+  const id = {ArrowLeft:"prev", ArrowUp:"prev", ArrowRight:"next", ArrowDown:"next", Escape:"back", Enter:"ok"}[e.key];
+  if (id && !e.target.closest("input,select,button,a")) $(id).click();
+});
+let x0 = 0;
+$("view").ontouchstart = e => x0 = e.touches[0].clientX;
+$("view").ontouchend = e => {
+  const d = e.changedTouches[0].clientX - x0;
+  if (Math.abs(d) > 50) { if (open) move(d < 0 ? 1 : -1); else move((d < 0 ? 1 : -1) * perPage()) }
+};
+addEventListener("resize", render);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && !open && Date.now()-loaded > 9e5) refresh() });
+document.body.classList.toggle("inv", load_("inv",false));
+$("q").oninput = $("mode").onchange = () => { open = null; sel = 0; render() };
+$("allread").onclick = () => { items.forEach(i => read.add(i.id)); save("read",[...read].slice(-500)); open = null; render(); status("已全部標為已讀") };
+$("lh").onclick = () => { lh = lh >= 2 ? 1.4 : +(lh+0.3).toFixed(1); save("lh",lh); render() };
+const reselect = i => { save("feeds",feeds); options(); $("feed").value = i; refresh() };
+$("up").onclick = () => { const i = +$("feed").value; if (!i) return; [feeds[i-1],feeds[i]] = [feeds[i],feeds[i-1]]; reselect(i-1) };
+$("del").onclick = () => { if (feeds.length < 2 || !confirm(`刪除「${cur().name}」？`)) return; feeds.splice(+$("feed").value,1); reselect(0) };
+const esc = t => String(t).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,"").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function download(blob, name){ const a = h("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000) }
+$("opmlout").onclick = () => download(new Blob([`<?xml version="1.0" encoding="UTF-8"?><opml version="2.0"><head><title>RSS</title></head><body>${feeds.map(f => `<outline type="rss" text="${esc(f.name)}" xmlUrl="${esc(f.url)}" language="${esc(f.lang)}"/>`).join("")}</body></opml>`]), "feeds.opml");
+$("opmlin").onchange = async e => {
+  const d = new DOMParser().parseFromString(await e.target.files[0].text(), "text/xml"); let n = 0;
+  d.querySelectorAll("outline[xmlUrl]").forEach(o => {
+    const url = o.getAttribute("xmlUrl");
+    if (!/^https:\/\//.test(url) || feeds.some(f => f.url === url)) return;
+    feeds.push({url, name: o.getAttribute("text") || new URL(url).hostname, lang: o.getAttribute("language") || "en"}); n++;
+  });
+  e.target.value = ""; save("feeds",feeds); const i = $("feed").value; options(); $("feed").value = i; status(`已匯入 ${n} 個來源`);
+};
+// EPUB：文章頁匯出該篇，清單頁匯出目前篩選結果（最多 50 篇）；有譯文快取就用譯文
+$("epub").onclick = async () => {
+  const list = (open ? [open] : filter()).slice(0,50);
+  if (!list.length) return status("沒有可匯出的文章");
+  const zip = new JSZip(), xml = '<?xml version="1.0" encoding="UTF-8"?>';
+  zip.file("mimetype","application/epub+zip",{compression:"STORE"});
+  zip.file("META-INF/container.xml", `${xml}<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="book.opf" media-type="application/oebps-package+xml"/></rootfiles></container>`);
+  list.forEach((it,i) => {
+    const title = tr[lang+"|"+it.title] || it.title, text = (!original && tr[lang+"|"+it.text]) || it.text;
+    zip.file(`c${i}.xhtml`, `${xml}<html xmlns="http://www.w3.org/1999/xhtml"><head><title>${esc(title)}</title></head><body><h2>${esc(title)}</h2>${text.split("\n").map(p => `<p>${esc(p)}</p>`).join("")}<p>${esc(it.link)}</p></body></html>`);
+  });
+  const id = "rss-" + Date.now(), name = `RSS ${new Date().toISOString().slice(0,10)}`;
+  zip.file("book.opf", `${xml}<package xmlns="http://www.idpf.org/2007/opf" version="2.0" unique-identifier="id"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="id">${id}</dc:identifier><dc:title>${name}</dc:title><dc:language>${lang}</dc:language></metadata><manifest><item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml"/>${list.map((_,i) => `<item id="c${i}" href="c${i}.xhtml" media-type="application/xhtml+xml"/>`).join("")}</manifest><spine toc="ncx">${list.map((_,i) => `<itemref idref="c${i}"/>`).join("")}</spine></package>`);
+  zip.file("toc.ncx", `${xml}<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1"><head><meta name="dtb:uid" content="${id}"/></head><docTitle><text>${name}</text></docTitle><navMap>${list.map((it,i) => `<navPoint id="n${i}" playOrder="${i+1}"><navLabel><text>${esc(tr[lang+"|"+it.title] || it.title)}</text></navLabel><content src="c${i}.xhtml"/></navPoint>`).join("")}</navMap></ncx>`);
+  download(await zip.generateAsync({type:"blob", mimeType:"application/epub+zip"}), "rss-x4.epub");
+};
+// feeds.json 是來源總清單，同網址的舊設定以它為準
+(async () => {
+  try {
+    for (const f of JSON.parse(await get("feeds.json?t="+Date.now()))) {
+      const mine = feeds.find(x => x.url === f.url);
+      mine ? Object.assign(mine, f) : feeds.push(f);
+    }
+    save("feeds", feeds);
+  } catch {}
+  options(); $("lang").value = lang; refresh();
+})();
+</script>
+</body>
+</html>

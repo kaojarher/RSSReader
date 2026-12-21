@@ -109,7 +109,9 @@ async function refresh(){
   const f = cur(), mine = ++seq, key = "xml:" + f.url;
   items = []; open = null; sel = 0; status("讀取中…"); render();
   const p = encodeURIComponent(f.url);
-  for (const u of [...(location.protocol.startsWith("http") ? ["/proxy?url="+p] : []), f.url, "https://api.allorigins.win/raw?url="+p, "https://api.codetabs.com/v1/proxy?quest="+p, "https://corsproxy.io/?url="+p]) {
+  // GitHub Actions 預先抓好的同網站檔案
+  const local = f.file && "feeds/" + f.file;
+  for (const u of [...(local && location.protocol.startsWith("http") ? [local+"?t="+Date.now()] : []), ...(location.protocol.startsWith("http") ? ["/proxy?url="+p] : []), f.url, "https://api.allorigins.win/raw?url="+p, "https://api.codetabs.com/v1/proxy?quest="+p, "https://corsproxy.io/?url="+p]) {
     try {
       const xml = await get(u), list = await parse(xml);
       if (mine !== seq) return;
@@ -292,7 +294,17 @@ $("epub").onclick = async () => {
   zip.file("toc.ncx", `${xml}<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1"><head><meta name="dtb:uid" content="${id}"/></head><docTitle><text>${name}</text></docTitle><navMap>${list.map((it,i) => `<navPoint id="n${i}" playOrder="${i+1}"><navLabel><text>${esc(tr[lang+"|"+it.title] || it.title)}</text></navLabel><content src="c${i}.xhtml"/></navPoint>`).join("")}</navMap></ncx>`);
   download(await zip.generateAsync({type:"blob", mimeType:"application/epub+zip"}), "rss-x4.epub");
 };
-options(); $("lang").value = lang; refresh();
+// feeds.json 是來源總清單，同網址的舊設定以它為準
+(async () => {
+  try {
+    for (const f of JSON.parse(await get("feeds.json?t="+Date.now()))) {
+      const mine = feeds.find(x => x.url === f.url);
+      mine ? Object.assign(mine, f) : feeds.push(f);
+    }
+    save("feeds", feeds);
+  } catch {}
+  options(); $("lang").value = lang; refresh();
+})();
 </script>
 </body>
 </html>

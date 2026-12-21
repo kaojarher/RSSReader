@@ -1,0 +1,5 @@
+[
+  {"name": "Trump’s Truth", "url": "https://www.trumpstruth.org/feed", "lang": "en", "file": "trump.xml"},
+  {"name": "苦勞網", "url": "https://www.coolloud.org.tw/rss.xml", "lang": "zh-TW", "file": "coolloud.xml"},
+  {"name": "公視新聞", "url": "https://news.pts.org.tw/xml/newsfeed.xml", "lang": "zh-TW", "file": "pts.xml"}
+]
