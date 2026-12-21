@@ -106,7 +106,7 @@ const h = (tag, text) => {
 };
 async function get(url) {
   const r = await fetch(url, { signal: AbortSignal.timeout(12e3) });
-  if (!r.ok) throw 0;
+  if (!r.ok) throw new Error("HTTP " + r.status);
   return r.text();
 }
 const rss = new RSSParser({ customFields: { item: [["media:content", "media", { keepArray: true }], ["media:thumbnail", "thumbs", { keepArray: true }]] } });
@@ -172,13 +172,19 @@ async function refresh() {
     }
     if (mine !== seq) return;
   }
+  let why = "";
+  if (local) {
+    try { await parse(await get(local + "?t=" + Date.now())) } catch (e) { why = "網頁讀取：" + e.message }
+    try { const st = JSON.parse(await get("feeds/status.json?t=" + Date.now()))[f.file]; if (st) why = (st.ok ? why : "抓取：" + st.msg) } catch (e) {}
+  }
+  if (mine !== seq) return;
   const old = load_(key);
   if (old) {
     const list = await parse(old);
     if (mine !== seq) return;
     items = list;
-    status("離線快取");
-  } else status("讀取失敗，請匯入 XML");
+    status("離線快取。" + why.slice(0,80));
+  } else status("讀取失敗。" + why.slice(0,120));
   render();
 }
 function chunks(s, max) {
