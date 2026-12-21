@@ -1,5 +1,7 @@
 [
   {"name": "Trump’s Truth", "url": "https://www.trumpstruth.org/feed", "lang": "en", "file": "trump.xml"},
   {"name": "苦勞網", "url": "https://www.coolloud.org.tw/rss.xml", "lang": "zh-TW", "file": "coolloud.xml"},
-  {"name": "公視新聞", "url": "https://news.pts.org.tw/xml/newsfeed.xml", "lang": "zh-TW", "file": "pts.xml"}
+  {"name": "公視新聞", "url": "https://news.pts.org.tw/xml/newsfeed.xml", "lang": "zh-TW", "file": "pts.xml"},
+  {"name": "報導者", "url": "https://www.twreporter.org/a/rss2.xml", "lang": "zh-TW", "file": "twreporter.xml"},
+  {"name": "上下游新聞市集", "url": "https://www.newsmarket.com.tw/feed/atom/", "lang": "zh-TW", "file": "newsmarket.xml"}
 ]
