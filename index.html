@@ -50,6 +50,7 @@ nav button{padding:12px 0}
  <button id="small">A−</button><button id="big">A+</button><button id="inv">黑白反轉</button>
  <button id="reload">重新整理</button><button id="add">新增來源</button><button id="star">收藏/取消</button><button id="txt">匯出 TXT</button>
  <label class="btn">匯入 XML<input type="file" id="file" accept=".xml,.rss" hidden></label>
+ <span>小說書架：</span><a class="btn" href="https://zh.wikisource.org/" target="_blank" rel="noopener">維基文庫</a><a class="btn" href="https://www.gutenberg.org/" target="_blank" rel="noopener">古騰堡計畫</a><a class="btn" href="https://www.popo.tw/" target="_blank" rel="noopener">POPO原創</a><a class="btn" href="https://www.kadokado.com.tw/" target="_blank" rel="noopener">KadoKado</a><a class="btn" href="https://www.mirrorfiction.com/" target="_blank" rel="noopener">鏡文學</a>
 </div>
 <div id="view"><div id="flow"></div></div>
 <div id="info"><span id="status" role="status"></span><span id="pos"></span></div>
@@ -99,6 +100,7 @@ async function parse(xml){
       if (a === "href") { e.target = "_blank"; e.rel = "noopener" }
     });
     [...(it.thumbs || []), ...(it.media || []).flatMap(m => m["media:thumbnail"] || [])].forEach(m => { if (!/^https?:/.test(m.$?.url)) return; const i = h("img"); i.src = m.$.url; box.append(i) });
+    if (cur().titleOnly) box.textContent = "資料來源：中央氣象署。詳細內容請點「來源頁面」。";
     const c = box.cloneNode(true);
     c.querySelectorAll("br,p,li,h2,h3,blockquote").forEach(e => e.after("\n"));
     return {id: it.guid || it.id || link, link, title: (it.title || "（無標題）").replace(/\s+/g," "), date: it.pubDate ? new Date(it.pubDate).toLocaleString() : "",
