@@ -46,6 +46,15 @@ nav button{padding:12px 0}
 #view{cursor:pointer}
 #flow canvas{display:block;margin:auto;filter:grayscale(1)}
 #dev.full>header,#dev.full>#menu,#dev.full>#info,#dev.full>nav{display:none}
+#flow.list{display:grid;align-content:start;column-gap:24px}
+#flow.list>p{grid-column:1/-1}
+@media (min-width:700px){
+  #dev{width:100%;height:100%}
+  #view{margin:16px 4vw}
+  header select{flex:0 1 320px}
+  header{justify-content:flex-end}
+  header select{margin-right:auto}
+}
 </style>
 </head>
 <body>
@@ -228,18 +237,23 @@ async function translate(text, from = cur().lang) {
   return null;
 }
 const step = () => $("view").clientWidth + 36;
-const pages = () => Math.max(1, Math.round(($("flow").scrollWidth + 36) / step()));
+const pages = () => Math.max(1, Math.ceil(($("flow").scrollWidth + 36) / step() - 0.05));
 function turn() {
   page = Math.max(0, Math.min(page, pages() - 1));
   $("flow").style.transform = `translateX(${-page * step()}px)`;
   $("pos").textContent = open ? `${page + 1} / ${pages()} 頁` : vis.length ? `${sel + 1} / ${vis.length} 則` : "";
 }
-const perPage = () => Math.max(1, Math.floor($("view").clientHeight / (fs * 4.2)));
+// 寬螢幕：清單 2～3 欄，內文雙欄；手機維持單欄
+const listCols = () => { const w = $("view").clientWidth; return w >= 1100 ? 3 : w >= 640 ? 2 : 1 };
+const perPage = () => Math.max(1, Math.floor($("view").clientHeight / (fs * 4.2))) * listCols();
 function render() {
   const flow = $("flow"), from = (open == null ? void 0 : open.lang) || cur().lang, need = from !== lang;
   document.documentElement.style.setProperty("--lh", lh);
   document.documentElement.style.setProperty("--fs", fs + "px");
-  flow.style.columnWidth = $("view").clientWidth + "px";
+  const w = $("view").clientWidth, cols = open && !open.pdf && w >= 900 ? 2 : 1;
+  flow.style.columnWidth = (w - 36 * (cols - 1)) / cols + "px";
+  flow.classList.toggle("list", !open);
+  flow.style.gridTemplateColumns = "repeat(" + listCols() + ",minmax(0,1fr))";
   flow.style.transform = "";
   flow.replaceChildren();
   if (!open) {
