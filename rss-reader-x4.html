@@ -59,12 +59,13 @@ nav button{padding:12px 0}
 </head>
 <body>
 <div id="dev">
-<header><select id="feed" aria-label="新聞來源"></select><label class="btn">開啟電子書<input type="file" id="book" accept=".epub,.txt,.pdf,.pptx,application/epub+zip,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.presentationml.presentation" hidden></label><button id="toggle">選單</button><small style="font:11px system-ui">v12-21B</small></header>
+<header><select id="feed" aria-label="新聞來源"></select><label class="btn">開啟電子書<input type="file" id="book" accept=".epub,.txt,.pdf,.pptx,application/epub+zip,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.presentationml.presentation" hidden></label><button id="toggle">選單</button><small style="font:11px system-ui">v12-21C</small></header>
 <div id="menu" hidden>
  <select id="lang" aria-label="語言"><option value="zh-TW">繁中</option><option value="zh-CN">简中</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option></select>
  <input type="search" id="q" placeholder="搜尋全文" aria-label="搜尋全文">
  <select id="mode" aria-label="篩選"><option value="all">全部</option><option value="book">電子書</option><option value="unread">未讀</option><option value="star">收藏（所有來源）</option></select>
  <button id="allread">全部已讀</button><button id="lh">行距</button>
+ <select id="enc" aria-label="文字檔編碼"><option value="auto">編碼：自動</option><option value="utf-8">UTF-8</option><option value="big5">Big5 繁中</option><option value="gb18030">GBK 簡中</option><option value="shift_jis">Shift-JIS 日文</option><option value="euc-kr">EUC-KR 韓文</option><option value="utf-16le">UTF-16</option></select>
  <select id="font" aria-label="字體"><option value="serif">明體</option><option value="sans">黑體</option><option value="kai">楷體</option><option value="round">圓體</option><option value="mono">等寬</option></select>
  <button id="up">來源前移</button><button id="del">刪除來源</button><button id="opmlout">匯出 OPML</button>
  <label class="btn">匯入 OPML<input type="file" id="opmlin" accept=".opml,.xml" hidden></label>
@@ -371,11 +372,46 @@ async function readEpub(buf, name){
   }
   return out;
 }
-function readTxt(buf, name){
+// ── TXT 編碼偵測：BOM → UTF-8 → 以常用字／假名／韓文評分 Big5、GBK、Shift-JIS、EUC-KR ──
+let encKey = "auto", lastTxt = null, encUsed = "";
+const COMMON = "的一是不了在人有我他這这中大來来上們们為为個个時时會会說说到要也你對对生能而子那得於于後后可以國国下地出就年道所與与";
+function scoreText(t){
+  const n = Math.min(t.length, 20000);
+  let hits = 0, kana = 0, hangul = 0, bad = 0, cjk = 0;
+  for (let i = 0; i < n; i++) {
+    const c = t.charAt(i), code = t.charCodeAt(i);
+    if (code >= 0x3000) cjk++;
+    if (COMMON.indexOf(c) >= 0) hits++;
+    else if (code >= 0x3040 && code <= 0x30ff) kana++;
+    else if (code >= 0xac00 && code <= 0xd7af) hangul++;
+    else if (code === 0xfffd || (code >= 0xe000 && code <= 0xf8ff)) bad++;
+  }
+  // 假名或韓文要占大多數才算數，避免中文位元組被誤解成韓文字
+  return hits + (cjk && kana / cjk > 0.2 ? kana * 2 : 0) + (cjk && hangul / cjk > 0.6 ? hangul * 2 : 0) - bad * 20;
+}
+function decodeText(buf){
   const b = new Uint8Array(buf);
-  let text;
-  if (b[0] === 255 && b[1] === 254) text = new TextDecoder("utf-16le").decode(buf);
-  else try { text = new TextDecoder("utf-8", {fatal:true}).decode(buf) } catch (e) { text = new TextDecoder("big5").decode(buf) }
+  const dec = (label, fatal) => new TextDecoder(label, {fatal: !!fatal}).decode(buf);
+  const use = label => { encUsed = label; return dec(label) };
+  if (encKey !== "auto") return use(encKey);
+  if (b[0] === 0xEF && b[1] === 0xBB && b[2] === 0xBF) return use("utf-8");
+  if (b[0] === 0xFF && b[1] === 0xFE) return use("utf-16le");
+  if (b[0] === 0xFE && b[1] === 0xFF) return use("utf-16be");
+  try { const t = dec("utf-8", true); encUsed = "utf-8"; return t } catch (e) {}
+  let zeros = 0;
+  const n = Math.min(b.length, 2000);
+  for (let i = 0; i < n; i++) if (!b[i]) zeros++;
+  if (zeros > n * 0.3) return use(b[1] === 0 ? "utf-16le" : "utf-16be");
+  let best = "big5", top = -Infinity, text = "";
+  ["big5", "gb18030", "shift_jis", "euc-kr"].forEach(label => {
+    try { const t = dec(label), sc = scoreText(t); if (sc > top) { top = sc; best = label; text = t } } catch (e) {}
+  });
+  encUsed = best;
+  return text || use("big5");
+}
+function readTxt(buf, name){
+  lastTxt = {buf, name};
+  const text = decodeText(buf);
   const parts = [];
   let part = "";
   text.split(/\r?\n/).forEach(line => {
@@ -481,7 +517,7 @@ async function openBook(buf, name){
   book = list; open = null; sel = 0; $("q").value = ""; $("mode").value = "book";
   const last = load_("last:" + name, 0);
   if (book[last]) sel = last;
-  render(); status(name);
+  render(); status(name + (/\.txt$/i.test(name) ? "（編碼：" + encUsed + "）" : ""));
 }
 $("book").onchange = async e => {
   const file = e.target.files[0];
@@ -637,6 +673,11 @@ const applyFont = () => document.documentElement.style.setProperty("--ff", FONTS
 applyFont();
 $("font").value = fontKey;
 $("font").onchange = () => { fontKey = $("font").value; save("font", fontKey); applyFont(); page = 0; render() };
+$("enc").onchange = () => {
+  encKey = $("enc").value;
+  if (lastTxt) openBook(lastTxt.buf, lastTxt.name).catch(e => status("無法開啟：" + e.message));
+  else status("下次開啟文字檔時套用");
+};
 const reselect = (i) => {
   save("feeds", feeds);
   options();
