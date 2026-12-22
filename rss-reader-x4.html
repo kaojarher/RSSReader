@@ -31,7 +31,7 @@ header{border-bottom:2px solid}
 button,select,.btn{font:15px system-ui,sans-serif;background:var(--bg);color:var(--ink);border:1px solid;border-radius:3px;padding:6px 8px;cursor:pointer}
 header select{flex:1;min-width:0}
 #view{flex:1;overflow:hidden;margin:10px 18px;min-height:0}
-#flow{height:100%;column-gap:36px;column-fill:auto;font-size:var(--fs);line-height:var(--lh,1.7);overflow-wrap:anywhere}
+#flow{height:100%;column-gap:36px;column-fill:auto;font-family:var(--ff,inherit);font-size:var(--fs);line-height:var(--lh,1.7);overflow-wrap:anywhere}
 #flow h2{font-size:1.2em;line-height:1.4;margin:0 0 .5em}
 #flow img{display:block;max-width:100%;max-height:45vh;margin:8px auto;filter:grayscale(1) contrast(1.15);break-inside:avoid}
 #flow a{color:inherit}
@@ -59,12 +59,13 @@ nav button{padding:12px 0}
 </head>
 <body>
 <div id="dev">
-<header><select id="feed" aria-label="新聞來源"></select><label class="btn">開啟電子書<input type="file" id="book" accept=".epub,.txt,.pdf,.pptx,application/epub+zip,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.presentationml.presentation" hidden></label><button id="toggle">選單</button><small style="font:11px system-ui">v12-21A</small></header>
+<header><select id="feed" aria-label="新聞來源"></select><label class="btn">開啟電子書<input type="file" id="book" accept=".epub,.txt,.pdf,.pptx,application/epub+zip,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.presentationml.presentation" hidden></label><button id="toggle">選單</button><small style="font:11px system-ui">v12-21B</small></header>
 <div id="menu" hidden>
  <select id="lang" aria-label="語言"><option value="zh-TW">繁中</option><option value="zh-CN">简中</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option></select>
  <input type="search" id="q" placeholder="搜尋全文" aria-label="搜尋全文">
  <select id="mode" aria-label="篩選"><option value="all">全部</option><option value="book">電子書</option><option value="unread">未讀</option><option value="star">收藏（所有來源）</option></select>
  <button id="allread">全部已讀</button><button id="lh">行距</button>
+ <select id="font" aria-label="字體"><option value="serif">明體</option><option value="sans">黑體</option><option value="kai">楷體</option><option value="round">圓體</option><option value="mono">等寬</option></select>
  <button id="up">來源前移</button><button id="del">刪除來源</button><button id="opmlout">匯出 OPML</button>
  <label class="btn">匯入 OPML<input type="file" id="opmlin" accept=".opml,.xml" hidden></label>
  <button id="epub">匯出 EPUB</button>
@@ -622,6 +623,20 @@ $("lh").onclick = () => {
   save("lh", lh);
   render();
 };
+// 字體：使用裝置內建字型，依序嘗試 iOS、Windows、Android 常見的中文字體
+const FONTS = {
+  serif: '"Noto Serif TC","Songti TC","PMingLiU","MingLiU",serif',
+  sans: '"PingFang TC","Heiti TC","Microsoft JhengHei","Noto Sans TC",sans-serif',
+  kai: '"Kaiti TC","BiauKai","DFKai-SB","KaiTi",serif',
+  round: '"Yuanti TC","Hiragino Maru Gothic ProN","Microsoft JhengHei UI","Noto Sans TC",sans-serif',
+  mono: '"Menlo","Consolas","Noto Sans Mono CJK TC",monospace'
+};
+let fontKey = load_("font", "serif");
+if (!FONTS[fontKey]) fontKey = "serif";
+const applyFont = () => document.documentElement.style.setProperty("--ff", FONTS[fontKey]);
+applyFont();
+$("font").value = fontKey;
+$("font").onchange = () => { fontKey = $("font").value; save("font", fontKey); applyFont(); page = 0; render() };
 const reselect = (i) => {
   save("feeds", feeds);
   options();
