@@ -4560,7 +4560,7 @@ window['encoding-indexes']=module.exports['encoding-indexes']||window['encoding-
 })();}
 </script>
 <script>
-function _callSpread(a,e,l){return a.apply(e,l);}function _createForOfIteratorHelper(e,t){var _n1="undefined"!=typeof Symbol&&e[Symbol.iterator]||e["@@iterator"];if(!_n1){if(Array.isArray(e)||(_n1=_unsupportedIterableToArray(e))||t&&e&&"number"==typeof e.length){_n1&&(e=_n1);var o=0,F=function F(){};return{s:F,n:function n(){return o>=e.length?{done:!0}:{done:!1,value:e[o++]};},e:function e(r){throw r;},f:F};}throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");}var a,i,u=!0;return{s:function s(){_n1=_n1.call(e);},n:function n(){u=!0;var r=_n1.next();return r.done?{done:!0}:{value:r.value,done:u=!1};},e:function e(r){a=!0,i=r;},f:function f(){try{if(!u){var r=_n1.return;if(null!=r&&(r=r.call(_n1),Object(r)!==r))throw TypeError("iterator result is not an object");}}finally{if(a)throw i;}}};}function _construct(e,o,p){if(_isNativeReflectConstruct())return Reflect.construct.apply(null,arguments);var n=[null];n.push.apply(n,o);var l=new(e.bind.apply(e,n))();return p&&_setPrototypeOf(l,p.prototype),l;}function _setPrototypeOf(t,e){return _setPrototypeOf=Object.setPrototypeOf?Object.setPrototypeOf.bind():function(t,e){return t.__proto__=e,t;},_setPrototypeOf(t,e);}function _isNativeReflectConstruct(){try{var t=!Boolean.prototype.valueOf.call(Reflect.construct(Boolean,[],function(){}));}catch(t){}return(_isNativeReflectConstruct=function _isNativeReflectConstruct(){return!!t;})();}function _toConsumableArray(t){var m=_iterableToArray(t);return m===t?_arrayLikeToArray(t):m||_unsupportedIterableToArray(t)||_nonIterableSpread();}function _nonIterableSpread(){throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");}function _unsupportedIterableToArray(t,e){if(t){if("string"==typeof t)return _arrayLikeToArray(t,e);var o={}.toString.call(t).slice(8,-1);return"Object"===o&&t.constructor&&(o=t.constructor.name),"Map"===o||"Set"===o?Array.from(t):"Arguments"===o||/^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(o)?_arrayLikeToArray(t,e):void 0;}}function _iterableToArray(r){var e="undefined"!=typeof Symbol&&r[Symbol.iterator]||r["@@iterator"];if(Array.isArray(r)&&(null==e||e===("undefined"!=typeof Symbol&&[][Symbol.iterator])||e===[]["@@iterator"]))return r;if(null!=e){for(var t,o=[],a=e.call(r);!(t=a.next()).done;)o.push(t.value);return o;}}function _arrayLikeToArray(r,a){(null==a||a>r.length)&&(a=r.length);for(var e=0,n=Array(a);e<a;e++)n[e]=r[e];return n;}/*! @license DOMPurify 3.4.18 | (c) Cure53 and other contributors | Released under the Apache license 2.0 and Mozilla Public License 2.0 | github.com/cure53/DOMPurify/blob/3.4.18/LICENSE */(function(e,t){typeof exports=="object"&&typeof module<"u"?module.exports=t():typeof define=="function"&&define.amd?define([],t):(e=typeof globalThis<"u"?globalThis:e||self,e.DOMPurify=t());})(this,function(){"use strict";function e(e,t){this.v=e,this.k=t;}function t(e,t){(t==null||t>e.length)&&(t=e.length);for(var n=0,r=Array(t);n<t;n++)r[n]=e[n];return r;}function n(e){if(Array.isArray(e))return e;}function r(e,t){var n=e==null?null:typeof Symbol<"u"&&e[Symbol.iterator]||e["@@iterator"];if(n!=null){var r,i,a,o,s=[],c=!0,l=!1;try{if(a=(n=n.call(e)).next,t===0){if(Object(n)!==n)return;c=!1;}else for(;!(c=(r=a.call(n)).done)&&(s.push(r.value),s.length!==t);c=!0);}catch(e){l=!0,i=e;}finally{try{if(!c&&n.return!=null&&(o=n.return(),Object(o)!==o))return;}finally{if(l)throw i;}}return s;}}function i(){throw TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");}function a(e,t){return n(e)||r(e,t)||o(e,t)||i();}function o(e,n){if(e){if(typeof e=="string")return t(e,n);var r={}.toString.call(e).slice(8,-1);return r==="Object"&&e.constructor&&(r=e.constructor.name),r==="Map"||r==="Set"?Array.from(e):r==="Arguments"||/^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(r)?t(e,n):void 0;}}function s(t){var n,r;function i(n,r){try{var o=t[n](r),s=o.value,c=s instanceof e;Promise.resolve(c?s.v:s).then(function(e){if(c){var r=n==="return"&&s.k?n:"next";if(!s.k||e.done)return i(r,e);e=t[r](e).value;}a(!!o.done,e);},function(e){i("throw",e);});}catch(e){a(2,e);}}function a(e,t){e===2?n.reject(t):n.resolve({value:t,done:e}),(n=n.next)?i(n.key,n.arg):r=null;}this._invoke=function(e,t){return new Promise(function(a,o){var s={key:e,arg:t,resolve:a,reject:o,next:null};r?r=r.next=s:(n=r=s,i(e,t));});},typeof t.return!="function"&&(this.return=void 0);}s.prototype[typeof Symbol=="function"&&Symbol.asyncIterator||"@@asyncIterator"]=function(){return this;},s.prototype.next=function(e){return this._invoke("next",e);},s.prototype.throw=function(e){return this._invoke("throw",e);},s.prototype.return=function(e){return this._invoke("return",e);};var c=Object.entries,l=Object.keys,u=Object.setPrototypeOf,d=Object.isFrozen,f=Object.getPrototypeOf,p=Object.getOwnPropertyDescriptor,m=Object.freeze,h=Object.seal,g=Object.create,ee=typeof Reflect<"u"&&Reflect,te=ee.apply,ne=ee.construct;m||(m=function m(e){return e;}),h||(h=function h(e){return e;}),te||(te=function te(e,t){var n=Array.prototype.slice.call(arguments).slice(2);return e.apply(t,n);}),ne||(ne=function ne(e){return _construct(e,_toConsumableArray(Array.prototype.slice.call(arguments).slice(1)));});var _=D(Array.prototype.forEach),re=D(Array.prototype.lastIndexOf),ie=D(Array.prototype.pop),ae=D(Array.prototype.push),oe=D(Array.prototype.slice),se=D(Array.prototype.splice),v=Array.isArray,ce=O(Set),le=D(Set.prototype.add),ue=D(Set.prototype.has),y=D(String.prototype.toLowerCase),de=D(String.prototype.toString),fe=D(String.prototype.match),pe=D(String.prototype.replace),me=D(String.prototype.indexOf),he=D(String.prototype.trim),b=D(Number.prototype.toString),x=D(Boolean.prototype.toString),ge=typeof BigInt>"u"?null:D(BigInt.prototype.toString),_e=typeof Symbol>"u"?null:D(Symbol.prototype.toString),S=D(Object.prototype.hasOwnProperty),C=D(Object.prototype.toString),w=RegExp.prototype.test,T=function T(e,t){return e instanceof RegExp&&(e.lastIndex=0),te(w,e,[t]);},E=O(TypeError);function D(e){return function(t){var n=Array.prototype.slice.call(arguments).slice(1);return te(e,t,n);};}function O(e){return function(){return ne(e,Array.prototype.slice.call(arguments));};}function k(e,t){var n=arguments.length>2&&arguments[2]!==void 0?arguments[2]:y;if(u&&u(e,null),!v(t))return e;var r=t.length;for(;r--;){var _i=t[r];if(typeof _i=="string"){var _e2=n(_i);_e2!==_i&&(d(t)||(t[r]=_e2),_i=_e2);}e[_i]=!0;}return e;}function A(e){for(var _t2=0;_t2<e.length;_t2++)S(e,_t2)||(e[_t2]=null);return e;}function ve(e){var t=g(null);var _iterator=_createForOfIteratorHelper(c(e)),_step;try{for(_iterator.s();!(_step=_iterator.n()).done;){var _r=_step.value;var n=a(_r,2);var _i2=n[0],_o=n[1];S(e,_i2)&&(t[_i2]=v(_o)?A(_o):_o&&typeof _o=="object"&&_o.constructor===Object?ve(_o):_o);}}catch(err){_iterator.e(err);}finally{_iterator.f();}return t;}function ye(e){var t=g(null),n=l(e),r=n.length;for(;r--;)t[n[r]]=e[n[r]];return t;}function be(e){switch(typeof e){case"string":return e;case"number":return b(e);case"boolean":return x(e);case"bigint":return ge?ge(e):"0";case"symbol":return _e?_e(e):"Symbol()";case"undefined":return C(e);case"function":case"object":{if(e===null)return C(e);var _t3=e,_n2=j(_t3,"toString");if(typeof _n2=="function"){var _e3=_n2(_t3);return typeof _e3=="string"?_e3:C(_e3);}return C(e);}default:return C(e);}}function j(e,t){for(;e!==null;){var _n3=p(e,t);if(_n3){if(_n3.get)return D(_n3.get);if(typeof _n3.value=="function")return D(_n3.value);}e=f(e);}function n(){return null;}return n;}function xe(e,t){for(;e!==null;){var _n4=p(e,t);if(_n4)return _n4.get?D(_n4.get):null;e=f(e);}return null;}function Se(e){if(!e)return!1;try{return T(e,""),!0;}catch(e){return!1;}}var Ce=m("a.abbr.acronym.address.area.article.aside.audio.b.bdi.bdo.big.blink.blockquote.body.br.button.canvas.caption.center.cite.code.col.colgroup.content.data.datalist.dd.decorator.del.details.dfn.dialog.dir.div.dl.dt.element.em.fieldset.figcaption.figure.font.footer.form.h1.h2.h3.h4.h5.h6.head.header.hgroup.hr.html.i.img.input.ins.kbd.label.legend.li.main.map.mark.marquee.menu.menuitem.meter.nav.nobr.ol.optgroup.option.output.p.picture.pre.progress.q.rp.rt.ruby.s.samp.search.section.select.shadow.slot.small.source.spacer.span.strike.strong.style.sub.summary.sup.table.tbody.td.template.textarea.tfoot.th.thead.time.tr.track.tt.u.ul.var.video.wbr".split(".")),we=m("svg.a.altglyph.altglyphdef.altglyphitem.animatecolor.animatemotion.animatetransform.circle.clippath.defs.desc.ellipse.filter.font.g.glyph.glyphref.hkern.image.line.lineargradient.marker.mask.metadata.mpath.path.pattern.polygon.polyline.radialgradient.rect.stop.style.switch.symbol.text.textpath.title.tref.tspan.view.vkern".split(".")),Te=m(["feBlend","feColorMatrix","feComponentTransfer","feComposite","feConvolveMatrix","feDiffuseLighting","feDisplacementMap","feDistantLight","feDropShadow","feFlood","feFuncA","feFuncB","feFuncG","feFuncR","feGaussianBlur","feImage","feMerge","feMergeNode","feMorphology","feOffset","fePointLight","feSpecularLighting","feSpotLight","feTile","feTurbulence"]),Ee=m(["animate","color-profile","cursor","discard","font-face","font-face-format","font-face-name","font-face-src","font-face-uri","foreignobject","hatch","hatchpath","mesh","meshgradient","meshpatch","meshrow","missing-glyph","script","set","solidcolor","unknown","use"]),De=m("math.menclose.merror.mfenced.mfrac.mglyph.mi.mlabeledtr.mmultiscripts.mn.mo.mover.mpadded.mphantom.mroot.mrow.ms.mspace.msqrt.mstyle.msub.msup.msubsup.mtable.mtd.mtext.mtr.munder.munderover.mprescripts".split(".")),Oe=m(["maction","maligngroup","malignmark","mlongdiv","mscarries","mscarry","msgroup","mstack","msline","msrow","semantics","annotation","annotation-xml","mprescripts","none"]),ke=m(["#text"]),Ae=m("accept.action.align.alt.autocapitalize.autocomplete.autopictureinpicture.autoplay.background.bgcolor.border.capture.cellpadding.cellspacing.checked.cite.class.clear.color.cols.colspan.command.commandfor.controls.controlslist.coords.crossorigin.datetime.decoding.default.dir.disabled.disablepictureinpicture.disableremoteplayback.download.draggable.enctype.enterkeyhint.exportparts.face.for.headers.height.hidden.high.href.hreflang.id.inert.inputmode.integrity.ismap.kind.label.lang.list.loading.loop.low.max.maxlength.media.method.min.minlength.multiple.muted.name.nonce.noshade.novalidate.nowrap.open.optimum.part.pattern.placeholder.playsinline.popover.popovertarget.popovertargetaction.poster.preload.pubdate.radiogroup.readonly.rel.required.rev.reversed.role.rows.rowspan.spellcheck.scope.selected.shape.size.sizes.slot.span.srclang.start.src.srcset.step.style.summary.tabindex.title.translate.type.usemap.valign.value.width.wrap.xmlns".split(".")),je=m("accent-height.accumulate.additive.alignment-baseline.amplitude.ascent.attributename.attributetype.azimuth.basefrequency.baseline-shift.begin.bias.by.class.clip.clippathunits.clip-path.clip-rule.color.color-interpolation.color-interpolation-filters.color-profile.color-rendering.cx.cy.d.dx.dy.diffuseconstant.direction.display.divisor.dominant-baseline.dur.edgemode.elevation.end.exponent.fill.fill-opacity.fill-rule.filter.filterunits.flood-color.flood-opacity.font-family.font-size.font-size-adjust.font-stretch.font-style.font-variant.font-weight.fx.fy.g1.g2.glyph-name.glyphref.gradientunits.gradienttransform.height.href.id.image-rendering.in.in2.intercept.k.k1.k2.k3.k4.kerning.keypoints.keysplines.keytimes.lang.lengthadjust.letter-spacing.kernelmatrix.kernelunitlength.lighting-color.local.marker-end.marker-mid.marker-start.markerheight.markerunits.markerwidth.maskcontentunits.maskunits.max.mask.mask-type.media.method.mode.min.name.numoctaves.offset.operator.opacity.order.orient.orientation.origin.overflow.paint-order.path.pathlength.patterncontentunits.patterntransform.patternunits.pointer-events.points.preservealpha.preserveaspectratio.primitiveunits.r.rx.ry.radius.refx.refy.repeatcount.repeatdur.restart.result.rotate.scale.seed.shape-rendering.slope.specularconstant.specularexponent.spreadmethod.startoffset.stddeviation.stitchtiles.stop-color.stop-opacity.stroke-dasharray.stroke-dashoffset.stroke-linecap.stroke-linejoin.stroke-miterlimit.stroke-opacity.stroke.stroke-width.style.surfacescale.systemlanguage.tabindex.tablevalues.targetx.targety.transform.transform-origin.text-anchor.text-decoration.text-orientation.text-rendering.textlength.type.u1.u2.unicode.values.vector-effect.viewbox.visibility.version.vert-adv-y.vert-origin-x.vert-origin-y.width.word-spacing.wrap.writing-mode.xchannelselector.ychannelselector.x.x1.x2.xmlns.y.y1.y2.z.zoomandpan".split(".")),Me=m("accent.accentunder.align.bevelled.close.columnalign.columnlines.columnspacing.columnspan.denomalign.depth.dir.display.displaystyle.encoding.fence.frame.height.href.id.largeop.length.linethickness.lquote.lspace.mathbackground.mathcolor.mathsize.mathvariant.maxsize.minsize.movablelimits.notation.numalign.open.rowalign.rowlines.rowspacing.rowspan.rspace.rquote.scriptlevel.scriptminsize.scriptsizemultiplier.selection.separator.separators.stretchy.subscriptshift.supscriptshift.symmetric.voffset.width.xmlns".split(".")),Ne=m(["xlink:href","xml:id","xlink:title","xml:space","xmlns:xlink"]),Pe=h(/{{[\w\W]*|^[\w\W]*}}/g),Fe=h(/<%[\w\W]*|^[\w\W]*%>/g),Ie=h(/\${[\w\W]*/g),Le=h(/{{|}}|\${|<%|%>|&lt;%|%&gt;/),Re=h(/^data-[\-\w.\u00B7-\uFFFF]+$/),ze=h(/^aria-[\-\w]+$/),Be=h(/^(?:(?:(?:f|ht)tps?|mailto|tel|callto|sms|cid|xmpp|matrix):|[^a-z]|[a-z+.\-]+(?:[^a-z+.\-:]|$))/i),Ve=h(/^(?:\w+script|data):/i),He=h(/[\u0000-\u0020\u00A0\u1680\u180E\u2000-\u2029\u205F\u3000]/g),Ue=h(/^html$/i),We=h(/^[a-z][.\w]*(-[.\w]+)+$/i),Ge=h(/<[/\w!]/g),Ke=h(/<[/\w]/g),qe=h(/<\/no(script|embed|frames)/i),Je=h(/\/>/i),Ye=h(/((--!?|])>)|<\/(style|script|title|xmp|textarea|noscript|iframe|noembed|noframes)/i),Xe=h(/^[\r\n\t ]+/),M={element:1,text:3,processingInstruction:7,comment:8,document:9,documentFragment:11},Ze=m(k({},["style","script","xmp","iframe","noembed","noframes","plaintext","noscript"])),Qe=function Qe(){return typeof window>"u"?null:window;},$e=function $e(e,t){if(typeof e!="object"||typeof e.createPolicy!="function")return null;var n=null,r="data-tt-policy-suffix";t&&t.hasAttribute(r)&&(n=t.getAttribute(r));var i="dompurify"+(n?"#"+n:"");try{return e.createPolicy(i,{createHTML:function createHTML(e){return e;},createScriptURL:function createScriptURL(e){return e;}});}catch(e){return console.warn("TrustedTypes policy "+i+" could not be created."),null;}},et=function et(){return{afterSanitizeAttributes:[],afterSanitizeElements:[],afterSanitizeShadowDOM:[],beforeSanitizeAttributes:[],beforeSanitizeElements:[],beforeSanitizeShadowDOM:[],uponSanitizeAttribute:[],uponSanitizeElement:[],uponSanitizeShadowNode:[]};},N=function N(e,t,n,r){return S(e,t)&&v(e[t])?k(r.base?ye(r.base):{},e[t],r.transform):n;},tt=function tt(e,t,n){var r=S(e,t)?e[t]:void 0;return r&&typeof r=="object"?ve(r):n;};function nt(){var e=arguments.length>0&&arguments[0]!==void 0?arguments[0]:Qe(),t=function t(e){return nt(e);};if(t.version="3.4.18",t.removed=[],!e||!e.document||e.document.nodeType!==M.document||!e.Element)return t.isSupported=!1,t;var n=e.document,r=n,i=r.currentScript,a=e.HTMLTemplateElement,o=e.Node,s=e.Element,l=e.NodeFilter,u=e.DOMParser,d=e.trustedTypes,f=s.prototype,p=j(f,"cloneNode"),ee=j(f,"remove"),te=j(f,"removeAttributeNode"),ne=j(f,"nextSibling"),b=j(f,"childNodes"),x=j(f,"parentNode"),ge=j(f,"shadowRoot"),_e=j(f,"attributes"),C=o&&o.prototype?j(o.prototype,"nodeType"):null,w=o&&o.prototype?j(o.prototype,"nodeName"):null,D=o&&o.prototype?j(o.prototype,"ownerDocument"):null,O=function O(e){return C?C(e):e.nodeType;},A=function A(e){return w?w(e):e.nodeName;},rt=xe(f,"namespaceURI"),it=function it(e){return rt?rt(e):e.namespaceURI;};if(typeof a=="function"){var _e4=n.createElement("template");_e4.content&&_e4.content.ownerDocument&&(n=_e4.content.ownerDocument);}var P,F="",at,ot=!1,st=0,ct=function ct(){if(st>0)throw E("A configured TRUSTED_TYPES_POLICY callback (createHTML or createScriptURL) must not call DOMPurify.sanitize, as that causes infinite recursion. Do not pass a policy whose callbacks wrap DOMPurify as TRUSTED_TYPES_POLICY; see the \"DOMPurify and Trusted Types\" section of the README.");},lt=function lt(e){ct(),st++;try{return P.createHTML(e);}finally{st--;}},ut=function ut(e){return P&&Vt?lt(e):e;},dt=function dt(e){ct(),st++;try{return P.createScriptURL(e);}finally{st--;}},ft=function ft(){return ot||(at=$e(d,i),ot=!0),at;},pt=n,mt=pt.implementation,ht=pt.createNodeIterator,gt=pt.createDocumentFragment,_t=pt.getElementsByTagName,vt=r.importNode,I=et();t.isSupported=typeof c=="function"&&typeof x=="function"&&mt&&mt.createHTMLDocument!==void 0;var yt=Pe,bt=Fe,xt=Ie,St=Re,Ct=ze,wt=Ve,Tt=He,Et=We,Dt=Be,L=null,Ot=k({},[].concat(_toConsumableArray(Ce),_toConsumableArray(we),_toConsumableArray(Te),_toConsumableArray(De),_toConsumableArray(ke))),R=null,kt=k({},[].concat(_toConsumableArray(Ae),_toConsumableArray(je),_toConsumableArray(Me),_toConsumableArray(Ne))),z=null,At=null,jt=null,B=Object.seal(g(null,{tagCheck:{writable:!0,configurable:!1,enumerable:!0,value:null},attributeCheck:{writable:!0,configurable:!1,enumerable:!0,value:null}})),Mt=!0,Nt=!0,Pt=!1,Ft=!0,V=!1,H=!0,U=!1,It=!1,Lt=null,Rt=null,zt=!1,W=!1,Bt=!1,Vt=!1,Ht=!0,Ut=!1,Wt="user-content-",Gt=!0,Kt=!1,G=null,K=!1,q=null,qt=k({},"annotation-xml.audio.colgroup.desc.foreignobject.head.iframe.math.mi.mn.mo.ms.mtext.noembed.noframes.noscript.plaintext.script.selectedcontent.style.svg.template.thead.title.video.xmp".split(".")),Jt=null,Yt=k({},["audio","video","img","source","image","track"]),Xt=null,Zt=k({},["alt","class","for","id","label","name","pattern","placeholder","role","summary","title","value","style","xmlns"]),Qt="http://www.w3.org/1998/Math/MathML",$t="http://www.w3.org/2000/svg",J="http://www.w3.org/1999/xhtml",Y=J,en=!1,tn=null,nn=k({},[Qt,$t,J],de),rn=m(k({},["mi","mo","mn","ms","mtext"])),an=null,on=m(k({},["annotation-xml"])),sn=null,cn=m(g(null)),ln=k({},["title","style","font","a","script"]),un=null,dn=["application/xhtml+xml","text/html"],X=null,fn=null,pn=n.createElement("form"),mn=function mn(e){return e instanceof RegExp||e instanceof Function;},hn=function hn(){var e=arguments.length>0&&arguments[0]!==void 0?arguments[0]:{};e&&typeof e=="object"||(e={}),e=ve(e),un=dn.indexOf(e.PARSER_MEDIA_TYPE)===-1?"text/html":e.PARSER_MEDIA_TYPE,X=un==="application/xhtml+xml"?de:y,L=N(e,"ALLOWED_TAGS",Ot,{transform:X}),R=N(e,"ALLOWED_ATTR",kt,{transform:X}),tn=N(e,"ALLOWED_NAMESPACES",nn,{transform:de}),Xt=N(e,"ADD_URI_SAFE_ATTR",Zt,{transform:X,base:Zt}),Jt=N(e,"ADD_DATA_URI_TAGS",Yt,{transform:X,base:Yt}),q=N(e,"FORBID_CONTENTS",qt,{transform:X}),At=N(e,"FORBID_TAGS",g(null),{transform:X}),jt=N(e,"FORBID_ATTR",g(null),{transform:X}),K=S(e,"USE_PROFILES")?e.USE_PROFILES&&typeof e.USE_PROFILES=="object"?ve(e.USE_PROFILES):e.USE_PROFILES:!1,Mt=e.ALLOW_ARIA_ATTR!==!1,Nt=e.ALLOW_DATA_ATTR!==!1,Pt=e.ALLOW_UNKNOWN_PROTOCOLS||!1,Ft=e.ALLOW_SELF_CLOSE_IN_ATTR!==!1,V=e.SAFE_FOR_TEMPLATES||!1,H=e.SAFE_FOR_XML!==!1,U=e.WHOLE_DOCUMENT||!1,W=e.RETURN_DOM||!1,Bt=e.RETURN_DOM_FRAGMENT||!1,Vt=e.RETURN_TRUSTED_TYPE||!1,zt=e.FORCE_BODY||!1,Ht=e.SANITIZE_DOM!==!1,Ut=e.SANITIZE_NAMED_PROPS||!1,Gt=e.KEEP_CONTENT!==!1,Kt=e.IN_PLACE||!1,Dt=Se(e.ALLOWED_URI_REGEXP)?e.ALLOWED_URI_REGEXP:Be,Y=typeof e.NAMESPACE=="string"?e.NAMESPACE:J,an=tt(e,"MATHML_TEXT_INTEGRATION_POINTS",rn),sn=tt(e,"HTML_INTEGRATION_POINTS",on);var t=tt(e,"CUSTOM_ELEMENT_HANDLING",cn);if(z=g(null),S(t,"tagNameCheck")&&mn(t.tagNameCheck)&&(z.tagNameCheck=t.tagNameCheck),S(t,"attributeNameCheck")&&mn(t.attributeNameCheck)&&(z.attributeNameCheck=t.attributeNameCheck),S(t,"allowCustomizedBuiltInElements")&&typeof t.allowCustomizedBuiltInElements=="boolean"&&(z.allowCustomizedBuiltInElements=t.allowCustomizedBuiltInElements),h(z),V&&(Nt=!1),Bt&&(W=!0),K&&((S(e,"ALLOWED_TAGS")||S(e,"ALLOWED_ATTR"))&&typeof console<"u"&&typeof console.warn=="function"&&console.warn("DOMPurify: USE_PROFILES overrides ALLOWED_TAGS and ALLOWED_ATTR. Do not use these options together."),L=k({},ke),R=g(null),K.html===!0&&(k(L,Ce),k(R,Ae)),K.svg===!0&&(k(L,we),k(R,je),k(R,Ne)),K.svgFilters===!0&&(k(L,Te),k(R,je),k(R,Ne)),K.mathMl===!0&&(k(L,De),k(R,Me),k(R,Ne))),B.tagCheck=null,B.attributeCheck=null,S(e,"ADD_TAGS")&&(typeof e.ADD_TAGS=="function"?B.tagCheck=e.ADD_TAGS:v(e.ADD_TAGS)&&(L===Ot&&(L=ye(L)),k(L,e.ADD_TAGS,X))),S(e,"ADD_ATTR")&&(typeof e.ADD_ATTR=="function"?B.attributeCheck=e.ADD_ATTR:v(e.ADD_ATTR)&&(R===kt&&(R=ye(R)),k(R,e.ADD_ATTR,X))),S(e,"ADD_FORBID_CONTENTS")&&v(e.ADD_FORBID_CONTENTS)&&(q===qt&&(q=ye(q)),k(q,e.ADD_FORBID_CONTENTS,X)),Gt&&(L["#text"]=!0),U&&k(L,["html","head","body"]),L.table&&(L.tbody=!0,delete At.tbody),e.TRUSTED_TYPES_POLICY){if(typeof e.TRUSTED_TYPES_POLICY.createHTML!="function")throw E("TRUSTED_TYPES_POLICY configuration option must provide a \"createHTML\" hook.");if(typeof e.TRUSTED_TYPES_POLICY.createScriptURL!="function")throw E("TRUSTED_TYPES_POLICY configuration option must provide a \"createScriptURL\" hook.");var _t4=P;P=e.TRUSTED_TYPES_POLICY;try{F=lt("");}catch(e){throw P=_t4,e;}}else e.TRUSTED_TYPES_POLICY===null?(P=void 0,F=""):(P===void 0&&(P=ft()),P&&typeof F=="string"&&(F=lt("")));fn=m(e);},gn=k({},[].concat(_toConsumableArray(we),_toConsumableArray(Te),_toConsumableArray(Ee))),_n=k({},[].concat(_toConsumableArray(De),_toConsumableArray(Oe))),vn=function vn(e,t,n){return t===J?e==="svg":t===Qt?e==="svg"&&(n==="annotation-xml"||an[n]):!!gn[e];},yn=function yn(e,t,n){return t===J?e==="math":t===$t?e==="math"&&sn[n]:!!_n[e];},bn=function bn(e,t,n){return t===$t&&!sn[n]||t===Qt&&!an[n]?!1:!_n[e]&&(ln[e]||!gn[e]);},xn=function xn(e){var t=it(e),n=y(A(e)),r=x(e),i=Y,a="template";return r&&O(r)===M.element&&(i=it(r),a=y(A(r))),tn[t]?t===$t?vn(n,i,a):t===Qt?yn(n,i,a):t===J?bn(n,i,a):un==="application/xhtml+xml":!1;},Z=function Z(e){ae(t.removed,{element:e});try{x(e).removeChild(e);}catch(t){if(ee(e),!x(e))throw E("a node selected for removal could not be detached from its tree and cannot be safely returned; refusing to sanitize in place");}},Sn=function Sn(e,t,n){try{te(e,t);}catch(t){try{e.removeAttribute(n);}catch(e){}}},Cn=function Cn(e){Dn(e);var t=b(e);t&&_(oe(t),function(e){try{ee(e);}catch(e){}}),O(e)===M.element&&Tn(e,!1);},wn=function wn(e,n,r){if(!r)try{r=n.getAttributeNode(e);}catch(e){r=null;}if(ae(t.removed,{attribute:r||null,from:n}),r)Sn(n,r,e);else try{n.removeAttribute(e);}catch(e){}if(e==="is"){if(W||Bt)try{Z(n);}catch(e){}else try{n.setAttribute(e,"");}catch(e){}}},Tn=function Tn(e,t){var n=_e(e);if(n)for(var _r2=n.length-1;_r2>=0;--_r2){var _i3=n[_r2],_a=_i3&&_i3.name;typeof _a=="string"&&!(t&&R[X(_a)])&&Sn(e,_i3,_a);}},En=function En(e,t){var n=arguments.length>2&&arguments[2]!==void 0&&arguments[2],r=[e];for(;r.length>0;){var _e5=r.pop();if(t(_e5)===!1)continue;if(n&&O(_e5)===M.element){var _t5=ge(_e5);Un(_t5)&&r.push(_t5);}var _i4=b(_e5);if(_i4)for(var _e6=_i4.length-1;_e6>=0;--_e6)r.push(_i4[_e6]);}},Dn=function Dn(e){En(e,function(e){O(e)===M.element&&Tn(e,!0);});},On=function On(e){var t=[];return En(e,function(e){t.push(e);},!0),t;},kn=function kn(e,t){var n=ce();_(On(e),function(e){O(e)===M.element&&le(n,e);}),_(t,function(e){O(e)===M.element&&!ue(n,e)&&Tn(e,!0);});},An=function An(e,n){var r=!1;return _(t.removed,function(t){t.element&&(r=r||t.element===e,Dn(t.element));}),kn(e,n),r;},jn=function jn(e,t){var n=G,r=null,i=function i(){return r||(r=ce(),_(t,function(e){le(r,e);})),r;};var _loop=function _loop(){var r=On(e),a=[e],o=!1;if(_(r,function(e){O(e)===M.documentFragment?ae(a,e):!o&&!ue(n,e)&&(o=ue(i(),e));}),!o)return{v:void 0};if(_t6>=8)throw E("the tree kept changing during in-place sanitization; refusing to return it");_(a,function(t,n){Mn(t,n>0,e,i());});},_ret;for(var _t6=0;;_t6++){_ret=_loop();if(_ret)return _ret.v;}},Mn=function Mn(e,t,n,r){var i=Ln(e),a;for(;a=i.nextNode();)ue(r,a)&&!ue(G,a)&&(t&&Q(I.uponSanitizeShadowNode,a,null),rr(a,n));},Nn=function Nn(e){G&&le(G,e);},Pn=function Pn(e,t){return H?e==="patchsrc"||e==="for"&&t!=="label"&&t!=="output":!1;},Fn=function Fn(e){H&&En(e,function(e){var t=O(e);if(t===M.processingInstruction||t===M.comment&&T(Ke,e.data)){try{ee(e);}catch(e){}return!1;}if(t===M.element){var _t7=e,_n5=X(A(e));try{_t7.hasAttribute&&_t7.hasAttribute("patchsrc")&&_t7.removeAttribute("patchsrc"),_t7.hasAttribute&&_t7.hasAttribute("for")&&Pn("for",_n5)&&_t7.removeAttribute("for");}catch(e){}}return!0;});},In=function In(e){var t=null,r=null;if(zt)e="<remove></remove>"+e;else{var _t8=fe(e,Xe);r=_t8&&_t8[0];}un==="application/xhtml+xml"&&Y===J&&(e="<html xmlns=\"http://www.w3.org/1999/xhtml\"><head></head><body>"+e+"</body></html>");var i=P?lt(e):e;if(Y===J)try{t=new u().parseFromString(i,un);}catch(e){}if(!t||!t.documentElement){t=mt.createDocument(Y,"template",null);try{t.documentElement.innerHTML=en?F:i;}catch(e){}}var a=t.body||t.documentElement;return e&&r&&a.insertBefore(n.createTextNode(r),a.childNodes[0]||null),Y===J?_t.call(t,U?"html":"body")[0]:U?t.documentElement:a;},Ln=function Ln(e){var t=arguments.length>1&&arguments[1]!==void 0&&arguments[1],n=D?D(e):e.ownerDocument;return ht.call(n||e,e,(t?0:l.SHOW_ELEMENT)|l.SHOW_COMMENT|l.SHOW_TEXT|l.SHOW_PROCESSING_INSTRUCTION|l.SHOW_CDATA_SECTION,null);},Rn=function Rn(e){return e=pe(e,yt," "),e=pe(e,bt," "),e=pe(e,xt," "),e;},_zn=function zn(e){var t;Bn(e);var n=(t=e.querySelectorAll)==null?void 0:t.call(e,"template");n&&_(n,function(e){Un(e.content)&&_zn(e.content);});},Bn=function Bn(e){e.normalize();var t=Ln(e,!0),n=t.nextNode();for(;n;)n.data=Rn(n.data),n=t.nextNode();},Vn=function Vn(e){var t=w?w(e):null;return typeof t!="string"||X(t)!=="form"?!1:typeof e.nodeName!="string"||typeof e.textContent!="string"||typeof e.removeChild!="function"||e.attributes!==_e(e)||typeof e.removeAttribute!="function"||typeof e.removeAttributeNode!="function"||typeof e.getAttributeNode!="function"||typeof e.setAttribute!="function"||typeof e.namespaceURI!="string"||typeof e.insertBefore!="function"||typeof e.hasChildNodes!="function"||e.nodeType!==C(e)||e.childNodes!==b(e);},Hn=function Hn(e){if(!C||typeof e!="object"||!e)return null;try{var _t9=C(e);return typeof _t9=="number"?_t9:null;}catch(e){return null;}},Un=function Un(e){return Hn(e)===M.documentFragment;},Wn=function Wn(e){return Hn(e)!==null;};function Q(e,n,r){e.length!==0&&_(e,function(e){e.call(t,n,r,fn);});}var Gn=function Gn(e,t,n){return!!(H&&n===M.element&&e.hasChildNodes()&&!Wn(e.firstElementChild)&&T(Ge,e.textContent)&&T(Ge,e.innerHTML)||H&&Ze[t]&&n===M.element&&it(e)===J&&(Wn(e.firstElementChild)||typeof e.textContent=="string"&&T(Ge,e.textContent))||n===M.processingInstruction||H&&n===M.comment&&T(Ke,e.data));},Kn=function Kn(e,t){return e instanceof RegExp?T(e,t):e instanceof Function&&!!_callSpread(e,void 0,[t].concat(_toConsumableArray(Array.prototype.slice.call(arguments).slice(2))));},qn=function qn(e,t,n){if(!At[t]&&Qn(t)&&Kn(z.tagNameCheck,t))return!1;if(Gt&&!q[t]&&!q[y(t)]){var _t0=x(e),_r3=b(e);if(_r3&&_t0){var _i5=_r3.length;for(var _a2=_i5-1;_a2>=0;--_a2){var _i6=e===n?p(_r3[_a2],!0):_r3[_a2];_t0.insertBefore(_i6,ne(e));}}}return Z(e),!0;},Jn=function Jn(e,t,n,r){return e.length===0?t:t===n||t===r?ye(t):t;},$=function $(e,t){return e===t||x(e)!==null?!1:(Kt&&Dn(e),!0);},Yn=function Yn(e,n){if(Nn(e),Q(I.beforeSanitizeElements,e,null),$(e,n))return!0;if(Vn(e))return Z(e),!0;var r=X(A(e)),i=O(e);if(L=Jn(I.uponSanitizeElement,L,Ot,Lt),Q(I.uponSanitizeElement,e,{tagName:r,allowedTags:L}),$(e,n))return!0;if(Gn(e,r,i))return Z(e),!0;if(At[r]||!(B.tagCheck instanceof Function&&B.tagCheck(r))&&!L[r]){var _t1=qn(e,r,n);return _t1===!1&&(Q(I.afterSanitizeElements,e,null),$(e,n))?!0:_t1;}if(i===M.element&&!xn(e)||(r==="noscript"||r==="noembed"||r==="noframes")&&T(qe,e.innerHTML))return Z(e),!0;if(V&&i===M.text){var _n6=e.textContent,_r4=Rn(_n6);_n6!==_r4&&(ae(t.removed,{element:e.cloneNode()}),e.textContent=_r4);}return Q(I.afterSanitizeElements,e,null),$(e,n);},Xn=function Xn(e,t,r){if(jt[t]||Pn(t,e)||Ht&&(t==="id"||t==="name")&&(r in n||r in pn))return!1;var i=R[t]||B.attributeCheck instanceof Function&&B.attributeCheck(t,e);if(Nt&&T(St,t)||Mt&&T(Ct,t))return!0;if(!i)return Qn(e)&&Kn(z.tagNameCheck,e)&&Kn(z.attributeNameCheck,t,e)||t==="is"&&z.allowCustomizedBuiltInElements&&Kn(z.tagNameCheck,r);if(Xt[t])return!0;var a=pe(r,Tt,"");return T(Dt,a)||(t==="src"||t==="xlink:href"||t==="href")&&e!=="script"&&me(r,"data:")===0&&Jt[e]||Pt&&!T(wt,a)?!0:!r;},Zn=k({},["annotation-xml","color-profile","font-face","font-face-format","font-face-name","font-face-src","font-face-uri","missing-glyph"]),Qn=function Qn(e){return!Zn[y(e)]&&T(Et,e);},$n=function $n(e,t,n,r){if(P&&typeof d=="object"&&typeof d.getAttributeType=="function"&&!n)switch(d.getAttributeType(e,t)){case"TrustedHTML":return lt(r);case"TrustedScriptURL":return dt(r);}return r;},er=function er(e,t,n,r){try{return n?e.setAttributeNS(n,t,r):e.setAttribute(t,r),!Vn(e)||(Z(e),!1);}catch(n){return wn(t,e),!1;}},tr=function tr(e,t){return H&&T(Ye,t)?!0:y(e)==="attributename"&&me(t,"href")!==-1;},nr=function nr(e,n){if(Q(I.beforeSanitizeAttributes,e,null),$(e,n))return;var r=e.attributes;if(!r||Vn(e))return;R=Jn(I.uponSanitizeAttribute,R,kt,Rt);var i={attrName:"",attrValue:"",keepAttr:!0,allowedAttributes:R,forceKeepAttr:void 0},a=r.length,o=X(A(e));for(;a--;){var _n7=r[a],_s=_n7.name,_c=_n7.namespaceURI,_l=_n7.value,_u=X(_s),_d=_l,_f=_s==="value"?_d:he(_d),_p=!1;i.attrName=_u,i.attrValue=_f,i.keepAttr=!0,i.forceKeepAttr=void 0,Q(I.uponSanitizeAttribute,e,i),_f=i.attrValue,Ut&&(_u==="id"||_u==="name")&&me(_f,Wt)!==0&&(wn(_s,e,_n7),_f=Wt+_f,_p=!0),tr(_s,_f)?wn(_s,e,_n7):i.forceKeepAttr||(i.keepAttr?!Ft&&T(Je,_f)?wn(_s,e,_n7):(V&&(_f=Rn(_f)),Xn(o,_u,_f)?(_f=$n(o,_u,_c,_f),_f!==_d&&er(e,_s,_c,_f)&&_p&&ie(t.removed)):wn(_s,e,_n7)):wn(_s,e,_n7));}Q(I.afterSanitizeAttributes,e,null),$(e,n);},rr=function rr(e,t){Yn(e,t),nr(e,t),Un(e.content)&&_ir(e.content);},_ir=function ir(e){var t=null,n=Ln(e);for(Q(I.beforeSanitizeShadowDOM,e,null);t=n.nextNode();)if(Q(I.uponSanitizeShadowNode,t,null),rr(t,e),O(t)===M.element){var _e7=ge(t);Un(_e7)&&(ar(_e7),_ir(_e7));}V&&Bn(e),Q(I.afterSanitizeShadowDOM,e,null);},ar=function ar(e){var t=[{node:e,shadow:null}];for(;t.length>0;){var _e8=t.pop();if(_e8.shadow){_ir(_e8.shadow);continue;}var _n8=_e8.node,_r5=O(_n8)===M.element,_i7=b(_n8);if(_i7)for(var _e9=_i7.length-1;_e9>=0;--_e9)t.push({node:_i7[_e9],shadow:null});if(_r5){var _e0=w?w(_n8):null;if(typeof _e0=="string"&&X(_e0)==="template"){var _e1=_n8.content;Un(_e1)&&t.push({node:_e1,shadow:null});}}if(_r5){var _e10=ge(_n8);Un(_e10)&&t.push({node:null,shadow:_e10},{node:_e10,shadow:null});}}};return t.sanitize=function(e){var n=arguments.length>1&&arguments[1]!==void 0?arguments[1]:{},i=null,a=null,o=null,s=null;if(en=!e,en&&(e="<!-->"),typeof e!="string"&&!Wn(e)&&(e=be(e),typeof e!="string"))throw E("dirty is not a string, aborting");if(!t.isSupported)return e;It?(L=Lt,R=Rt):hn(n),t.removed=[];var c=Kt&&typeof e!="string"&&Wn(e),l=[],u=G;if(c){Fn(e);var _t10=A(e);if(typeof _t10=="string"){var _n9=X(_t10);if(!L[_n9]||At[_n9])throw Cn(e),E("root node is forbidden and cannot be sanitized in-place");}if(Vn(e))throw Cn(e),E("root node is clobbered and cannot be sanitized in-place");l=On(e),G=ce();}else if(Wn(e))i=In("<!---->"),a=i.ownerDocument.importNode(e,!0),a.nodeType===M.element&&a.nodeName==="BODY"||a.nodeName==="HTML"?i=a:i.appendChild(a),ar(i);else{if(!W&&!V&&!U&&e.indexOf("<")===-1)return ut(e);if(i=In(e),!i)return W?null:Vt?F:"";}i&&zt&&Z(i.firstChild);var d=c?e:i;try{c&&ar(e);var _t11=Ln(d);for(;o=_t11.nextNode();)rr(o,d);c&&jn(e,l);}catch(t){throw c&&(Cn(e),An(e,l)),t;}finally{G=u;}if(c){if(An(e,l))throw E("a node selected for removal could not be safely returned; refusing to sanitize in place");return V&&_zn(e),e;}if(W){if(V&&_zn(i),Bt)for(s=gt.call(i.ownerDocument);i.firstChild;)s.appendChild(i.firstChild);else s=i;return(R.shadowroot||R.shadowrootmode)&&(s=vt.call(r,s,!0)),s;}var f=function f(){return U?i.outerHTML:i.innerHTML;},p=f();return V&&T(Le,p)&&(Bn(i),p=f()),U&&L["!doctype"]&&i.ownerDocument&&i.ownerDocument.doctype&&i.ownerDocument.doctype.name&&T(Ue,i.ownerDocument.doctype.name)&&(p="<!DOCTYPE "+i.ownerDocument.doctype.name+">\n"+p),ut(p);},t.setConfig=function(){var e=arguments.length>0&&arguments[0]!==void 0?arguments[0]:{};hn(e),It=!0,Lt=L,Rt=R;},t.clearConfig=function(){fn=null,It=!1,Lt=null,Rt=null,P=at,F="";},t.isValidAttribute=function(e,t,n){fn||hn({});var r=X(e),i=X(t);return typeof n=="string"&&(tr(t,n)||!Ft&&T(Je,n))?!1:Xn(r,i,n);},t.addHook=function(e,t){typeof t=="function"&&S(I,e)&&ae(I[e],t);},t.removeHook=function(e,t){if(S(I,e)){if(t!==void 0){var _n0=re(I[e],t);return _n0===-1?void 0:se(I[e],_n0,1)[0];}return ie(I[e]);}},t.removeHooks=function(e){S(I,e)&&(I[e]=[]);},t.removeAllHooks=function(){I=et();},t;}return nt();});
+/*! @license DOMPurify 2.5.8 | (c) Cure53 and other contributors | Released under the Apache license 2.0 and Mozilla Public License 2.0 | github.com/cure53/DOMPurify/blob/2.5.8/LICENSE */!function(e,t){"object"==typeof exports&&"undefined"!=typeof module?module.exports=t():"function"==typeof define&&define.amd?define(t):(e="undefined"!=typeof globalThis?globalThis:e||self).DOMPurify=t();}(this,function(){"use strict";function e(t){return e="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(e){return typeof e;}:function(e){return e&&"function"==typeof Symbol&&e.constructor===Symbol&&e!==Symbol.prototype?"symbol":typeof e;},e(t);}function t(e,n){return t=Object.setPrototypeOf||function(e,t){return e.__proto__=t,e;},t(e,n);}function n(e,r,o){return n=function(){if("undefined"==typeof Reflect||!Reflect.construct)return!1;if(Reflect.construct.sham)return!1;if("function"==typeof Proxy)return!0;try{return Boolean.prototype.valueOf.call(Reflect.construct(Boolean,[],function(){})),!0;}catch(e){return!1;}}()?Reflect.construct:function(e,n,r){var o=[null];o.push.apply(o,n);var a=new(Function.bind.apply(e,o))();return r&&t(a,r.prototype),a;},n.apply(null,arguments);}function r(e){return function(e){if(Array.isArray(e))return o(e);}(e)||function(e){if("undefined"!=typeof Symbol&&null!=e[Symbol.iterator]||null!=e["@@iterator"])return Array.from(e);}(e)||function(e,t){if(!e)return;if("string"==typeof e)return o(e,t);var n=Object.prototype.toString.call(e).slice(8,-1);"Object"===n&&e.constructor&&(n=e.constructor.name);if("Map"===n||"Set"===n)return Array.from(e);if("Arguments"===n||/^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n))return o(e,t);}(e)||function(){throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");}();}function o(e,t){(null==t||t>e.length)&&(t=e.length);for(var n=0,r=new Array(t);n<t;n++)r[n]=e[n];return r;}var a=Object.hasOwnProperty,i=Object.setPrototypeOf,l=Object.isFrozen,c=Object.getPrototypeOf,u=Object.getOwnPropertyDescriptor,s=Object.freeze,m=Object.seal,f=Object.create,p="undefined"!=typeof Reflect&&Reflect,d=p.apply,h=p.construct;d||(d=function d(e,t,n){return e.apply(t,n);}),s||(s=function s(e){return e;}),m||(m=function m(e){return e;}),h||(h=function h(e,t){return n(e,r(t));});var g,y=O(Array.prototype.forEach),b=O(Array.prototype.pop),T=O(Array.prototype.push),v=O(String.prototype.toLowerCase),N=O(String.prototype.toString),E=O(String.prototype.match),A=O(String.prototype.replace),S=O(String.prototype.indexOf),_=O(String.prototype.trim),w=O(RegExp.prototype.test),x=(g=TypeError,function(){for(var e=arguments.length,t=new Array(e),n=0;n<e;n++)t[n]=arguments[n];return h(g,t);});function O(e){return function(t){for(var n=arguments.length,r=new Array(n>1?n-1:0),o=1;o<n;o++)r[o-1]=arguments[o];return d(e,t,r);};}function k(e,t,n){var r;n=null!==(r=n)&&void 0!==r?r:v,i&&i(e,null);for(var o=t.length;o--;){var a=t[o];if("string"==typeof a){var c=n(a);c!==a&&(l(t)||(t[o]=c),a=c);}e[a]=!0;}return e;}function L(e){var t,n=f(null);for(t in e)!0===d(a,e,[t])&&(n[t]=e[t]);return n;}function C(e,t){for(;null!==e;){var n=u(e,t);if(n){if(n.get)return O(n.get);if("function"==typeof n.value)return O(n.value);}e=c(e);}return function(e){return console.warn("fallback value for",e),null;};}var D=s(["a","abbr","acronym","address","area","article","aside","audio","b","bdi","bdo","big","blink","blockquote","body","br","button","canvas","caption","center","cite","code","col","colgroup","content","data","datalist","dd","decorator","del","details","dfn","dialog","dir","div","dl","dt","element","em","fieldset","figcaption","figure","font","footer","form","h1","h2","h3","h4","h5","h6","head","header","hgroup","hr","html","i","img","input","ins","kbd","label","legend","li","main","map","mark","marquee","menu","menuitem","meter","nav","nobr","ol","optgroup","option","output","p","picture","pre","progress","q","rp","rt","ruby","s","samp","section","select","shadow","small","source","spacer","span","strike","strong","style","sub","summary","sup","table","tbody","td","template","textarea","tfoot","th","thead","time","tr","track","tt","u","ul","var","video","wbr"]),R=s(["svg","a","altglyph","altglyphdef","altglyphitem","animatecolor","animatemotion","animatetransform","circle","clippath","defs","desc","ellipse","filter","font","g","glyph","glyphref","hkern","image","line","lineargradient","marker","mask","metadata","mpath","path","pattern","polygon","polyline","radialgradient","rect","stop","style","switch","symbol","text","textpath","title","tref","tspan","view","vkern"]),M=s(["feBlend","feColorMatrix","feComponentTransfer","feComposite","feConvolveMatrix","feDiffuseLighting","feDisplacementMap","feDistantLight","feFlood","feFuncA","feFuncB","feFuncG","feFuncR","feGaussianBlur","feImage","feMerge","feMergeNode","feMorphology","feOffset","fePointLight","feSpecularLighting","feSpotLight","feTile","feTurbulence"]),I=s(["animate","color-profile","cursor","discard","fedropshadow","font-face","font-face-format","font-face-name","font-face-src","font-face-uri","foreignobject","hatch","hatchpath","mesh","meshgradient","meshpatch","meshrow","missing-glyph","script","set","solidcolor","unknown","use"]),F=s(["math","menclose","merror","mfenced","mfrac","mglyph","mi","mlabeledtr","mmultiscripts","mn","mo","mover","mpadded","mphantom","mroot","mrow","ms","mspace","msqrt","mstyle","msub","msup","msubsup","mtable","mtd","mtext","mtr","munder","munderover"]),U=s(["maction","maligngroup","malignmark","mlongdiv","mscarries","mscarry","msgroup","mstack","msline","msrow","semantics","annotation","annotation-xml","mprescripts","none"]),H=s(["#text"]),z=s(["accept","action","align","alt","autocapitalize","autocomplete","autopictureinpicture","autoplay","background","bgcolor","border","capture","cellpadding","cellspacing","checked","cite","class","clear","color","cols","colspan","controls","controlslist","coords","crossorigin","datetime","decoding","default","dir","disabled","disablepictureinpicture","disableremoteplayback","download","draggable","enctype","enterkeyhint","face","for","headers","height","hidden","high","href","hreflang","id","inputmode","integrity","ismap","kind","label","lang","list","loading","loop","low","max","maxlength","media","method","min","minlength","multiple","muted","name","nonce","noshade","novalidate","nowrap","open","optimum","pattern","placeholder","playsinline","poster","preload","pubdate","radiogroup","readonly","rel","required","rev","reversed","role","rows","rowspan","spellcheck","scope","selected","shape","size","sizes","span","srclang","start","src","srcset","step","style","summary","tabindex","title","translate","type","usemap","valign","value","width","xmlns","slot"]),P=s(["accent-height","accumulate","additive","alignment-baseline","ascent","attributename","attributetype","azimuth","basefrequency","baseline-shift","begin","bias","by","class","clip","clippathunits","clip-path","clip-rule","color","color-interpolation","color-interpolation-filters","color-profile","color-rendering","cx","cy","d","dx","dy","diffuseconstant","direction","display","divisor","dur","edgemode","elevation","end","fill","fill-opacity","fill-rule","filter","filterunits","flood-color","flood-opacity","font-family","font-size","font-size-adjust","font-stretch","font-style","font-variant","font-weight","fx","fy","g1","g2","glyph-name","glyphref","gradientunits","gradienttransform","height","href","id","image-rendering","in","in2","k","k1","k2","k3","k4","kerning","keypoints","keysplines","keytimes","lang","lengthadjust","letter-spacing","kernelmatrix","kernelunitlength","lighting-color","local","marker-end","marker-mid","marker-start","markerheight","markerunits","markerwidth","maskcontentunits","maskunits","max","mask","media","method","mode","min","name","numoctaves","offset","operator","opacity","order","orient","orientation","origin","overflow","paint-order","path","pathlength","patterncontentunits","patterntransform","patternunits","points","preservealpha","preserveaspectratio","primitiveunits","r","rx","ry","radius","refx","refy","repeatcount","repeatdur","restart","result","rotate","scale","seed","shape-rendering","specularconstant","specularexponent","spreadmethod","startoffset","stddeviation","stitchtiles","stop-color","stop-opacity","stroke-dasharray","stroke-dashoffset","stroke-linecap","stroke-linejoin","stroke-miterlimit","stroke-opacity","stroke","stroke-width","style","surfacescale","systemlanguage","tabindex","targetx","targety","transform","transform-origin","text-anchor","text-decoration","text-rendering","textlength","type","u1","u2","unicode","values","viewbox","visibility","version","vert-adv-y","vert-origin-x","vert-origin-y","width","word-spacing","wrap","writing-mode","xchannelselector","ychannelselector","x","x1","x2","xmlns","y","y1","y2","z","zoomandpan"]),B=s(["accent","accentunder","align","bevelled","close","columnsalign","columnlines","columnspan","denomalign","depth","dir","display","displaystyle","encoding","fence","frame","height","href","id","largeop","length","linethickness","lspace","lquote","mathbackground","mathcolor","mathsize","mathvariant","maxsize","minsize","movablelimits","notation","numalign","open","rowalign","rowlines","rowspacing","rowspan","rspace","rquote","scriptlevel","scriptminsize","scriptsizemultiplier","selection","separator","separators","stretchy","subscriptshift","supscriptshift","symmetric","voffset","width","xmlns"]),j=s(["xlink:href","xml:id","xlink:title","xml:space","xmlns:xlink"]),G=m(/\{\{[\w\W]*|[\w\W]*\}\}/gm),W=m(/<%[\w\W]*|[\w\W]*%>/gm),q=m(/\${[\w\W]*}/gm),$=m(/^data-[\-\w.\u00B7-\uFFFF]+$/),Y=m(/^aria-[\-\w]+$/),K=m(/^(?:(?:(?:f|ht)tps?|mailto|tel|callto|cid|xmpp):|[^a-z]|[a-z+.\-]+(?:[^a-z+.\-:]|$))/i),V=m(/^(?:\w+script|data):/i),X=m(/[\u0000-\u0020\u00A0\u1680\u180E\u2000-\u2029\u205F\u3000]/g),Z=m(/^html$/i),J=m(/^[a-z][.\w]*(-[.\w]+)+$/i),Q=function Q(){return"undefined"==typeof window?null:window;};var ee=function t(){var n=arguments.length>0&&void 0!==arguments[0]?arguments[0]:Q(),o=function o(e){return t(e);};if(o.version="2.5.8",o.removed=[],!n||!n.document||9!==n.document.nodeType)return o.isSupported=!1,o;var a=n.document,i=n.document,l=n.DocumentFragment,c=n.HTMLTemplateElement,u=n.Node,m=n.Element,f=n.NodeFilter,p=n.NamedNodeMap,d=void 0===p?n.NamedNodeMap||n.MozNamedAttrMap:p,h=n.HTMLFormElement,g=n.DOMParser,O=n.trustedTypes,ee=m.prototype,te=C(ee,"cloneNode"),ne=C(ee,"nextSibling"),re=C(ee,"childNodes"),oe=C(ee,"parentNode");if("function"==typeof c){var ae=i.createElement("template");ae.content&&ae.content.ownerDocument&&(i=ae.content.ownerDocument);}var ie=function(t,n){if("object"!==e(t)||"function"!=typeof t.createPolicy)return null;var r=null,o="data-tt-policy-suffix";n.currentScript&&n.currentScript.hasAttribute(o)&&(r=n.currentScript.getAttribute(o));var a="dompurify"+(r?"#"+r:"");try{return t.createPolicy(a,{createHTML:function createHTML(e){return e;},createScriptURL:function createScriptURL(e){return e;}});}catch(e){return console.warn("TrustedTypes policy "+a+" could not be created."),null;}}(O,a),le=ie?ie.createHTML(""):"",ce=i,ue=ce.implementation,se=ce.createNodeIterator,me=ce.createDocumentFragment,fe=ce.getElementsByTagName,pe=a.importNode,de={};try{de=L(i).documentMode?i.documentMode:{};}catch(e){}var he={};o.isSupported="function"==typeof oe&&ue&&void 0!==ue.createHTMLDocument&&9!==de;var ge,ye,be=G,Te=W,ve=q,Ne=$,Ee=Y,Ae=V,Se=X,_e=J,we=K,xe=null,Oe=k({},[].concat(r(D),r(R),r(M),r(F),r(H))),ke=null,Le=k({},[].concat(r(z),r(P),r(B),r(j))),Ce=Object.seal(Object.create(null,{tagNameCheck:{writable:!0,configurable:!1,enumerable:!0,value:null},attributeNameCheck:{writable:!0,configurable:!1,enumerable:!0,value:null},allowCustomizedBuiltInElements:{writable:!0,configurable:!1,enumerable:!0,value:!1}})),De=null,Re=null,Me=!0,Ie=!0,Fe=!1,Ue=!0,He=!1,ze=!0,Pe=!1,Be=!1,je=!1,Ge=!1,We=!1,qe=!1,$e=!0,Ye=!1,Ke=!0,Ve=!1,Xe={},Ze=null,Je=k({},["annotation-xml","audio","colgroup","desc","foreignobject","head","iframe","math","mi","mn","mo","ms","mtext","noembed","noframes","noscript","plaintext","script","style","svg","template","thead","title","video","xmp"]),Qe=null,et=k({},["audio","video","img","source","image","track"]),tt=null,nt=k({},["alt","class","for","id","label","name","pattern","placeholder","role","summary","title","value","style","xmlns"]),rt="http://www.w3.org/1998/Math/MathML",ot="http://www.w3.org/2000/svg",at="http://www.w3.org/1999/xhtml",it=at,lt=!1,ct=null,ut=k({},[rt,ot,at],N),st=["application/xhtml+xml","text/html"],mt=null,ft=i.createElement("form"),pt=function pt(e){return e instanceof RegExp||e instanceof Function;},dt=function dt(t){mt&&mt===t||(t&&"object"===e(t)||(t={}),t=L(t),ge=ge=-1===st.indexOf(t.PARSER_MEDIA_TYPE)?"text/html":t.PARSER_MEDIA_TYPE,ye="application/xhtml+xml"===ge?N:v,xe="ALLOWED_TAGS"in t?k({},t.ALLOWED_TAGS,ye):Oe,ke="ALLOWED_ATTR"in t?k({},t.ALLOWED_ATTR,ye):Le,ct="ALLOWED_NAMESPACES"in t?k({},t.ALLOWED_NAMESPACES,N):ut,tt="ADD_URI_SAFE_ATTR"in t?k(L(nt),t.ADD_URI_SAFE_ATTR,ye):nt,Qe="ADD_DATA_URI_TAGS"in t?k(L(et),t.ADD_DATA_URI_TAGS,ye):et,Ze="FORBID_CONTENTS"in t?k({},t.FORBID_CONTENTS,ye):Je,De="FORBID_TAGS"in t?k({},t.FORBID_TAGS,ye):{},Re="FORBID_ATTR"in t?k({},t.FORBID_ATTR,ye):{},Xe="USE_PROFILES"in t&&t.USE_PROFILES,Me=!1!==t.ALLOW_ARIA_ATTR,Ie=!1!==t.ALLOW_DATA_ATTR,Fe=t.ALLOW_UNKNOWN_PROTOCOLS||!1,Ue=!1!==t.ALLOW_SELF_CLOSE_IN_ATTR,He=t.SAFE_FOR_TEMPLATES||!1,ze=!1!==t.SAFE_FOR_XML,Pe=t.WHOLE_DOCUMENT||!1,Ge=t.RETURN_DOM||!1,We=t.RETURN_DOM_FRAGMENT||!1,qe=t.RETURN_TRUSTED_TYPE||!1,je=t.FORCE_BODY||!1,$e=!1!==t.SANITIZE_DOM,Ye=t.SANITIZE_NAMED_PROPS||!1,Ke=!1!==t.KEEP_CONTENT,Ve=t.IN_PLACE||!1,we=t.ALLOWED_URI_REGEXP||we,it=t.NAMESPACE||at,Ce=t.CUSTOM_ELEMENT_HANDLING||{},t.CUSTOM_ELEMENT_HANDLING&&pt(t.CUSTOM_ELEMENT_HANDLING.tagNameCheck)&&(Ce.tagNameCheck=t.CUSTOM_ELEMENT_HANDLING.tagNameCheck),t.CUSTOM_ELEMENT_HANDLING&&pt(t.CUSTOM_ELEMENT_HANDLING.attributeNameCheck)&&(Ce.attributeNameCheck=t.CUSTOM_ELEMENT_HANDLING.attributeNameCheck),t.CUSTOM_ELEMENT_HANDLING&&"boolean"==typeof t.CUSTOM_ELEMENT_HANDLING.allowCustomizedBuiltInElements&&(Ce.allowCustomizedBuiltInElements=t.CUSTOM_ELEMENT_HANDLING.allowCustomizedBuiltInElements),He&&(Ie=!1),We&&(Ge=!0),Xe&&(xe=k({},r(H)),ke=[],!0===Xe.html&&(k(xe,D),k(ke,z)),!0===Xe.svg&&(k(xe,R),k(ke,P),k(ke,j)),!0===Xe.svgFilters&&(k(xe,M),k(ke,P),k(ke,j)),!0===Xe.mathMl&&(k(xe,F),k(ke,B),k(ke,j))),t.ADD_TAGS&&(xe===Oe&&(xe=L(xe)),k(xe,t.ADD_TAGS,ye)),t.ADD_ATTR&&(ke===Le&&(ke=L(ke)),k(ke,t.ADD_ATTR,ye)),t.ADD_URI_SAFE_ATTR&&k(tt,t.ADD_URI_SAFE_ATTR,ye),t.FORBID_CONTENTS&&(Ze===Je&&(Ze=L(Ze)),k(Ze,t.FORBID_CONTENTS,ye)),Ke&&(xe["#text"]=!0),Pe&&k(xe,["html","head","body"]),xe.table&&(k(xe,["tbody"]),delete De.tbody),s&&s(t),mt=t);},ht=k({},["mi","mo","mn","ms","mtext"]),gt=k({},["annotation-xml"]),yt=k({},["title","style","font","a","script"]),bt=k({},R);k(bt,M),k(bt,I);var Tt=k({},F);k(Tt,U);var vt=function vt(e){T(o.removed,{element:e});try{e.parentNode.removeChild(e);}catch(t){try{e.outerHTML=le;}catch(t){e.remove();}}},Nt=function Nt(e,t){try{T(o.removed,{attribute:t.getAttributeNode(e),from:t});}catch(e){T(o.removed,{attribute:null,from:t});}if(t.removeAttribute(e),"is"===e&&!ke[e])if(Ge||We)try{vt(t);}catch(e){}else try{t.setAttribute(e,"");}catch(e){}},Et=function Et(e){var t,n;if(je)e="<remove></remove>"+e;else{var r=E(e,/^[\r\n\t ]+/);n=r&&r[0];}"application/xhtml+xml"===ge&&it===at&&(e='<html xmlns="http://www.w3.org/1999/xhtml"><head></head><body>'+e+"</body></html>");var o=ie?ie.createHTML(e):e;if(it===at)try{t=new g().parseFromString(o,ge);}catch(e){}if(!t||!t.documentElement){t=ue.createDocument(it,"template",null);try{t.documentElement.innerHTML=lt?le:o;}catch(e){}}var a=t.body||t.documentElement;return e&&n&&a.insertBefore(i.createTextNode(n),a.childNodes[0]||null),it===at?fe.call(t,Pe?"html":"body")[0]:Pe?t.documentElement:a;},At=function At(e){return se.call(e.ownerDocument||e,e,f.SHOW_ELEMENT|f.SHOW_COMMENT|f.SHOW_TEXT|f.SHOW_PROCESSING_INSTRUCTION|f.SHOW_CDATA_SECTION,null,!1);},St=function St(e){return e instanceof h&&("string"!=typeof e.nodeName||"string"!=typeof e.textContent||"function"!=typeof e.removeChild||!(e.attributes instanceof d)||"function"!=typeof e.removeAttribute||"function"!=typeof e.setAttribute||"string"!=typeof e.namespaceURI||"function"!=typeof e.insertBefore||"function"!=typeof e.hasChildNodes);},_t=function _t(t){return"object"===e(u)?t instanceof u:t&&"object"===e(t)&&"number"==typeof t.nodeType&&"string"==typeof t.nodeName;},wt=function wt(e,t,n){he[e]&&y(he[e],function(e){e.call(o,t,n,mt);});},xt=function xt(e){var t;if(wt("beforeSanitizeElements",e,null),St(e))return vt(e),!0;if(w(/[\u0080-\uFFFF]/,e.nodeName))return vt(e),!0;var n=ye(e.nodeName);if(wt("uponSanitizeElement",e,{tagName:n,allowedTags:xe}),e.hasChildNodes()&&!_t(e.firstElementChild)&&(!_t(e.content)||!_t(e.content.firstElementChild))&&w(/<[/\w]/g,e.innerHTML)&&w(/<[/\w]/g,e.textContent))return vt(e),!0;if("select"===n&&w(/<template/i,e.innerHTML))return vt(e),!0;if(7===e.nodeType)return vt(e),!0;if(ze&&8===e.nodeType&&w(/<[/\w]/g,e.data))return vt(e),!0;if(!xe[n]||De[n]){if(!De[n]&&kt(n)){if(Ce.tagNameCheck instanceof RegExp&&w(Ce.tagNameCheck,n))return!1;if(Ce.tagNameCheck instanceof Function&&Ce.tagNameCheck(n))return!1;}if(Ke&&!Ze[n]){var r=oe(e)||e.parentNode,a=re(e)||e.childNodes;if(a&&r)for(var i=a.length-1;i>=0;--i){var l=te(a[i],!0);l.__removalCount=(e.__removalCount||0)+1,r.insertBefore(l,ne(e));}}return vt(e),!0;}return e instanceof m&&!function(e){var t=oe(e);t&&t.tagName||(t={namespaceURI:it,tagName:"template"});var n=v(e.tagName),r=v(t.tagName);return!!ct[e.namespaceURI]&&(e.namespaceURI===ot?t.namespaceURI===at?"svg"===n:t.namespaceURI===rt?"svg"===n&&("annotation-xml"===r||ht[r]):Boolean(bt[n]):e.namespaceURI===rt?t.namespaceURI===at?"math"===n:t.namespaceURI===ot?"math"===n&&gt[r]:Boolean(Tt[n]):e.namespaceURI===at?!(t.namespaceURI===ot&&!gt[r])&&!(t.namespaceURI===rt&&!ht[r])&&!Tt[n]&&(yt[n]||!bt[n]):!("application/xhtml+xml"!==ge||!ct[e.namespaceURI]));}(e)?(vt(e),!0):"noscript"!==n&&"noembed"!==n&&"noframes"!==n||!w(/<\/no(script|embed|frames)/i,e.innerHTML)?(He&&3===e.nodeType&&(t=e.textContent,t=A(t,be," "),t=A(t,Te," "),t=A(t,ve," "),e.textContent!==t&&(T(o.removed,{element:e.cloneNode()}),e.textContent=t)),wt("afterSanitizeElements",e,null),!1):(vt(e),!0);},Ot=function Ot(e,t,n){if($e&&("id"===t||"name"===t)&&(n in i||n in ft))return!1;if(Ie&&!Re[t]&&w(Ne,t));else if(Me&&w(Ee,t));else if(!ke[t]||Re[t]){if(!(kt(e)&&(Ce.tagNameCheck instanceof RegExp&&w(Ce.tagNameCheck,e)||Ce.tagNameCheck instanceof Function&&Ce.tagNameCheck(e))&&(Ce.attributeNameCheck instanceof RegExp&&w(Ce.attributeNameCheck,t)||Ce.attributeNameCheck instanceof Function&&Ce.attributeNameCheck(t))||"is"===t&&Ce.allowCustomizedBuiltInElements&&(Ce.tagNameCheck instanceof RegExp&&w(Ce.tagNameCheck,n)||Ce.tagNameCheck instanceof Function&&Ce.tagNameCheck(n))))return!1;}else if(tt[t]);else if(w(we,A(n,Se,"")));else if("src"!==t&&"xlink:href"!==t&&"href"!==t||"script"===e||0!==S(n,"data:")||!Qe[e]){if(Fe&&!w(Ae,A(n,Se,"")));else if(n)return!1;}else;return!0;},kt=function kt(e){return"annotation-xml"!==e&&E(e,_e);},Lt=function Lt(t){var n,r,a,i;wt("beforeSanitizeAttributes",t,null);var l=t.attributes;if(l&&!St(t)){var c={attrName:"",attrValue:"",keepAttr:!0,allowedAttributes:ke};for(i=l.length;i--;){var u=n=l[i],s=u.name,m=u.namespaceURI;if(r="value"===s?n.value:_(n.value),a=ye(s),c.attrName=a,c.attrValue=r,c.keepAttr=!0,c.forceKeepAttr=void 0,wt("uponSanitizeAttribute",t,c),r=c.attrValue,!c.forceKeepAttr&&(Nt(s,t),c.keepAttr))if(Ue||!w(/\/>/i,r)){He&&(r=A(r,be," "),r=A(r,Te," "),r=A(r,ve," "));var f=ye(t.nodeName);if(Ot(f,a,r))if(!Ye||"id"!==a&&"name"!==a||(Nt(s,t),r="user-content-"+r),ze&&w(/((--!?|])>)|<\/(style|title)/i,r))Nt(s,t);else{if(ie&&"object"===e(O)&&"function"==typeof O.getAttributeType)if(m);else switch(O.getAttributeType(f,a)){case"TrustedHTML":r=ie.createHTML(r);break;case"TrustedScriptURL":r=ie.createScriptURL(r);}try{m?t.setAttributeNS(m,s,r):t.setAttribute(s,r),St(t)?vt(t):b(o.removed);}catch(e){}}}else Nt(s,t);}wt("afterSanitizeAttributes",t,null);}},Ct=function e(t){var n,r=At(t);for(wt("beforeSanitizeShadowDOM",t,null);n=r.nextNode();)wt("uponSanitizeShadowNode",n,null),xt(n),Lt(n),n.content instanceof l&&e(n.content);wt("afterSanitizeShadowDOM",t,null);};return o.sanitize=function(t){var r,i,c,s,m,f=arguments.length>1&&void 0!==arguments[1]?arguments[1]:{};if((lt=!t)&&(t="\x3c!--\x3e"),"string"!=typeof t&&!_t(t)){if("function"!=typeof t.toString)throw x("toString is not a function");if("string"!=typeof(t=t.toString()))throw x("dirty is not a string, aborting");}if(!o.isSupported){if("object"===e(n.toStaticHTML)||"function"==typeof n.toStaticHTML){if("string"==typeof t)return n.toStaticHTML(t);if(_t(t))return n.toStaticHTML(t.outerHTML);}return t;}if(Be||dt(f),o.removed=[],"string"==typeof t&&(Ve=!1),Ve){if(t.nodeName){var p=ye(t.nodeName);if(!xe[p]||De[p])throw x("root node is forbidden and cannot be sanitized in-place");}}else if(t instanceof u)1===(i=(r=Et("\x3c!----\x3e")).ownerDocument.importNode(t,!0)).nodeType&&"BODY"===i.nodeName||"HTML"===i.nodeName?r=i:r.appendChild(i);else{if(!Ge&&!He&&!Pe&&-1===t.indexOf("<"))return ie&&qe?ie.createHTML(t):t;if(!(r=Et(t)))return Ge?null:qe?le:"";}r&&je&&vt(r.firstChild);for(var d=At(Ve?t:r);c=d.nextNode();)3===c.nodeType&&c===s||(xt(c),Lt(c),c.content instanceof l&&Ct(c.content),s=c);if(s=null,Ve)return t;if(Ge){if(We)for(m=me.call(r.ownerDocument);r.firstChild;)m.appendChild(r.firstChild);else m=r;return(ke.shadowroot||ke.shadowrootmod)&&(m=pe.call(a,m,!0)),m;}var h=Pe?r.outerHTML:r.innerHTML;return Pe&&xe["!doctype"]&&r.ownerDocument&&r.ownerDocument.doctype&&r.ownerDocument.doctype.name&&w(Z,r.ownerDocument.doctype.name)&&(h="<!DOCTYPE "+r.ownerDocument.doctype.name+">\n"+h),He&&(h=A(h,be," "),h=A(h,Te," "),h=A(h,ve," ")),ie&&qe?ie.createHTML(h):h;},o.setConfig=function(e){dt(e),Be=!0;},o.clearConfig=function(){mt=null,Be=!1;},o.isValidAttribute=function(e,t,n){mt||dt({});var r=ye(e),o=ye(t);return Ot(r,o,n);},o.addHook=function(e,t){"function"==typeof t&&(he[e]=he[e]||[],T(he[e],t));},o.removeHook=function(e){if(he[e])return b(he[e]);},o.removeHooks=function(e){he[e]&&(he[e]=[]);},o.removeAllHooks=function(){he={};},o;}();return ee;});
 </script>
 <script>
 !function(t,e){"object"==typeof exports&&"object"==typeof module?module.exports=e(require("xmlbuilder")):"function"==typeof define&&define.amd?define(["xmlbuilder"],e):"object"==typeof exports?exports.RSSParser=e(require("xmlbuilder")):t.RSSParser=e(t.xmlbuilder);}(this,function(t){return function(t){var e={};function r(n){if(e[n])return e[n].exports;var i=e[n]={i:n,l:!1,exports:{}};return t[n].call(i.exports,i,i.exports,r),i.l=!0,i.exports;}return r.m=t,r.c=e,r.d=function(t,e,n){r.o(t,e)||Object.defineProperty(t,e,{enumerable:!0,get:n});},r.r=function(t){"undefined"!=typeof Symbol&&Symbol.toStringTag&&Object.defineProperty(t,Symbol.toStringTag,{value:"Module"}),Object.defineProperty(t,"__esModule",{value:!0});},r.t=function(t,e){if(1&e&&(t=r(t)),8&e)return t;if(4&e&&"object"==typeof t&&t&&t.__esModule)return t;var n=Object.create(null);if(r.r(n),Object.defineProperty(n,"default",{enumerable:!0,value:t}),2&e&&"string"!=typeof t)for(var i in t)r.d(n,i,function(e){return t[e];}.bind(null,i));return n;},r.n=function(t){var e=t&&t.__esModule?function(){return t.default;}:function(){return t;};return r.d(e,"a",e),e;},r.o=function(t,e){return Object.prototype.hasOwnProperty.call(t,e);},r.p="",r(r.s=30);}([function(t,e){function r(t){return(r="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(t){return typeof t;}:function(t){return t&&"function"==typeof Symbol&&t.constructor===Symbol&&t!==Symbol.prototype?"symbol":typeof t;})(t);}var n;n=function(){return this;}();try{n=n||new Function("return this")();}catch(t){"object"===("undefined"==typeof window?"undefined":r(window))&&(n=window);}t.exports=n;},function(t,e){"function"==typeof Object.create?t.exports=function(t,e){t.super_=e,t.prototype=Object.create(e.prototype,{constructor:{value:t,enumerable:!1,writable:!0,configurable:!0}});}:t.exports=function(t,e){t.super_=e;var r=function r(){};r.prototype=e.prototype,t.prototype=new r(),t.prototype.constructor=t;};},function(t,e,r){"use strict";var n=r(7),i=Object.keys||function(t){var e=[];for(var r in t)e.push(r);return e;};t.exports=h;var o=r(6);o.inherits=r(1);var s=r(18),a=r(10);o.inherits(h,s);for(var u=i(a.prototype),c=0;c<u.length;c++){var l=u[c];h.prototype[l]||(h.prototype[l]=a.prototype[l]);}function h(t){if(!(this instanceof h))return new h(t);s.call(this,t),a.call(this,t),t&&!1===t.readable&&(this.readable=!1),t&&!1===t.writable&&(this.writable=!1),this.allowHalfOpen=!0,t&&!1===t.allowHalfOpen&&(this.allowHalfOpen=!1),this.once("end",f);}function f(){this.allowHalfOpen||this._writableState.ended||n.nextTick(p,this);}function p(t){t.end();}Object.defineProperty(h.prototype,"writableHighWaterMark",{enumerable:!1,get:function get(){return this._writableState.highWaterMark;}}),Object.defineProperty(h.prototype,"destroyed",{get:function get(){return void 0!==this._readableState&&void 0!==this._writableState&&this._readableState.destroyed&&this._writableState.destroyed;},set:function set(t){void 0!==this._readableState&&void 0!==this._writableState&&(this._readableState.destroyed=t,this._writableState.destroyed=t);}}),h.prototype._destroy=function(t,e){this.push(null),this.end(),n.nextTick(e,t);};},function(t,e,r){"use strict";(function(t){/*!
@@ -4778,1683 +4778,1685 @@ function _iterableToArray(r) { var e = "undefined" != typeof Symbol && r[Symbol.
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
 function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
-var $ = function $(id) {
-  return document.getElementById(id);
-};
-var load_ = function load_(k, d) {
-  var _a;
-  try {
-    return (_a = JSON.parse(localStorage.getItem(k))) != null ? _a : d;
-  } catch (_unused) {
-    return d;
+(function () {
+  var $ = function $(id) {
+    return document.getElementById(id);
+  };
+  var load_ = function load_(k, d) {
+    var _a;
+    try {
+      return (_a = JSON.parse(localStorage.getItem(k))) != null ? _a : d;
+    } catch (_unused) {
+      return d;
+    }
+  };
+  var save = function save(k, v) {
+    try {
+      localStorage.setItem(k, JSON.stringify(v));
+    } catch (_unused2) {}
+  };
+  var feeds = load_("feeds", [{
+    name: "Trump’s Truth",
+    url: "https://www.trumpstruth.org/feed",
+    lang: "en"
+  }, {
+    name: "苦勞網",
+    url: "https://www.coolloud.org.tw/rss.xml",
+    lang: "zh-TW"
+  }]);
+  var read = new Set(load_("read", [])),
+    stars = load_("stars", {}),
+    tr = load_("tr", {});
+  var nav_ = navigator.language.toLowerCase();
+  var lang = load_("lang", nav_.startsWith("zh") ? /cn|sg|hans/.test(nav_) ? "zh-CN" : "zh-TW" : ["ja", "ko"].find(function (x) {
+    return nav_.startsWith(x);
+  }) || "en");
+  var fs = load_("fs", 18),
+    items = [],
+    sel = 0,
+    open = null,
+    page = 0,
+    original = false,
+    loaded = 0,
+    seq = 0;
+  var pos = load_("pos", {});
+  var lh = load_("lh", 1.7),
+    resume = 0,
+    vis = [];
+  var filter = function filter() {
+    var m = $("mode").value,
+      q = $("q").value.trim().toLowerCase();
+    return (m === "book" ? book : m === "star" ? Object.values(stars) : items).filter(function (i) {
+      return (m !== "unread" || !read.has(i.id)) && (!q || (i.title + " " + i.text).toLowerCase().includes(q));
+    });
+  };
+  var restore = function restore() {
+    if (open && resume) page = Math.round(resume * pages());
+  };
+  var cur = function cur() {
+    return feeds[$("feed").value];
+  };
+  var status = function status(s) {
+    return $("status").textContent = s;
+  };
+  var h = function h(tag, text) {
+    var n = document.createElement(tag);
+    if (text != null) n.textContent = text;
+    return n;
+  };
+  function get(_x) {
+    return _get.apply(this, arguments);
   }
-};
-var save = function save(k, v) {
-  try {
-    localStorage.setItem(k, JSON.stringify(v));
-  } catch (_unused2) {}
-};
-var feeds = load_("feeds", [{
-  name: "Trump’s Truth",
-  url: "https://www.trumpstruth.org/feed",
-  lang: "en"
-}, {
-  name: "苦勞網",
-  url: "https://www.coolloud.org.tw/rss.xml",
-  lang: "zh-TW"
-}]);
-var read = new Set(load_("read", [])),
-  stars = load_("stars", {}),
-  tr = load_("tr", {});
-var nav_ = navigator.language.toLowerCase();
-var lang = load_("lang", nav_.startsWith("zh") ? /cn|sg|hans/.test(nav_) ? "zh-CN" : "zh-TW" : ["ja", "ko"].find(function (x) {
-  return nav_.startsWith(x);
-}) || "en");
-var fs = load_("fs", 18),
-  items = [],
-  sel = 0,
-  open = null,
-  page = 0,
-  original = false,
-  loaded = 0,
-  seq = 0;
-var pos = load_("pos", {});
-var lh = load_("lh", 1.7),
-  resume = 0,
-  vis = [];
-var filter = function filter() {
-  var m = $("mode").value,
-    q = $("q").value.trim().toLowerCase();
-  return (m === "book" ? book : m === "star" ? Object.values(stars) : items).filter(function (i) {
-    return (m !== "unread" || !read.has(i.id)) && (!q || (i.title + " " + i.text).toLowerCase().includes(q));
+  function _get() {
+    _get = _asyncToGenerator(_regenerator().m(function _callee7(url) {
+      var r;
+      return _regenerator().w(function (_context8) {
+        while (1) switch (_context8.n) {
+          case 0:
+            _context8.n = 1;
+            return fetch(url, {
+              signal: AbortSignal.timeout(12e3)
+            });
+          case 1:
+            r = _context8.v;
+            if (r.ok) {
+              _context8.n = 2;
+              break;
+            }
+            throw new Error("HTTP " + r.status);
+          case 2:
+            return _context8.a(2, r.text());
+        }
+      }, _callee7);
+    }));
+    return _get.apply(this, arguments);
+  }
+  var rss = new RSSParser({
+    customFields: {
+      item: [["media:content", "media", {
+        keepArray: true
+      }], ["media:thumbnail", "thumbs", {
+        keepArray: true
+      }]]
+    }
   });
-};
-var restore = function restore() {
-  if (open && resume) page = Math.round(resume * pages());
-};
-var cur = function cur() {
-  return feeds[$("feed").value];
-};
-var status = function status(s) {
-  return $("status").textContent = s;
-};
-var h = function h(tag, text) {
-  var n = document.createElement(tag);
-  if (text != null) n.textContent = text;
-  return n;
-};
-function get(_x) {
-  return _get.apply(this, arguments);
-}
-function _get() {
-  _get = _asyncToGenerator(_regenerator().m(function _callee7(url) {
-    var r;
-    return _regenerator().w(function (_context8) {
-      while (1) switch (_context8.n) {
-        case 0:
-          _context8.n = 1;
-          return fetch(url, {
-            signal: AbortSignal.timeout(12e3)
-          });
-        case 1:
-          r = _context8.v;
-          if (r.ok) {
-            _context8.n = 2;
-            break;
-          }
-          throw new Error("HTTP " + r.status);
-        case 2:
-          return _context8.a(2, r.text());
-      }
-    }, _callee7);
-  }));
-  return _get.apply(this, arguments);
-}
-var rss = new RSSParser({
-  customFields: {
-    item: [["media:content", "media", {
-      keepArray: true
-    }], ["media:thumbnail", "thumbs", {
-      keepArray: true
-    }]]
+  function parse(_x2) {
+    return _parse.apply(this, arguments);
   }
-});
-function parse(_x2) {
-  return _parse.apply(this, arguments);
-}
-function _parse() {
-  _parse = _asyncToGenerator(_regenerator().m(function _callee8(xml) {
-    var feed;
-    return _regenerator().w(function (_context9) {
-      while (1) switch (_context9.n) {
-        case 0:
-          _context9.n = 1;
-          return rss.parseString(xml);
-        case 1:
-          feed = _context9.v;
-          return _context9.a(2, feed.items.map(function (it) {
-            var link = it.link || "",
-              raw = new DOMParser().parseFromString(it["content:encoded"] || it.content || it.summary || "", "text/html");
-            var box = h("div");
-            box.innerHTML = DOMPurify.sanitize((raw.querySelector(".field-name-body") || raw.body).innerHTML, {
-              FORBID_TAGS: ["style", "form"],
-              FORBID_ATTR: ["style", "class", "id", "width", "height", "srcset"]
-            });
-            box.querySelectorAll("a[href],img[src]").forEach(function (e) {
-              var a = e.tagName === "IMG" ? "src" : "href";
-              try {
-                e.setAttribute(a, new URL(e.getAttribute(a), link).href);
-              } catch (_unused5) {}
-              if (a === "href") {
-                e.target = "_blank";
-                e.rel = "noopener";
-              }
-            });
-            [].concat(_toConsumableArray(it.thumbs || []), _toConsumableArray((it.media || []).flatMap(function (m) {
-              return m["media:thumbnail"] || [];
-            }))).forEach(function (m) {
-              var _a;
-              if (!/^https?:/.test((_a = m.$) == null ? void 0 : _a.url)) return;
-              var i = h("img");
-              i.src = m.$.url;
-              box.append(i);
-            });
-            if (cur().titleOnly) box.textContent = "資料來源：中央氣象署。詳細內容請點「來源頁面」。";
-            var c = box.cloneNode(true);
-            c.querySelectorAll("br,p,li,h2,h3,blockquote").forEach(function (e) {
-              return e.after("\n");
-            });
-            return {
-              id: it.guid || it.id || link,
-              link: link,
-              title: (it.title || "（無標題）").replace(/\s+/g, " "),
-              date: it.pubDate ? new Date(it.pubDate).toLocaleString() : "",
-              html: box.innerHTML,
-              text: c.textContent.replace(/\n\s*\n+/g, "\n").trim()
-            };
-          }));
-      }
-    }, _callee8);
-  }));
-  return _parse.apply(this, arguments);
-}
-function refresh() {
-  return _refresh.apply(this, arguments);
-}
-function _refresh() {
-  _refresh = _asyncToGenerator(_regenerator().m(function _callee9() {
-    var f, mine, key, p, local, _i, _arr, u, xml, list, why, st, old, _list, _t10, _t11, _t12, _t13, _t14, _t15, _t16;
-    return _regenerator().w(function (_context0) {
-      while (1) switch (_context0.p = _context0.n) {
-        case 0:
-          f = cur(), mine = ++seq, key = "xml:" + f.url;
-          items = [];
-          open = null;
-          sel = 0;
-          status("讀取中…");
-          render();
-          p = encodeURIComponent(f.url);
-          local = f.file && "feeds/" + f.file;
-          _i = 0, _arr = [].concat(_toConsumableArray(local && location.protocol.startsWith("http") ? [local + "?t=" + Date.now()] : []), _toConsumableArray(location.protocol.startsWith("http") ? ["/proxy?url=" + p] : []), [f.url, "https://api.allorigins.win/raw?url=" + p, "https://api.codetabs.com/v1/proxy?quest=" + p, "https://corsproxy.io/?url=" + p]);
-        case 1:
-          if (!(_i < _arr.length)) {
-            _context0.n = 8;
+  function _parse() {
+    _parse = _asyncToGenerator(_regenerator().m(function _callee8(xml) {
+      var feed;
+      return _regenerator().w(function (_context9) {
+        while (1) switch (_context9.n) {
+          case 0:
+            _context9.n = 1;
+            return rss.parseString(xml);
+          case 1:
+            feed = _context9.v;
+            return _context9.a(2, feed.items.map(function (it) {
+              var link = it.link || "",
+                raw = new DOMParser().parseFromString(it["content:encoded"] || it.content || it.summary || "", "text/html");
+              var box = h("div");
+              box.innerHTML = DOMPurify.sanitize((raw.querySelector(".field-name-body") || raw.body).innerHTML, {
+                FORBID_TAGS: ["style", "form"],
+                FORBID_ATTR: ["style", "class", "id", "width", "height", "srcset"]
+              });
+              box.querySelectorAll("a[href],img[src]").forEach(function (e) {
+                var a = e.tagName === "IMG" ? "src" : "href";
+                try {
+                  e.setAttribute(a, new URL(e.getAttribute(a), link).href);
+                } catch (_unused5) {}
+                if (a === "href") {
+                  e.target = "_blank";
+                  e.rel = "noopener";
+                }
+              });
+              [].concat(_toConsumableArray(it.thumbs || []), _toConsumableArray((it.media || []).flatMap(function (m) {
+                return m["media:thumbnail"] || [];
+              }))).forEach(function (m) {
+                var _a;
+                if (!/^https?:/.test((_a = m.$) == null ? void 0 : _a.url)) return;
+                var i = h("img");
+                i.src = m.$.url;
+                box.append(i);
+              });
+              if (cur().titleOnly) box.textContent = "資料來源：中央氣象署。詳細內容請點「來源頁面」。";
+              var c = box.cloneNode(true);
+              c.querySelectorAll("br,p,li,h2,h3,blockquote").forEach(function (e) {
+                return e.after("\n");
+              });
+              return {
+                id: it.guid || it.id || link,
+                link: link,
+                title: (it.title || "（無標題）").replace(/\s+/g, " "),
+                date: it.pubDate ? new Date(it.pubDate).toLocaleString() : "",
+                html: box.innerHTML,
+                text: c.textContent.replace(/\n\s*\n+/g, "\n").trim()
+              };
+            }));
+        }
+      }, _callee8);
+    }));
+    return _parse.apply(this, arguments);
+  }
+  function refresh() {
+    return _refresh.apply(this, arguments);
+  }
+  function _refresh() {
+    _refresh = _asyncToGenerator(_regenerator().m(function _callee9() {
+      var f, mine, key, p, local, _i, _arr, u, xml, list, why, st, old, _list, _t10, _t11, _t12, _t13, _t14, _t15, _t16;
+      return _regenerator().w(function (_context0) {
+        while (1) switch (_context0.p = _context0.n) {
+          case 0:
+            f = cur(), mine = ++seq, key = "xml:" + f.url;
+            items = [];
+            open = null;
+            sel = 0;
+            status("讀取中…");
+            render();
+            p = encodeURIComponent(f.url);
+            local = f.file && "feeds/" + f.file;
+            _i = 0, _arr = [].concat(_toConsumableArray(local && location.protocol.startsWith("http") ? [local + "?t=" + Date.now()] : []), _toConsumableArray(location.protocol.startsWith("http") ? ["/proxy?url=" + p] : []), [f.url, "https://api.allorigins.win/raw?url=" + p, "https://api.codetabs.com/v1/proxy?quest=" + p, "https://corsproxy.io/?url=" + p]);
+          case 1:
+            if (!(_i < _arr.length)) {
+              _context0.n = 8;
+              break;
+            }
+            u = _arr[_i];
+            _context0.p = 2;
+            _context0.n = 3;
+            return get(u);
+          case 3:
+            xml = _context0.v;
+            _context0.n = 4;
+            return parse(xml);
+          case 4:
+            list = _context0.v;
+            if (!(mine !== seq)) {
+              _context0.n = 5;
+              break;
+            }
+            return _context0.a(2);
+          case 5:
+            items = list;
+            loaded = Date.now();
+            save(key, xml);
+            status("已更新");
+            return _context0.a(2, render());
+          case 6:
+            _context0.p = 6;
+            _t10 = _context0.v;
+            if (!(mine !== seq)) {
+              _context0.n = 7;
+              break;
+            }
+            return _context0.a(2);
+          case 7:
+            _i++;
+            _context0.n = 1;
             break;
-          }
-          u = _arr[_i];
-          _context0.p = 2;
-          _context0.n = 3;
-          return get(u);
-        case 3:
-          xml = _context0.v;
-          _context0.n = 4;
-          return parse(xml);
-        case 4:
-          list = _context0.v;
-          if (!(mine !== seq)) {
-            _context0.n = 5;
+          case 8:
+            why = "";
+            if (!local) {
+              _context0.n = 16;
+              break;
+            }
+            _context0.p = 9;
+            _t11 = parse;
+            _context0.n = 10;
+            return get(local + "?t=" + Date.now());
+          case 10:
+            _context0.n = 11;
+            return _t11(_context0.v);
+          case 11:
+            _context0.n = 13;
             break;
-          }
-          return _context0.a(2);
-        case 5:
-          items = list;
-          loaded = Date.now();
-          save(key, xml);
-          status("已更新");
-          return _context0.a(2, render());
-        case 6:
-          _context0.p = 6;
-          _t10 = _context0.v;
-          if (!(mine !== seq)) {
-            _context0.n = 7;
-            break;
-          }
-          return _context0.a(2);
-        case 7:
-          _i++;
-          _context0.n = 1;
-          break;
-        case 8:
-          why = "";
-          if (!local) {
+          case 12:
+            _context0.p = 12;
+            _t12 = _context0.v;
+            why = "網頁讀取：" + _t12.message;
+          case 13:
+            _context0.p = 13;
+            _t13 = JSON;
+            _t14 = _t13.parse;
+            _context0.n = 14;
+            return get("feeds/status.json?t=" + Date.now());
+          case 14:
+            _t15 = f.file;
+            st = _t14.call(_t13, _context0.v)[_t15];
+            if (st) why = st.ok ? why : "抓取：" + st.msg;
             _context0.n = 16;
             break;
-          }
-          _context0.p = 9;
-          _t11 = parse;
-          _context0.n = 10;
-          return get(local + "?t=" + Date.now());
-        case 10:
-          _context0.n = 11;
-          return _t11(_context0.v);
-        case 11:
-          _context0.n = 13;
-          break;
-        case 12:
-          _context0.p = 12;
-          _t12 = _context0.v;
-          why = "網頁讀取：" + _t12.message;
-        case 13:
-          _context0.p = 13;
-          _t13 = JSON;
-          _t14 = _t13.parse;
-          _context0.n = 14;
-          return get("feeds/status.json?t=" + Date.now());
-        case 14:
-          _t15 = f.file;
-          st = _t14.call(_t13, _context0.v)[_t15];
-          if (st) why = st.ok ? why : "抓取：" + st.msg;
-          _context0.n = 16;
-          break;
-        case 15:
-          _context0.p = 15;
-          _t16 = _context0.v;
-        case 16:
-          if (!(mine !== seq)) {
-            _context0.n = 17;
-            break;
-          }
-          return _context0.a(2);
-        case 17:
-          old = load_(key);
-          if (!old) {
-            _context0.n = 20;
-            break;
-          }
-          _context0.n = 18;
-          return parse(old);
-        case 18:
-          _list = _context0.v;
-          if (!(mine !== seq)) {
-            _context0.n = 19;
-            break;
-          }
-          return _context0.a(2);
-        case 19:
-          items = _list;
-          status("離線快取。" + why.slice(0, 80));
-          _context0.n = 21;
-          break;
-        case 20:
-          status("讀取失敗。" + why.slice(0, 120));
-        case 21:
-          render();
-        case 22:
-          return _context0.a(2);
-      }
-    }, _callee9, null, [[13, 15], [9, 12], [2, 6]]);
-  }));
-  return _refresh.apply(this, arguments);
-}
-function chunks(s, max) {
-  var out = [];
-  while (s.length > max) {
-    var i = _callSpread(Math.max, Math, _toConsumableArray(["\n", "。", ". ", " "].map(function (x) {
-      return s.lastIndexOf(x, max - 1);
-    })));
-    i = i < max / 3 ? max : i + 1;
-    out.push(s.slice(0, i));
-    s = s.slice(i);
-  }
-  return out.concat(s);
-}
-function translate(_x3) {
-  return _translate.apply(this, arguments);
-}
-function _translate() {
-  _translate = _asyncToGenerator(_regenerator().m(function _callee10(text) {
-    var from,
-      to,
-      key,
-      zh,
-      engines,
-      _i2,
-      _engines,
-      _engines$_i,
-      max,
-      run,
-      out,
-      _iterator2,
-      _step2,
-      c,
-      _args11 = arguments,
-      _t21,
-      _t22,
-      _t23,
-      _t24,
-      _t25;
-    return _regenerator().w(function (_context11) {
-      while (1) switch (_context11.p = _context11.n) {
-        case 0:
-          from = _args11.length > 1 && _args11[1] !== undefined ? _args11[1] : cur().lang;
-          if (!(from === lang)) {
-            _context11.n = 1;
-            break;
-          }
-          return _context11.a(2, text);
-        case 1:
-          to = lang, key = to + "|" + text;
-          if (!tr[key]) {
-            _context11.n = 2;
-            break;
-          }
-          return _context11.a(2, tr[key]);
-        case 2:
-          zh = from.startsWith("zh");
-          engines = [[zh ? 500 : 1200, (function () {
-            var _ref0 = _asyncToGenerator(_regenerator().m(function _callee0(t) {
-              var _t17, _t18;
-              return _regenerator().w(function (_context1) {
-                while (1) switch (_context1.n) {
-                  case 0:
-                    _t17 = JSON;
-                    _t18 = _t17.parse;
-                    _context1.n = 1;
-                    return get("https://translate.googleapis.com/translate_a/single?client=gtx&sl=".concat(from, "&tl=").concat(to, "&dt=t&q=").concat(encodeURIComponent(t)));
-                  case 1:
-                    return _context1.a(2, _t18.call(_t17, _context1.v)[0].map(function (x) {
-                      return x[0];
-                    }).join(""));
-                }
-              }, _callee0);
-            }));
-            return function (_x15) {
-              return _ref0.apply(this, arguments);
-            };
-          }())], [zh ? 150 : 450, (function () {
-            var _ref1 = _asyncToGenerator(_regenerator().m(function _callee1(t) {
-              var j, _t19, _t20;
-              return _regenerator().w(function (_context10) {
-                while (1) switch (_context10.n) {
-                  case 0:
-                    _t19 = JSON;
-                    _t20 = _t19.parse;
-                    _context10.n = 1;
-                    return get("https://api.mymemory.translated.net/get?langpair=".concat(from, "|").concat(to, "&q=").concat(encodeURIComponent(t)));
-                  case 1:
-                    j = _t20.call(_t19, _context10.v);
-                    if (!(+j.responseStatus !== 200)) {
-                      _context10.n = 2;
-                      break;
-                    }
-                    throw 0;
-                  case 2:
-                    return _context10.a(2, j.responseData.translatedText);
-                }
-              }, _callee1);
-            }));
-            return function (_x16) {
-              return _ref1.apply(this, arguments);
-            };
-          }())]];
-          _i2 = 0, _engines = engines;
-        case 3:
-          if (!(_i2 < _engines.length)) {
-            _context11.n = 15;
-            break;
-          }
-          _engines$_i = _slicedToArray(_engines[_i2], 2), max = _engines$_i[0], run = _engines$_i[1];
-          _context11.p = 4;
-          out = "";
-          _iterator2 = _createForOfIteratorHelper(chunks(text, max));
-          _context11.p = 5;
-          _iterator2.s();
-        case 6:
-          if ((_step2 = _iterator2.n()).done) {
-            _context11.n = 9;
-            break;
-          }
-          c = _step2.value;
-          _t21 = out;
-          _context11.n = 7;
-          return run(c);
-        case 7:
-          _t22 = _context11.v;
-          _t23 = c.endsWith("\n") ? "\n" : "";
-          out = _t21 += _t22 + _t23;
-        case 8:
-          _context11.n = 6;
-          break;
-        case 9:
-          _context11.n = 11;
-          break;
-        case 10:
-          _context11.p = 10;
-          _t24 = _context11.v;
-          _iterator2.e(_t24);
-        case 11:
-          _context11.p = 11;
-          _iterator2.f();
-          return _context11.f(11);
-        case 12:
-          tr[key] = out;
-          save("tr", Object.fromEntries(Object.entries(tr).slice(-150)));
-          return _context11.a(2, out);
-        case 13:
-          _context11.p = 13;
-          _t25 = _context11.v;
-        case 14:
-          _i2++;
-          _context11.n = 3;
-          break;
-        case 15:
-          status("翻譯失敗，顯示原文");
-          return _context11.a(2, null);
-      }
-    }, _callee10, null, [[5, 10, 11, 12], [4, 13]]);
-  }));
-  return _translate.apply(this, arguments);
-}
-var step = function step() {
-  return $("view").clientWidth + 36;
-};
-var pages = function pages() {
-  return Math.max(1, Math.ceil(($("flow").scrollWidth + 36) / step() - 0.05));
-};
-function turn() {
-  page = Math.max(0, Math.min(page, pages() - 1));
-  $("flow").style.transform = "translateX(".concat(-page * step(), "px)");
-  $("pos").textContent = open ? "".concat(page + 1, " / ").concat(pages(), " 頁") : vis.length ? "".concat(sel + 1, " / ").concat(vis.length, " 則") : "";
-}
-var listCols = function listCols() {
-  var w = $("view").clientWidth;
-  return w >= 1100 ? 3 : w >= 640 ? 2 : 1;
-};
-var perPage = function perPage() {
-  return Math.max(1, Math.floor($("view").clientHeight / (fs * 4.2))) * listCols();
-};
-function render() {
-  var flow = $("flow"),
-    from = (open == null ? void 0 : open.lang) || cur().lang,
-    need = from !== lang;
-  document.documentElement.style.setProperty("--lh", lh);
-  document.documentElement.style.setProperty("--fs", fs + "px");
-  var w = $("view").clientWidth,
-    cols = open && !open.pdf && w >= 900 ? 2 : 1;
-  flow.style.columnWidth = flow.style.webkitColumnWidth = (w - 36 * (cols - 1)) / cols + "px";
-  flow.classList.toggle("list", !open);
-  flow.style.gridTemplateColumns = "repeat(" + listCols() + ",minmax(0,1fr))";
-  flow.style.transform = "";
-  flow.replaceChildren();
-  if (!open) {
-    page = 0;
-    vis = filter();
-    sel = Math.max(0, Math.min(sel, vis.length - 1));
-    if (!vis.length && items.length) flow.append(h("p", "沒有符合的文章"));
-    var n = perPage(),
-      start = Math.floor(sel / n) * n;
-    vis.slice(start, start + n).forEach(function (it2, k) {
-      var i = start + k,
-        b = h("button"),
-        t = h("span", it2.title);
-      b.className = "row" + (i === sel ? " sel" : "");
-      b.append(t, h("small", "".concat(read.has(it2.id) ? "已讀" : "● 未讀", "\u3000").concat(stars[it2.id] ? "★　" : "").concat(it2.date)));
-      b.onclick = function () {
-        sel = i;
-        show();
-      };
-      flow.append(b);
-      var src = it2.lang || cur().lang;
-      if (src !== lang) translate(it2.title.slice(0, 120), src).then(function (x) {
-        if (x) t.textContent = x;
-      });
-    });
-    return turn();
-  }
-  var it = open,
-    title = h("h2", it.title),
-    body = h("div");
-  body.innerHTML = DOMPurify.sanitize(it.html || "", {
-    ADD_ATTR: ["target"]
-  });
-  if (!it.html) body.textContent = it.text;
-  flow.append(title, h("p", it.date), body);
-  var a = h("a", "來源頁面");
-  a.href = /^https?:/.test(it.link) ? it.link : "#";
-  a.target = "_blank";
-  a.rel = "noopener";
-  if (!it.book) flow.append(a);
-  hydrate(flow);
-  if (it.pdf) return drawPdf(it, flow);
-  flow.querySelectorAll("img").forEach(function (i) {
-    return i.onload = i.onerror = function () {
-      restore();
-      turn();
-    };
-  });
-  restore();
-  turn();
-  if (need && !original) {
-    status("翻譯中…");
-    Promise.all([translate(it.title, from), it.text ? translate(it.text, from) : ""]).then(function (_ref) {
-      var _ref2 = _slicedToArray(_ref, 2),
-        t = _ref2[0],
-        x = _ref2[1];
-      if (open !== it || original || !body.isConnected || x === null) return;
-      if (t) title.textContent = t;
-      var imgs = _toConsumableArray(body.querySelectorAll("img"));
-      _callSpread(body.replaceChildren, body, _toConsumableArray(x.split("\n").filter(Boolean).map(function (s) {
-        return h("p", s);
-      })).concat(_toConsumableArray(imgs)));
-      status("機器翻譯（按確認看原文）");
-      restore();
-      turn();
-    });
-  }
-}
-function show() {
-  open = vis[sel];
-  resume = pos[open.id] || 0;
-  page = 0;
-  original = false;
-  read.add(open.id);
-  save("read", _toConsumableArray(read).slice(-500));
-  if (open.book) save("last:" + open.date, book.indexOf(open));
-  status("");
-  render();
-}
-function move(d) {
-  if (open && turnChapter(d)) return;
-  if (open) {
-    page += d;
-    turn();
-    resume = page / pages();
-    pos[open.id] = resume;
-    return save("pos", Object.fromEntries(Object.entries(pos).slice(-300)));
-  }
-  sel = Math.max(0, Math.min(sel + d, vis.length - 1));
-  render();
-}
-var book = [],
-  bookZip = null;
-var readBuf = function readBuf(file) {
-  return new Promise(function (ok, no) {
-    var r = new FileReader();
-    r.onload = function () {
-      return ok(r.result);
-    };
-    r.onerror = no;
-    r.readAsArrayBuffer(file);
-  });
-};
-var xmlDoc = function xmlDoc(t) {
-  return new DOMParser().parseFromString(t, "text/xml");
-};
-var join = function join(base, rel) {
-  return decodeURIComponent(new URL(rel, "http://x/" + base).pathname.slice(1));
-};
-function chapter(name, i, title, html, text) {
-  return {
-    book: true,
-    id: "book:" + name + ":" + i,
-    title: title,
-    html: html,
-    text: text,
-    date: name,
-    link: "",
-    lang: lang
-  };
-}
-function readEpub(_x4, _x5) {
-  return _readEpub.apply(this, arguments);
-}
-function _readEpub() {
-  _readEpub = _asyncToGenerator(_regenerator().m(function _callee11(buf, name) {
-    var txt, root, opf, all, manifest, out, _iterator3, _step3, _loop2, _ret, _t28, _t29, _t30;
-    return _regenerator().w(function (_context13) {
-      while (1) switch (_context13.p = _context13.n) {
-        case 0:
-          _context13.n = 1;
-          return JSZip.loadAsync(buf);
-        case 1:
-          bookZip = _context13.v;
-          txt = function txt(p) {
-            var f = bookZip.file(p);
-            if (!f) throw new Error("缺少 " + p);
-            return f.async("string");
-          };
-          _t28 = xmlDoc;
-          _context13.n = 2;
-          return txt("META-INF/container.xml");
-        case 2:
-          root = _t28(_context13.v).getElementsByTagName("rootfile")[0].getAttribute("full-path");
-          _t29 = xmlDoc;
-          _context13.n = 3;
-          return txt(root);
-        case 3:
-          opf = _t29(_context13.v);
-          all = function all(n) {
-            return Array.from(opf.getElementsByTagNameNS("*", n));
-          };
-          manifest = {};
-          all("item").forEach(function (e) {
-            return manifest[e.getAttribute("id")] = e.getAttribute("href");
-          });
-          out = [];
-          _iterator3 = _createForOfIteratorHelper(all("itemref"));
-          _context13.p = 4;
-          _loop2 = _regenerator().m(function _loop2() {
-            var ref, href, path, doc, box, sources, c, text, head, title, _t26, _t27;
-            return _regenerator().w(function (_context12) {
-              while (1) switch (_context12.n) {
-                case 0:
-                  ref = _step3.value;
-                  href = manifest[ref.getAttribute("idref")];
-                  if (href) {
-                    _context12.n = 1;
-                    break;
-                  }
-                  return _context12.a(2, 0);
-                case 1:
-                  path = join(root, href);
-                  _t26 = new DOMParser();
-                  _t27 = _t26.parseFromString;
-                  _context12.n = 2;
-                  return txt(path);
-                case 2:
-                  doc = _t27.call(_t26, _context12.v, "text/html");
-                  box = h("div");
-                  box.innerHTML = DOMPurify.sanitize(doc.body.innerHTML, {
-                    FORBID_TAGS: ["style", "form", "svg"],
-                    FORBID_ATTR: ["style", "class", "id", "width", "height", "srcset"]
-                  });
-                  sources = Array.from(doc.querySelectorAll("image")).map(function (e) {
-                    return e.getAttribute("xlink:href") || e.getAttribute("href");
-                  });
-                  sources.forEach(function (x) {
-                    var i = h("img");
-                    i.setAttribute("src", x);
-                    box.append(i);
-                  });
-                  box.querySelectorAll("img").forEach(function (i) {
-                    var src = i.getAttribute("src");
-                    i.removeAttribute("src");
-                    if (src && !/^[a-z]+:/i.test(src)) i.setAttribute("data-zip", join(path, src));
-                  });
-                  box.querySelectorAll("a[href]").forEach(function (e) {
-                    return e.removeAttribute("href");
-                  });
-                  c = box.cloneNode(true);
-                  c.querySelectorAll("br,p,div,li,h1,h2,h3").forEach(function (e) {
-                    return e.after("\n");
-                  });
-                  text = c.textContent.replace(/\n\s*\n+/g, "\n").trim();
-                  if (!(!text && !box.querySelector("img"))) {
-                    _context12.n = 3;
-                    break;
-                  }
-                  return _context12.a(2, 0);
-                case 3:
-                  head = box.querySelector("h1,h2,h3");
-                  title = head && head.textContent.trim() || text.slice(0, 30) || "插圖";
-                  out.push(chapter(name, out.length, title, box.innerHTML, text));
-                case 4:
-                  return _context12.a(2);
-              }
-            }, _loop2);
-          });
-          _iterator3.s();
-        case 5:
-          if ((_step3 = _iterator3.n()).done) {
-            _context13.n = 8;
-            break;
-          }
-          return _context13.d(_regeneratorValues(_loop2()), 6);
-        case 6:
-          _ret = _context13.v;
-          if (!(_ret === 0)) {
-            _context13.n = 7;
-            break;
-          }
-          return _context13.a(3, 7);
-        case 7:
-          _context13.n = 5;
-          break;
-        case 8:
-          _context13.n = 10;
-          break;
-        case 9:
-          _context13.p = 9;
-          _t30 = _context13.v;
-          _iterator3.e(_t30);
-        case 10:
-          _context13.p = 10;
-          _iterator3.f();
-          return _context13.f(10);
-        case 11:
-          return _context13.a(2, out);
-      }
-    }, _callee11, null, [[4, 9, 10, 11]]);
-  }));
-  return _readEpub.apply(this, arguments);
-}
-var encKey = "auto",
-  lastTxt = null,
-  encUsed = "";
-var COMMON = "的一是不了在人有我他這这中大來来上們们為为個个時时會会說说到要也你對对生能而子那得於于後后可以國国下地出就年道所與与";
-function scoreText(t) {
-  var n = Math.min(t.length, 20000);
-  var hits = 0,
-    kana = 0,
-    hangul = 0,
-    bad = 0,
-    cjk = 0;
-  for (var i = 0; i < n; i++) {
-    var c = t.charAt(i),
-      code = t.charCodeAt(i);
-    if (code >= 0x3000) cjk++;
-    if (COMMON.indexOf(c) >= 0) hits++;else if (code >= 0x3040 && code <= 0x30ff) kana++;else if (code >= 0xac00 && code <= 0xd7af) hangul++;else if (code === 0xfffd || code >= 0xe000 && code <= 0xf8ff) bad++;
-  }
-  return hits + (cjk && kana / cjk > 0.2 ? kana * 2 : 0) + (cjk && hangul / cjk > 0.6 ? hangul * 2 : 0) - bad * 20;
-}
-function decodeText(buf) {
-  var b = new Uint8Array(buf);
-  var dec = function dec(label, fatal) {
-    return new TextDecoder(label, {
-      fatal: !!fatal
-    }).decode(buf);
-  };
-  var use = function use(label) {
-    encUsed = label;
-    return dec(label);
-  };
-  if (encKey !== "auto") return use(encKey);
-  if (b[0] === 0xEF && b[1] === 0xBB && b[2] === 0xBF) return use("utf-8");
-  if (b[0] === 0xFF && b[1] === 0xFE) return use("utf-16le");
-  if (b[0] === 0xFE && b[1] === 0xFF) return use("utf-16be");
-  try {
-    var t = dec("utf-8", true);
-    encUsed = "utf-8";
-    return t;
-  } catch (e) {}
-  var zeros = 0;
-  var n = Math.min(b.length, 2000);
-  for (var i = 0; i < n; i++) if (!b[i]) zeros++;
-  if (zeros > n * 0.3) return use(b[1] === 0 ? "utf-16le" : "utf-16be");
-  var best = "big5",
-    top = -Infinity,
-    text = "";
-  ["big5", "gb18030", "shift_jis", "euc-kr"].forEach(function (label) {
-    try {
-      var _t = dec(label),
-        sc = scoreText(_t);
-      if (sc > top) {
-        top = sc;
-        best = label;
-        text = _t;
-      }
-    } catch (e) {}
-  });
-  encUsed = best;
-  return text || use("big5");
-}
-function readTxt(buf, name) {
-  lastTxt = {
-    buf: buf,
-    name: name
-  };
-  var text = decodeText(buf);
-  var parts = [];
-  var part = "";
-  text.split(/\r?\n/).forEach(function (line) {
-    var isHead = /^\s*(第.{1,9}[章回卷節]|chapter\s+\w+)/i.test(line);
-    if (part.trim() && (isHead || part.length > 6000)) {
-      parts.push(part);
-      part = "";
-    }
-    part += line + "\n";
-  });
-  if (part.trim()) parts.push(part);
-  return parts.map(function (p, i) {
-    var box = h("div");
-    p.split("\n").filter(function (x) {
-      return x.trim();
-    }).forEach(function (x) {
-      return box.append(h("p", x));
-    });
-    return chapter(name, i, p.trim().split("\n")[0].slice(0, 30), box.innerHTML, p.trim());
-  });
-}
-function hydrate(flow) {
-  flow.querySelectorAll("img[data-zip]").forEach(function (i) {
-    var p = i.getAttribute("data-zip"),
-      f = bookZip && bookZip.file(p);
-    if (!f) return;
-    var ext = p.split(".").pop().toLowerCase();
-    f.async("base64").then(function (d) {
-      return i.src = "data:image/" + (ext === "jpg" ? "jpeg" : ext === "svg" ? "svg+xml" : ext) + ";base64," + d;
-    });
-  });
-}
-function readPdf(_x6, _x7) {
-  return _readPdf.apply(this, arguments);
-}
-function _readPdf() {
-  _readPdf = _asyncToGenerator(_regenerator().m(function _callee12(buf, name) {
-    var doc;
-    return _regenerator().w(function (_context14) {
-      while (1) switch (_context14.n) {
-        case 0:
-          if (window.pdfjsLib) {
-            _context14.n = 1;
-            break;
-          }
-          throw new Error("PDF 套件載入失敗");
-        case 1:
-          pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@2.5.207/es5/build/pdf.worker.js";
-          _context14.n = 2;
-          return pdfjsLib.getDocument({
-            data: new Uint8Array(buf.slice(0)),
-            isEvalSupported: false,
-            cMapUrl: "https://cdn.jsdelivr.net/npm/pdfjs-dist@2.5.207/cmaps/",
-            cMapPacked: true,
-            standardFontDataUrl: "https://cdn.jsdelivr.net/npm/pdfjs-dist@2.5.207/standard_fonts/"
-          }).promise;
-        case 2:
-          doc = _context14.v;
-          return _context14.a(2, Array.from({
-            length: doc.numPages
-          }, function (_, i) {
-            return Object.assign(chapter(name, i, "第 " + (i + 1) + " 頁", "", ""), {
-              pdf: doc,
-              num: i + 1
-            });
-          }));
-      }
-    }, _callee12);
-  }));
-  return _readPdf.apply(this, arguments);
-}
-var drawing = 0;
-function drawPdf(_x8, _x9) {
-  return _drawPdf.apply(this, arguments);
-}
-function _drawPdf() {
-  _drawPdf = _asyncToGenerator(_regenerator().m(function _callee13(it, flow) {
-    var mine, pg, tc, base, view, scale, dpr, vp, c, _t31;
-    return _regenerator().w(function (_context15) {
-      while (1) switch (_context15.p = _context15.n) {
-        case 0:
-          mine = ++drawing;
-          flow.replaceChildren(h("p", "頁面處理中…"));
-          turn();
-          _context15.p = 1;
-          _context15.n = 2;
-          return it.pdf.getPage(it.num);
-        case 2:
-          pg = _context15.v;
-          if (!original) {
-            _context15.n = 5;
-            break;
-          }
-          _context15.n = 3;
-          return pg.getTextContent();
-        case 3:
-          tc = _context15.v;
-          if (!(mine !== drawing || open !== it)) {
-            _context15.n = 4;
-            break;
-          }
-          return _context15.a(2);
-        case 4:
-          it.text = tc.items.map(function (x) {
-            return x.str + (x.hasEOL ? "\n" : "");
-          }).join("").trim();
-          flow.replaceChildren(h("p", it.text || "這一頁沒有可擷取的文字"));
-          flow.firstChild.style.whiteSpace = "pre-wrap";
-          _context15.n = 8;
-          break;
-        case 5:
-          base = pg.getViewport({
-            scale: 1
-          }), view = $("view");
-          scale = Math.min(view.clientWidth / base.width, view.clientHeight / base.height);
-          dpr = Math.min(window.devicePixelRatio || 1, 2), vp = pg.getViewport({
-            scale: scale * dpr
-          });
-          c = h("canvas");
-          c.width = vp.width;
-          c.height = vp.height;
-          c.style.width = vp.width / dpr + "px";
-          _context15.n = 6;
-          return pg.render({
-            canvasContext: c.getContext("2d"),
-            viewport: vp
-          }).promise;
-        case 6:
-          if (!(mine !== drawing || open !== it)) {
-            _context15.n = 7;
-            break;
-          }
-          return _context15.a(2);
-        case 7:
-          flow.replaceChildren(c);
-        case 8:
-          page = 0;
-          turn();
-          _context15.n = 10;
-          break;
-        case 9:
-          _context15.p = 9;
-          _t31 = _context15.v;
-          status("PDF 頁面無法顯示：" + _t31.message);
-        case 10:
-          return _context15.a(2);
-      }
-    }, _callee13, null, [[1, 9]]);
-  }));
-  return _drawPdf.apply(this, arguments);
-}
-function readPptx(_x0, _x1) {
-  return _readPptx.apply(this, arguments);
-}
-function _readPptx() {
-  _readPptx = _asyncToGenerator(_regenerator().m(function _callee16(buf, name) {
-    var load, tags, rels, main, slides, out, _iterator4, _step4, _loop3, _t34, _t35, _t36;
-    return _regenerator().w(function (_context19) {
-      while (1) switch (_context19.p = _context19.n) {
-        case 0:
-          _context19.n = 1;
-          return JSZip.loadAsync(buf);
-        case 1:
-          bookZip = _context19.v;
-          load = function () {
-            var _load = _asyncToGenerator(_regenerator().m(function _callee14(p) {
-              var f, _t32;
-              return _regenerator().w(function (_context16) {
-                while (1) switch (_context16.n) {
-                  case 0:
-                    f = bookZip.file(p);
-                    if (f) {
-                      _context16.n = 1;
-                      break;
-                    }
-                    throw new Error("缺少 " + p);
-                  case 1:
-                    _t32 = xmlDoc;
-                    _context16.n = 2;
-                    return f.async("string");
-                  case 2:
-                    return _context16.a(2, _t32(_context16.v));
-                }
-              }, _callee14);
-            }));
-            function load(_x17) {
-              return _load.apply(this, arguments);
+          case 15:
+            _context0.p = 15;
+            _t16 = _context0.v;
+          case 16:
+            if (!(mine !== seq)) {
+              _context0.n = 17;
+              break;
             }
-            return load;
-          }();
-          tags = function tags(d, n) {
-            return Array.from(d.getElementsByTagNameNS("*", n));
-          };
-          rels = function () {
-            var _rels = _asyncToGenerator(_regenerator().m(function _callee15(p) {
-              var map, _t33;
-              return _regenerator().w(function (_context17) {
-                while (1) switch (_context17.n) {
-                  case 0:
-                    map = {};
-                    _t33 = tags;
-                    _context17.n = 1;
-                    return load(p.replace(/([^\/]+)$/, "_rels/$1.rels"));
-                  case 1:
-                    _t33(_context17.v, "Relationship").forEach(function (r) {
-                      return map[r.getAttribute("Id")] = join(p, r.getAttribute("Target"));
-                    });
-                    return _context17.a(2, map);
-                }
-              }, _callee15);
-            }));
-            function rels(_x18) {
-              return _rels.apply(this, arguments);
+            return _context0.a(2);
+          case 17:
+            old = load_(key);
+            if (!old) {
+              _context0.n = 20;
+              break;
             }
-            return rels;
-          }();
-          main = "ppt/presentation.xml";
-          _context19.n = 2;
-          return rels(main);
-        case 2:
-          slides = _context19.v;
-          out = [];
-          _t34 = _createForOfIteratorHelper;
-          _t35 = tags;
-          _context19.n = 3;
-          return load(main);
-        case 3:
-          _iterator4 = _t34(_t35(_context19.v, "sldId"));
-          _context19.p = 4;
-          _loop3 = _regenerator().m(function _loop3() {
-            var id, path, doc, links, box, lines, n;
-            return _regenerator().w(function (_context18) {
-              while (1) switch (_context18.n) {
-                case 0:
-                  id = _step4.value;
-                  path = slides[id.getAttribute("r:id")];
-                  _context18.n = 1;
-                  return load(path);
-                case 1:
-                  doc = _context18.v;
-                  _context18.n = 2;
-                  return rels(path);
-                case 2:
-                  links = _context18.v;
-                  box = h("div");
-                  lines = tags(doc, "p").map(function (p) {
-                    return tags(p, "t").map(function (t) {
-                      return t.textContent;
-                    }).join("");
-                  }).filter(function (x) {
-                    return x.trim();
-                  });
-                  lines.forEach(function (x) {
-                    return box.append(h("p", x));
-                  });
-                  tags(doc, "blip").forEach(function (b) {
-                    var target = links[b.getAttribute("r:embed")];
-                    if (target) {
-                      var i = h("img");
-                      i.setAttribute("data-zip", target);
-                      box.append(i);
-                    }
-                  });
-                  n = out.length + 1;
-                  out.push(chapter(name, n - 1, n + ". " + (lines[0] || "投影片"), box.innerHTML, lines.join("\n")));
-                case 3:
-                  return _context18.a(2);
-              }
-            }, _loop3);
-          });
-          _iterator4.s();
-        case 5:
-          if ((_step4 = _iterator4.n()).done) {
-            _context19.n = 7;
+            _context0.n = 18;
+            return parse(old);
+          case 18:
+            _list = _context0.v;
+            if (!(mine !== seq)) {
+              _context0.n = 19;
+              break;
+            }
+            return _context0.a(2);
+          case 19:
+            items = _list;
+            status("離線快取。" + why.slice(0, 80));
+            _context0.n = 21;
             break;
-          }
-          return _context19.d(_regeneratorValues(_loop3()), 6);
-        case 6:
-          _context19.n = 5;
-          break;
-        case 7:
-          _context19.n = 9;
-          break;
-        case 8:
-          _context19.p = 8;
-          _t36 = _context19.v;
-          _iterator4.e(_t36);
-        case 9:
-          _context19.p = 9;
-          _iterator4.f();
-          return _context19.f(9);
-        case 10:
-          return _context19.a(2, out);
-      }
-    }, _callee16, null, [[4, 8, 9, 10]]);
-  }));
-  return _readPptx.apply(this, arguments);
-}
-function setFull(on) {
-  $("dev").classList.toggle("full", on);
-  render();
-}
-$("view").addEventListener("click", function (e) {
-  if (!open || e.target.closest("a,button,input,select")) return;
-  var r = $("view").getBoundingClientRect(),
-    x = (e.clientX - r.left) / r.width;
-  if (x < 0.33) move(-1);else if (x > 0.67) move(1);else setFull(!$("dev").classList.contains("full"));
-});
-$("back").addEventListener("click", function () {
-  if ($("dev").classList.contains("full")) setFull(false);
-});
-function bookStore(value) {
-  return new Promise(function (ok) {
-    if (!window.indexedDB) return ok();
-    var req = indexedDB.open("x4books", 1);
-    req.onupgradeneeded = function () {
-      return req.result.createObjectStore("b");
-    };
-    req.onerror = function () {
-      return ok();
-    };
-    req.onsuccess = function () {
-      var st = req.result.transaction("b", value ? "readwrite" : "readonly").objectStore("b");
-      var r = value ? st.put(value, "last") : st.get("last");
-      r.onsuccess = function () {
-        return ok(r.result);
-      };
-      r.onerror = function () {
-        return ok();
-      };
-    };
-  });
-}
-function openBook(_x10, _x11) {
-  return _openBook.apply(this, arguments);
-}
-function _openBook() {
-  _openBook = _asyncToGenerator(_regenerator().m(function _callee17(buf, name) {
-    var ext, list, last, _t37, _t38, _t39;
-    return _regenerator().w(function (_context20) {
-      while (1) switch (_context20.n) {
-        case 0:
-          ext = name.split(".").pop().toLowerCase();
-          if (!(ext === "epub")) {
-            _context20.n = 2;
-            break;
-          }
-          _context20.n = 1;
-          return readEpub(buf, name);
-        case 1:
-          _t37 = _context20.v;
-          _context20.n = 9;
-          break;
-        case 2:
-          if (!(ext === "pdf")) {
-            _context20.n = 4;
-            break;
-          }
-          _context20.n = 3;
-          return readPdf(buf, name);
-        case 3:
-          _t38 = _context20.v;
-          _context20.n = 8;
-          break;
-        case 4:
-          if (!(ext === "pptx")) {
-            _context20.n = 6;
-            break;
-          }
-          _context20.n = 5;
-          return readPptx(buf, name);
-        case 5:
-          _t39 = _context20.v;
-          _context20.n = 7;
-          break;
-        case 6:
-          _t39 = readTxt(buf, name);
-        case 7:
-          _t38 = _t39;
-        case 8:
-          _t37 = _t38;
-        case 9:
-          list = _t37;
-          if (list.length) {
-            _context20.n = 10;
-            break;
-          }
-          throw new Error("沒有可讀的內容");
-        case 10:
-          book = list;
-          open = null;
-          sel = 0;
-          $("q").value = "";
-          $("mode").value = "book";
-          last = load_("last:" + name, 0);
-          if (book[last]) sel = last;
-          render();
-          status(name + (/\.txt$/i.test(name) ? "（編碼：" + encUsed + "）" : ""));
-        case 11:
-          return _context20.a(2);
-      }
-    }, _callee17);
-  }));
-  return _openBook.apply(this, arguments);
-}
-$("book").onchange = function () {
-  var _ref3 = _asyncToGenerator(_regenerator().m(function _callee(e) {
-    var file, buf, _t2;
-    return _regenerator().w(function (_context) {
-      while (1) switch (_context.p = _context.n) {
-        case 0:
-          file = e.target.files[0];
-          e.target.value = "";
-          if (file) {
-            _context.n = 1;
-            break;
-          }
-          return _context.a(2);
-        case 1:
-          status("開啟中…");
-          _context.p = 2;
-          _context.n = 3;
-          return readBuf(file);
-        case 3:
-          buf = _context.v;
-          _context.n = 4;
-          return openBook(buf, file.name);
-        case 4:
-          _context.n = 5;
-          return bookStore({
-            buf: buf,
-            name: file.name
-          });
-        case 5:
-          _context.n = 7;
-          break;
-        case 6:
-          _context.p = 6;
-          _t2 = _context.v;
-          status("無法開啟：" + _t2.message);
-        case 7:
-          return _context.a(2);
-      }
-    }, _callee, null, [[2, 6]]);
-  }));
-  return function (_x12) {
-    return _ref3.apply(this, arguments);
-  };
-}();
-$("mode").addEventListener("change", _asyncToGenerator(_regenerator().m(function _callee2() {
-  var saved;
-  return _regenerator().w(function (_context2) {
-    while (1) switch (_context2.n) {
-      case 0:
-        if (!($("mode").value !== "book" || book.length)) {
-          _context2.n = 1;
-          break;
+          case 20:
+            status("讀取失敗。" + why.slice(0, 120));
+          case 21:
+            render();
+          case 22:
+            return _context0.a(2);
         }
-        return _context2.a(2);
-      case 1:
-        _context2.n = 2;
-        return bookStore();
-      case 2:
-        saved = _context2.v;
-        if (saved) openBook(saved.buf, saved.name);else status("請按「開啟電子書」");
-      case 3:
-        return _context2.a(2);
+      }, _callee9, null, [[13, 15], [9, 12], [2, 6]]);
+    }));
+    return _refresh.apply(this, arguments);
+  }
+  function chunks(s, max) {
+    var out = [];
+    while (s.length > max) {
+      var i = _callSpread(Math.max, Math, _toConsumableArray(["\n", "。", ". ", " "].map(function (x) {
+        return s.lastIndexOf(x, max - 1);
+      })));
+      i = i < max / 3 ? max : i + 1;
+      out.push(s.slice(0, i));
+      s = s.slice(i);
     }
-  }, _callee2);
-})));
-function turnChapter(d) {
-  if (!open.book) return false;
-  var edge = d > 0 ? page >= pages() - 1 : page <= 0;
-  var next = vis[sel + d];
-  if (!edge || !next) return false;
-  sel += d;
-  show();
-  if (d < 0) {
-    resume = 0.999;
+    return out.concat(s);
+  }
+  function translate(_x3) {
+    return _translate.apply(this, arguments);
+  }
+  function _translate() {
+    _translate = _asyncToGenerator(_regenerator().m(function _callee10(text) {
+      var from,
+        to,
+        key,
+        zh,
+        engines,
+        _i2,
+        _engines,
+        _engines$_i,
+        max,
+        run,
+        out,
+        _iterator2,
+        _step2,
+        c,
+        _args11 = arguments,
+        _t21,
+        _t22,
+        _t23,
+        _t24,
+        _t25;
+      return _regenerator().w(function (_context11) {
+        while (1) switch (_context11.p = _context11.n) {
+          case 0:
+            from = _args11.length > 1 && _args11[1] !== undefined ? _args11[1] : cur().lang;
+            if (!(from === lang)) {
+              _context11.n = 1;
+              break;
+            }
+            return _context11.a(2, text);
+          case 1:
+            to = lang, key = to + "|" + text;
+            if (!tr[key]) {
+              _context11.n = 2;
+              break;
+            }
+            return _context11.a(2, tr[key]);
+          case 2:
+            zh = from.startsWith("zh");
+            engines = [[zh ? 500 : 1200, (function () {
+              var _ref0 = _asyncToGenerator(_regenerator().m(function _callee0(t) {
+                var _t17, _t18;
+                return _regenerator().w(function (_context1) {
+                  while (1) switch (_context1.n) {
+                    case 0:
+                      _t17 = JSON;
+                      _t18 = _t17.parse;
+                      _context1.n = 1;
+                      return get("https://translate.googleapis.com/translate_a/single?client=gtx&sl=".concat(from, "&tl=").concat(to, "&dt=t&q=").concat(encodeURIComponent(t)));
+                    case 1:
+                      return _context1.a(2, _t18.call(_t17, _context1.v)[0].map(function (x) {
+                        return x[0];
+                      }).join(""));
+                  }
+                }, _callee0);
+              }));
+              return function (_x15) {
+                return _ref0.apply(this, arguments);
+              };
+            }())], [zh ? 150 : 450, (function () {
+              var _ref1 = _asyncToGenerator(_regenerator().m(function _callee1(t) {
+                var j, _t19, _t20;
+                return _regenerator().w(function (_context10) {
+                  while (1) switch (_context10.n) {
+                    case 0:
+                      _t19 = JSON;
+                      _t20 = _t19.parse;
+                      _context10.n = 1;
+                      return get("https://api.mymemory.translated.net/get?langpair=".concat(from, "|").concat(to, "&q=").concat(encodeURIComponent(t)));
+                    case 1:
+                      j = _t20.call(_t19, _context10.v);
+                      if (!(+j.responseStatus !== 200)) {
+                        _context10.n = 2;
+                        break;
+                      }
+                      throw 0;
+                    case 2:
+                      return _context10.a(2, j.responseData.translatedText);
+                  }
+                }, _callee1);
+              }));
+              return function (_x16) {
+                return _ref1.apply(this, arguments);
+              };
+            }())]];
+            _i2 = 0, _engines = engines;
+          case 3:
+            if (!(_i2 < _engines.length)) {
+              _context11.n = 15;
+              break;
+            }
+            _engines$_i = _slicedToArray(_engines[_i2], 2), max = _engines$_i[0], run = _engines$_i[1];
+            _context11.p = 4;
+            out = "";
+            _iterator2 = _createForOfIteratorHelper(chunks(text, max));
+            _context11.p = 5;
+            _iterator2.s();
+          case 6:
+            if ((_step2 = _iterator2.n()).done) {
+              _context11.n = 9;
+              break;
+            }
+            c = _step2.value;
+            _t21 = out;
+            _context11.n = 7;
+            return run(c);
+          case 7:
+            _t22 = _context11.v;
+            _t23 = c.endsWith("\n") ? "\n" : "";
+            out = _t21 += _t22 + _t23;
+          case 8:
+            _context11.n = 6;
+            break;
+          case 9:
+            _context11.n = 11;
+            break;
+          case 10:
+            _context11.p = 10;
+            _t24 = _context11.v;
+            _iterator2.e(_t24);
+          case 11:
+            _context11.p = 11;
+            _iterator2.f();
+            return _context11.f(11);
+          case 12:
+            tr[key] = out;
+            save("tr", Object.fromEntries(Object.entries(tr).slice(-150)));
+            return _context11.a(2, out);
+          case 13:
+            _context11.p = 13;
+            _t25 = _context11.v;
+          case 14:
+            _i2++;
+            _context11.n = 3;
+            break;
+          case 15:
+            status("翻譯失敗，顯示原文");
+            return _context11.a(2, null);
+        }
+      }, _callee10, null, [[5, 10, 11, 12], [4, 13]]);
+    }));
+    return _translate.apply(this, arguments);
+  }
+  var step = function step() {
+    return $("view").clientWidth + 36;
+  };
+  var pages = function pages() {
+    return Math.max(1, Math.ceil(($("flow").scrollWidth + 36) / step() - 0.05));
+  };
+  function turn() {
+    page = Math.max(0, Math.min(page, pages() - 1));
+    $("flow").style.transform = "translateX(".concat(-page * step(), "px)");
+    $("pos").textContent = open ? "".concat(page + 1, " / ").concat(pages(), " 頁") : vis.length ? "".concat(sel + 1, " / ").concat(vis.length, " 則") : "";
+  }
+  var listCols = function listCols() {
+    var w = $("view").clientWidth;
+    return w >= 1100 ? 3 : w >= 640 ? 2 : 1;
+  };
+  var perPage = function perPage() {
+    return Math.max(1, Math.floor($("view").clientHeight / (fs * 4.2))) * listCols();
+  };
+  function render() {
+    var flow = $("flow"),
+      from = (open == null ? void 0 : open.lang) || cur().lang,
+      need = from !== lang;
+    document.documentElement.style.setProperty("--lh", lh);
+    document.documentElement.style.setProperty("--fs", fs + "px");
+    var w = $("view").clientWidth,
+      cols = open && !open.pdf && w >= 900 ? 2 : 1;
+    flow.style.columnWidth = flow.style.webkitColumnWidth = (w - 36 * (cols - 1)) / cols + "px";
+    flow.classList.toggle("list", !open);
+    flow.style.gridTemplateColumns = "repeat(" + listCols() + ",minmax(0,1fr))";
+    flow.style.transform = "";
+    flow.replaceChildren();
+    if (!open) {
+      page = 0;
+      vis = filter();
+      sel = Math.max(0, Math.min(sel, vis.length - 1));
+      if (!vis.length && items.length) flow.append(h("p", "沒有符合的文章"));
+      var n = perPage(),
+        start = Math.floor(sel / n) * n;
+      vis.slice(start, start + n).forEach(function (it2, k) {
+        var i = start + k,
+          b = h("button"),
+          t = h("span", it2.title);
+        b.className = "row" + (i === sel ? " sel" : "");
+        b.append(t, h("small", "".concat(read.has(it2.id) ? "已讀" : "● 未讀", "\u3000").concat(stars[it2.id] ? "★　" : "").concat(it2.date)));
+        b.onclick = function () {
+          sel = i;
+          show();
+        };
+        flow.append(b);
+        var src = it2.lang || cur().lang;
+        if (src !== lang) translate(it2.title.slice(0, 120), src).then(function (x) {
+          if (x) t.textContent = x;
+        });
+      });
+      return turn();
+    }
+    var it = open,
+      title = h("h2", it.title),
+      body = h("div");
+    body.innerHTML = DOMPurify.sanitize(it.html || "", {
+      ADD_ATTR: ["target"]
+    });
+    if (!it.html) body.textContent = it.text;
+    flow.append(title, h("p", it.date), body);
+    var a = h("a", "來源頁面");
+    a.href = /^https?:/.test(it.link) ? it.link : "#";
+    a.target = "_blank";
+    a.rel = "noopener";
+    if (!it.book) flow.append(a);
+    hydrate(flow);
+    if (it.pdf) return drawPdf(it, flow);
+    flow.querySelectorAll("img").forEach(function (i) {
+      return i.onload = i.onerror = function () {
+        restore();
+        turn();
+      };
+    });
     restore();
     turn();
+    if (need && !original) {
+      status("翻譯中…");
+      Promise.all([translate(it.title, from), it.text ? translate(it.text, from) : ""]).then(function (_ref) {
+        var _ref2 = _slicedToArray(_ref, 2),
+          t = _ref2[0],
+          x = _ref2[1];
+        if (open !== it || original || !document.documentElement.contains(body) || x === null) return;
+        if (t) title.textContent = t;
+        var imgs = _toConsumableArray(body.querySelectorAll("img"));
+        _callSpread(body.replaceChildren, body, _toConsumableArray(x.split("\n").filter(Boolean).map(function (s) {
+          return h("p", s);
+        })).concat(_toConsumableArray(imgs)));
+        status("機器翻譯（按確認看原文）");
+        restore();
+        turn();
+      });
+    }
   }
-  return true;
-}
-$("prev").onclick = function () {
-  return move(-1);
-};
-$("next").onclick = function () {
-  return move(1);
-};
-$("back").onclick = function () {
-  open = null;
-  status("");
-  render();
-};
-$("ok").onclick = function () {
-  if (open) {
-    original = !original;
+  function show() {
+    open = vis[sel];
+    resume = pos[open.id] || 0;
     page = 0;
-    status(original ? "原文" : "");
+    original = false;
+    read.add(open.id);
+    save("read", _toConsumableArray(read).slice(-500));
+    if (open.book) save("last:" + open.date, book.indexOf(open));
+    status("");
     render();
-  } else if (vis[sel]) show();
-};
-$("toggle").onclick = function () {
-  $("menu").hidden = !$("menu").hidden;
-  render();
-};
-$("lang").onchange = function () {
-  lang = $("lang").value;
-  save("lang", lang);
-  render();
-};
-var size = function size(d) {
-  fs = Math.max(14, Math.min(28, fs + d));
-  save("fs", fs);
-  page = 0;
-  render();
-};
-$("small").onclick = function () {
-  return size(-2);
-};
-$("big").onclick = function () {
-  return size(2);
-};
-$("inv").onclick = function () {
-  return save("inv", document.body.classList.toggle("inv"));
-};
-$("reload").onclick = refresh;
-$("feed").onchange = function () {
-  $("mode").value = "all";
-  refresh();
-};
-function options() {
-  var _$;
-  _callSpread((_$ = $("feed")).replaceChildren, _$, _toConsumableArray(feeds.map(function (f, i) {
-    return new Option(f.name, i);
-  })));
-}
-$("add").onclick = function () {
-  var url = prompt("RSS 網址（https）");
-  if (!url || !/^https:\/\//.test(url)) return;
-  var l = prompt("內容語言代碼（例如 en、zh-TW、ja）", "en") || "en";
-  feeds.push({
-    name: new URL(url).hostname,
-    url: url,
-    lang: l
-  });
-  save("feeds", feeds);
-  options();
-  $("feed").value = feeds.length - 1;
-  refresh();
-};
-$("star").onclick = function () {
-  var it = open || vis[sel];
-  if (!it) return;
-  stars[it.id] ? delete stars[it.id] : stars[it.id] = _objectSpread(_objectSpread({}, it), {}, {
-    lang: it.lang || cur().lang
-  });
-  save("stars", stars);
-  status(stars[it.id] ? "已收藏" : "已取消收藏");
-  if (!open) render();
-};
-$("txt").onclick = function () {
-  var list = open ? [open] : Object.values(stars);
-  if (!list.length) return status("請先收藏或開啟文章");
-  var a = h("a");
-  a.href = URL.createObjectURL(new Blob([list.map(function (i) {
-    return "".concat(i.title, "\n\n").concat(i.text, "\n\n").concat(i.link);
-  }).join("\n\n----\n\n")], {
-    type: "text/plain;charset=utf-8"
-  }));
-  a.download = "rss-x4.txt";
-  a.click();
-  setTimeout(function () {
-    return URL.revokeObjectURL(a.href);
-  }, 1e3);
-};
-$("file").onchange = function () {
-  var _ref5 = _asyncToGenerator(_regenerator().m(function _callee3(e) {
-    var xml, list, _t3;
-    return _regenerator().w(function (_context3) {
-      while (1) switch (_context3.p = _context3.n) {
-        case 0:
-          _context3.p = 0;
-          _context3.n = 1;
-          return e.target.files[0].text();
-        case 1:
-          xml = _context3.v;
-          _context3.n = 2;
-          return parse(xml);
-        case 2:
-          list = _context3.v;
-          seq++;
-          items = list;
-          open = null;
-          sel = 0;
-          save("xml:" + cur().url, xml);
-          status("已匯入");
-          render();
-          _context3.n = 4;
-          break;
-        case 3:
-          _context3.p = 3;
-          _t3 = _context3.v;
-          status("無效的 RSS 檔");
-        case 4:
-          return _context3.a(2);
-      }
-    }, _callee3, null, [[0, 3]]);
-  }));
-  return function (_x13) {
-    return _ref5.apply(this, arguments);
-  };
-}();
-addEventListener("keydown", function (e) {
-  var id = {
-    ArrowLeft: "prev",
-    ArrowUp: "prev",
-    ArrowRight: "next",
-    ArrowDown: "next",
-    Escape: "back",
-    Enter: "ok"
-  }[e.key];
-  if (id && !e.target.closest("input,select,button,a")) $(id).click();
-});
-var x0 = 0;
-$("view").ontouchstart = function (e) {
-  return x0 = e.touches[0].clientX;
-};
-$("view").ontouchend = function (e) {
-  var d = e.changedTouches[0].clientX - x0;
-  if (Math.abs(d) > 50) {
-    if (open) move(d < 0 ? 1 : -1);else move((d < 0 ? 1 : -1) * perPage());
   }
-};
-addEventListener("resize", render);
-document.addEventListener("visibilitychange", function () {
-  if (!document.hidden && !open && Date.now() - loaded > 9e5) refresh();
-});
-document.body.classList.toggle("inv", load_("inv", false));
-$("q").oninput = $("mode").onchange = function () {
-  open = null;
-  sel = 0;
-  render();
-};
-$("allread").onclick = function () {
-  items.forEach(function (i) {
-    return read.add(i.id);
-  });
-  save("read", _toConsumableArray(read).slice(-500));
-  open = null;
-  render();
-  status("已全部標為已讀");
-};
-$("lh").onclick = function () {
-  lh = lh >= 2 ? 1.4 : +(lh + 0.3).toFixed(1);
-  save("lh", lh);
-  render();
-};
-var FONTS = {
-  serif: '"Noto Serif TC","Songti TC","PMingLiU","MingLiU",serif',
-  sans: '"PingFang TC","Heiti TC","Microsoft JhengHei","Noto Sans TC",sans-serif',
-  kai: '"Kaiti TC","BiauKai","DFKai-SB","KaiTi",serif',
-  round: '"Yuanti TC","Hiragino Maru Gothic ProN","Microsoft JhengHei UI","Noto Sans TC",sans-serif',
-  mono: '"Menlo","Consolas","Noto Sans Mono CJK TC",monospace'
-};
-var fontKey = load_("font", "serif");
-if (!FONTS[fontKey]) fontKey = "serif";
-var applyFont = function applyFont() {
-  return document.documentElement.style.setProperty("--ff", FONTS[fontKey]);
-};
-applyFont();
-$("font").value = fontKey;
-$("font").onchange = function () {
-  fontKey = $("font").value;
-  save("font", fontKey);
-  applyFont();
-  page = 0;
-  render();
-};
-$("enc").onchange = function () {
-  encKey = $("enc").value;
-  if (lastTxt) openBook(lastTxt.buf, lastTxt.name).catch(function (e) {
-    return status("無法開啟：" + e.message);
-  });else status("下次開啟文字檔時套用");
-};
-var reselect = function reselect(i) {
-  save("feeds", feeds);
-  options();
-  $("feed").value = i;
-  refresh();
-};
-$("up").onclick = function () {
-  var i = +$("feed").value;
-  if (!i) return;
-  var _ref6 = [feeds[i], feeds[i - 1]];
-  feeds[i - 1] = _ref6[0];
-  feeds[i] = _ref6[1];
-  reselect(i - 1);
-};
-$("del").onclick = function () {
-  if (feeds.length < 2 || !confirm("刪除「".concat(cur().name, "」？"))) return;
-  feeds.splice(+$("feed").value, 1);
-  reselect(0);
-};
-var esc = function esc(t) {
-  return String(t).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, "").replace(/[&<>"]/g, function (c) {
-    return {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;"
-    }[c];
-  });
-};
-function download(blob, name) {
-  var a = h("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = name;
-  a.click();
-  setTimeout(function () {
-    return URL.revokeObjectURL(a.href);
-  }, 1e3);
-}
-$("opmlout").onclick = function () {
-  return download(new Blob(["<?xml version=\"1.0\" encoding=\"UTF-8\"?><opml version=\"2.0\"><head><title>RSS</title></head><body>".concat(feeds.map(function (f) {
-    return "<outline type=\"rss\" text=\"".concat(esc(f.name), "\" xmlUrl=\"").concat(esc(f.url), "\" language=\"").concat(esc(f.lang), "\"/>");
-  }).join(""), "</body></opml>")]), "feeds.opml");
-};
-$("opmlin").onchange = function () {
-  var _ref7 = _asyncToGenerator(_regenerator().m(function _callee4(e) {
-    var d, n, i, _t4, _t5;
-    return _regenerator().w(function (_context4) {
-      while (1) switch (_context4.n) {
-        case 0:
-          _t4 = new DOMParser();
-          _t5 = _t4.parseFromString;
-          _context4.n = 1;
-          return e.target.files[0].text();
-        case 1:
-          d = _t5.call(_t4, _context4.v, "text/xml");
-          n = 0;
-          d.querySelectorAll("outline[xmlUrl]").forEach(function (o) {
-            var url = o.getAttribute("xmlUrl");
-            if (!/^https:\/\//.test(url) || feeds.some(function (f) {
-              return f.url === url;
-            })) return;
-            feeds.push({
-              url: url,
-              name: o.getAttribute("text") || new URL(url).hostname,
-              lang: o.getAttribute("language") || "en"
-            });
-            n++;
-          });
-          e.target.value = "";
-          save("feeds", feeds);
-          i = $("feed").value;
-          options();
-          $("feed").value = i;
-          status("已匯入 ".concat(n, " 個來源"));
-        case 2:
-          return _context4.a(2);
-      }
-    }, _callee4);
-  }));
-  return function (_x14) {
-    return _ref7.apply(this, arguments);
+  function move(d) {
+    if (open && turnChapter(d)) return;
+    if (open) {
+      page += d;
+      turn();
+      resume = page / pages();
+      pos[open.id] = resume;
+      return save("pos", Object.fromEntries(Object.entries(pos).slice(-300)));
+    }
+    sel = Math.max(0, Math.min(sel + d, vis.length - 1));
+    render();
+  }
+  var book = [],
+    bookZip = null;
+  var readBuf = function readBuf(file) {
+    return new Promise(function (ok, no) {
+      var r = new FileReader();
+      r.onload = function () {
+        return ok(r.result);
+      };
+      r.onerror = no;
+      r.readAsArrayBuffer(file);
+    });
   };
-}();
-$("epub").onclick = _asyncToGenerator(_regenerator().m(function _callee5() {
-  var list, zip, xml, id, name, _t6;
-  return _regenerator().w(function (_context5) {
-    while (1) switch (_context5.n) {
-      case 0:
-        list = (open ? [open] : filter()).slice(0, 50);
-        if (list.length) {
-          _context5.n = 1;
-          break;
-        }
-        return _context5.a(2, status("沒有可匯出的文章"));
-      case 1:
-        zip = new JSZip(), xml = '<?xml version="1.0" encoding="UTF-8"?>';
-        zip.file("mimetype", "application/epub+zip", {
-          compression: "STORE"
-        });
-        zip.file("META-INF/container.xml", "".concat(xml, "<container version=\"1.0\" xmlns=\"urn:oasis:names:tc:opendocument:xmlns:container\"><rootfiles><rootfile full-path=\"book.opf\" media-type=\"application/oebps-package+xml\"/></rootfiles></container>"));
-        list.forEach(function (it, i) {
-          var title = tr[lang + "|" + it.title] || it.title,
-            text = !original && tr[lang + "|" + it.text] || it.text;
-          zip.file("c".concat(i, ".xhtml"), "".concat(xml, "<html xmlns=\"http://www.w3.org/1999/xhtml\"><head><title>").concat(esc(title), "</title></head><body><h2>").concat(esc(title), "</h2>").concat(text.split("\n").map(function (p) {
-            return "<p>".concat(esc(p), "</p>");
-          }).join(""), "<p>").concat(esc(it.link), "</p></body></html>"));
-        });
-        id = "rss-" + Date.now(), name = "RSS ".concat((new Date()).toISOString().slice(0, 10));
-        zip.file("book.opf", "".concat(xml, "<package xmlns=\"http://www.idpf.org/2007/opf\" version=\"2.0\" unique-identifier=\"id\"><metadata xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><dc:identifier id=\"id\">").concat(id, "</dc:identifier><dc:title>").concat(name, "</dc:title><dc:language>").concat(lang, "</dc:language></metadata><manifest><item id=\"ncx\" href=\"toc.ncx\" media-type=\"application/x-dtbncx+xml\"/>").concat(list.map(function (_, i) {
-          return "<item id=\"c".concat(i, "\" href=\"c").concat(i, ".xhtml\" media-type=\"application/xhtml+xml\"/>");
-        }).join(""), "</manifest><spine toc=\"ncx\">").concat(list.map(function (_, i) {
-          return "<itemref idref=\"c".concat(i, "\"/>");
-        }).join(""), "</spine></package>"));
-        zip.file("toc.ncx", "".concat(xml, "<ncx xmlns=\"http://www.daisy.org/z3986/2005/ncx/\" version=\"2005-1\"><head><meta name=\"dtb:uid\" content=\"").concat(id, "\"/></head><docTitle><text>").concat(name, "</text></docTitle><navMap>").concat(list.map(function (it, i) {
-          return "<navPoint id=\"n".concat(i, "\" playOrder=\"").concat(i + 1, "\"><navLabel><text>").concat(esc(tr[lang + "|" + it.title] || it.title), "</text></navLabel><content src=\"c").concat(i, ".xhtml\"/></navPoint>");
-        }).join(""), "</navMap></ncx>"));
-        _t6 = download;
-        _context5.n = 2;
-        return zip.generateAsync({
-          type: "blob",
-          mimeType: "application/epub+zip"
-        });
-      case 2:
-        _t6(_context5.v, "rss-x4.epub");
-      case 3:
-        return _context5.a(2);
-    }
-  }, _callee5);
-}));
-_asyncToGenerator(_regenerator().m(function _callee6() {
-  var _iterator, _step, _loop, _t7, _t8, _t9, _t0, _t1;
-  return _regenerator().w(function (_context7) {
-    while (1) switch (_context7.p = _context7.n) {
-      case 0:
-        _context7.p = 0;
-        _t7 = _createForOfIteratorHelper;
-        _t8 = JSON;
-        _t9 = _t8.parse;
-        _context7.n = 1;
-        return get("feeds.json?t=" + Date.now());
-      case 1:
-        _iterator = _t7(_t9.call(_t8, _context7.v));
-        _context7.p = 2;
-        _loop = _regenerator().m(function _loop() {
-          var f, mine;
-          return _regenerator().w(function (_context6) {
-            while (1) switch (_context6.n) {
-              case 0:
-                f = _step.value;
-                mine = feeds.find(function (x) {
-                  return x.url === f.url;
-                });
-                mine ? Object.assign(mine, f) : feeds.push(f);
-              case 1:
-                return _context6.a(2);
+  var xmlDoc = function xmlDoc(t) {
+    return new DOMParser().parseFromString(t, "text/xml");
+  };
+  var join = function join(base, rel) {
+    return decodeURIComponent(new URL(rel, "http://x/" + base).pathname.slice(1));
+  };
+  function chapter(name, i, title, html, text) {
+    return {
+      book: true,
+      id: "book:" + name + ":" + i,
+      title: title,
+      html: html,
+      text: text,
+      date: name,
+      link: "",
+      lang: lang
+    };
+  }
+  function readEpub(_x4, _x5) {
+    return _readEpub.apply(this, arguments);
+  }
+  function _readEpub() {
+    _readEpub = _asyncToGenerator(_regenerator().m(function _callee11(buf, name) {
+      var txt, root, opf, all, manifest, out, _iterator3, _step3, _loop2, _ret, _t28, _t29, _t30;
+      return _regenerator().w(function (_context13) {
+        while (1) switch (_context13.p = _context13.n) {
+          case 0:
+            _context13.n = 1;
+            return JSZip.loadAsync(buf);
+          case 1:
+            bookZip = _context13.v;
+            txt = function txt(p) {
+              var f = bookZip.file(p);
+              if (!f) throw new Error("缺少 " + p);
+              return f.async("string");
+            };
+            _t28 = xmlDoc;
+            _context13.n = 2;
+            return txt("META-INF/container.xml");
+          case 2:
+            root = _t28(_context13.v).getElementsByTagName("rootfile")[0].getAttribute("full-path");
+            _t29 = xmlDoc;
+            _context13.n = 3;
+            return txt(root);
+          case 3:
+            opf = _t29(_context13.v);
+            all = function all(n) {
+              return Array.from(opf.getElementsByTagNameNS("*", n));
+            };
+            manifest = {};
+            all("item").forEach(function (e) {
+              return manifest[e.getAttribute("id")] = e.getAttribute("href");
+            });
+            out = [];
+            _iterator3 = _createForOfIteratorHelper(all("itemref"));
+            _context13.p = 4;
+            _loop2 = _regenerator().m(function _loop2() {
+              var ref, href, path, doc, box, sources, c, text, head, title, _t26, _t27;
+              return _regenerator().w(function (_context12) {
+                while (1) switch (_context12.n) {
+                  case 0:
+                    ref = _step3.value;
+                    href = manifest[ref.getAttribute("idref")];
+                    if (href) {
+                      _context12.n = 1;
+                      break;
+                    }
+                    return _context12.a(2, 0);
+                  case 1:
+                    path = join(root, href);
+                    _t26 = new DOMParser();
+                    _t27 = _t26.parseFromString;
+                    _context12.n = 2;
+                    return txt(path);
+                  case 2:
+                    doc = _t27.call(_t26, _context12.v, "text/html");
+                    box = h("div");
+                    box.innerHTML = DOMPurify.sanitize(doc.body.innerHTML, {
+                      FORBID_TAGS: ["style", "form", "svg"],
+                      FORBID_ATTR: ["style", "class", "id", "width", "height", "srcset"]
+                    });
+                    sources = Array.from(doc.querySelectorAll("image")).map(function (e) {
+                      return e.getAttribute("xlink:href") || e.getAttribute("href");
+                    });
+                    sources.forEach(function (x) {
+                      var i = h("img");
+                      i.setAttribute("src", x);
+                      box.append(i);
+                    });
+                    box.querySelectorAll("img").forEach(function (i) {
+                      var src = i.getAttribute("src");
+                      i.removeAttribute("src");
+                      if (src && !/^[a-z]+:/i.test(src)) i.setAttribute("data-zip", join(path, src));
+                    });
+                    box.querySelectorAll("a[href]").forEach(function (e) {
+                      return e.removeAttribute("href");
+                    });
+                    c = box.cloneNode(true);
+                    c.querySelectorAll("br,p,div,li,h1,h2,h3").forEach(function (e) {
+                      return e.after("\n");
+                    });
+                    text = c.textContent.replace(/\n\s*\n+/g, "\n").trim();
+                    if (!(!text && !box.querySelector("img"))) {
+                      _context12.n = 3;
+                      break;
+                    }
+                    return _context12.a(2, 0);
+                  case 3:
+                    head = box.querySelector("h1,h2,h3");
+                    title = head && head.textContent.trim() || text.slice(0, 30) || "插圖";
+                    out.push(chapter(name, out.length, title, box.innerHTML, text));
+                  case 4:
+                    return _context12.a(2);
+                }
+              }, _loop2);
+            });
+            _iterator3.s();
+          case 5:
+            if ((_step3 = _iterator3.n()).done) {
+              _context13.n = 8;
+              break;
             }
-          }, _loop);
-        });
-        _iterator.s();
-      case 3:
-        if ((_step = _iterator.n()).done) {
-          _context7.n = 5;
-          break;
+            return _context13.d(_regeneratorValues(_loop2()), 6);
+          case 6:
+            _ret = _context13.v;
+            if (!(_ret === 0)) {
+              _context13.n = 7;
+              break;
+            }
+            return _context13.a(3, 7);
+          case 7:
+            _context13.n = 5;
+            break;
+          case 8:
+            _context13.n = 10;
+            break;
+          case 9:
+            _context13.p = 9;
+            _t30 = _context13.v;
+            _iterator3.e(_t30);
+          case 10:
+            _context13.p = 10;
+            _iterator3.f();
+            return _context13.f(10);
+          case 11:
+            return _context13.a(2, out);
         }
-        return _context7.d(_regeneratorValues(_loop()), 4);
-      case 4:
-        _context7.n = 3;
-        break;
-      case 5:
-        _context7.n = 7;
-        break;
-      case 6:
-        _context7.p = 6;
-        _t0 = _context7.v;
-        _iterator.e(_t0);
-      case 7:
-        _context7.p = 7;
-        _iterator.f();
-        return _context7.f(7);
-      case 8:
-        save("feeds", feeds);
-        _context7.n = 10;
-        break;
-      case 9:
-        _context7.p = 9;
-        _t1 = _context7.v;
-      case 10:
-        options();
-        $("lang").value = lang;
-        refresh();
-      case 11:
-        return _context7.a(2);
+      }, _callee11, null, [[4, 9, 10, 11]]);
+    }));
+    return _readEpub.apply(this, arguments);
+  }
+  var encKey = "auto",
+    lastTxt = null,
+    encUsed = "";
+  var COMMON = "的一是不了在人有我他這这中大來来上們们為为個个時时會会說说到要也你對对生能而子那得於于後后可以國国下地出就年道所與与";
+  function scoreText(t) {
+    var n = Math.min(t.length, 20000);
+    var hits = 0,
+      kana = 0,
+      hangul = 0,
+      bad = 0,
+      cjk = 0;
+    for (var i = 0; i < n; i++) {
+      var c = t.charAt(i),
+        code = t.charCodeAt(i);
+      if (code >= 0x3000) cjk++;
+      if (COMMON.indexOf(c) >= 0) hits++;else if (code >= 0x3040 && code <= 0x30ff) kana++;else if (code >= 0xac00 && code <= 0xd7af) hangul++;else if (code === 0xfffd || code >= 0xe000 && code <= 0xf8ff) bad++;
     }
-  }, _callee6, null, [[2, 6, 7, 8], [0, 9]]);
-}))();
+    return hits + (cjk && kana / cjk > 0.2 ? kana * 2 : 0) + (cjk && hangul / cjk > 0.6 ? hangul * 2 : 0) - bad * 20;
+  }
+  function decodeText(buf) {
+    var b = new Uint8Array(buf);
+    var dec = function dec(label, fatal) {
+      return new TextDecoder(label, {
+        fatal: !!fatal
+      }).decode(buf);
+    };
+    var use = function use(label) {
+      encUsed = label;
+      return dec(label);
+    };
+    if (encKey !== "auto") return use(encKey);
+    if (b[0] === 0xEF && b[1] === 0xBB && b[2] === 0xBF) return use("utf-8");
+    if (b[0] === 0xFF && b[1] === 0xFE) return use("utf-16le");
+    if (b[0] === 0xFE && b[1] === 0xFF) return use("utf-16be");
+    try {
+      var t = dec("utf-8", true);
+      encUsed = "utf-8";
+      return t;
+    } catch (e) {}
+    var zeros = 0;
+    var n = Math.min(b.length, 2000);
+    for (var i = 0; i < n; i++) if (!b[i]) zeros++;
+    if (zeros > n * 0.3) return use(b[1] === 0 ? "utf-16le" : "utf-16be");
+    var best = "big5",
+      top = -Infinity,
+      text = "";
+    ["big5", "gb18030", "shift_jis", "euc-kr"].forEach(function (label) {
+      try {
+        var _t = dec(label),
+          sc = scoreText(_t);
+        if (sc > top) {
+          top = sc;
+          best = label;
+          text = _t;
+        }
+      } catch (e) {}
+    });
+    encUsed = best;
+    return text || use("big5");
+  }
+  function readTxt(buf, name) {
+    lastTxt = {
+      buf: buf,
+      name: name
+    };
+    var text = decodeText(buf);
+    var parts = [];
+    var part = "";
+    text.split(/\r?\n/).forEach(function (line) {
+      var isHead = /^\s*(第.{1,9}[章回卷節]|chapter\s+\w+)/i.test(line);
+      if (part.trim() && (isHead || part.length > 6000)) {
+        parts.push(part);
+        part = "";
+      }
+      part += line + "\n";
+    });
+    if (part.trim()) parts.push(part);
+    return parts.map(function (p, i) {
+      var box = h("div");
+      p.split("\n").filter(function (x) {
+        return x.trim();
+      }).forEach(function (x) {
+        return box.append(h("p", x));
+      });
+      return chapter(name, i, p.trim().split("\n")[0].slice(0, 30), box.innerHTML, p.trim());
+    });
+  }
+  function hydrate(flow) {
+    flow.querySelectorAll("img[data-zip]").forEach(function (i) {
+      var p = i.getAttribute("data-zip"),
+        f = bookZip && bookZip.file(p);
+      if (!f) return;
+      var ext = p.split(".").pop().toLowerCase();
+      f.async("base64").then(function (d) {
+        return i.src = "data:image/" + (ext === "jpg" ? "jpeg" : ext === "svg" ? "svg+xml" : ext) + ";base64," + d;
+      });
+    });
+  }
+  function readPdf(_x6, _x7) {
+    return _readPdf.apply(this, arguments);
+  }
+  function _readPdf() {
+    _readPdf = _asyncToGenerator(_regenerator().m(function _callee12(buf, name) {
+      var doc;
+      return _regenerator().w(function (_context14) {
+        while (1) switch (_context14.n) {
+          case 0:
+            if (window.pdfjsLib) {
+              _context14.n = 1;
+              break;
+            }
+            throw new Error("PDF 套件載入失敗");
+          case 1:
+            pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@2.5.207/es5/build/pdf.worker.js";
+            _context14.n = 2;
+            return pdfjsLib.getDocument({
+              data: new Uint8Array(buf.slice(0)),
+              isEvalSupported: false,
+              cMapUrl: "https://cdn.jsdelivr.net/npm/pdfjs-dist@2.5.207/cmaps/",
+              cMapPacked: true,
+              standardFontDataUrl: "https://cdn.jsdelivr.net/npm/pdfjs-dist@2.5.207/standard_fonts/"
+            }).promise;
+          case 2:
+            doc = _context14.v;
+            return _context14.a(2, Array.from({
+              length: doc.numPages
+            }, function (_, i) {
+              return Object.assign(chapter(name, i, "第 " + (i + 1) + " 頁", "", ""), {
+                pdf: doc,
+                num: i + 1
+              });
+            }));
+        }
+      }, _callee12);
+    }));
+    return _readPdf.apply(this, arguments);
+  }
+  var drawing = 0;
+  function drawPdf(_x8, _x9) {
+    return _drawPdf.apply(this, arguments);
+  }
+  function _drawPdf() {
+    _drawPdf = _asyncToGenerator(_regenerator().m(function _callee13(it, flow) {
+      var mine, pg, tc, base, view, scale, dpr, vp, c, _t31;
+      return _regenerator().w(function (_context15) {
+        while (1) switch (_context15.p = _context15.n) {
+          case 0:
+            mine = ++drawing;
+            flow.replaceChildren(h("p", "頁面處理中…"));
+            turn();
+            _context15.p = 1;
+            _context15.n = 2;
+            return it.pdf.getPage(it.num);
+          case 2:
+            pg = _context15.v;
+            if (!original) {
+              _context15.n = 5;
+              break;
+            }
+            _context15.n = 3;
+            return pg.getTextContent();
+          case 3:
+            tc = _context15.v;
+            if (!(mine !== drawing || open !== it)) {
+              _context15.n = 4;
+              break;
+            }
+            return _context15.a(2);
+          case 4:
+            it.text = tc.items.map(function (x) {
+              return x.str + (x.hasEOL ? "\n" : "");
+            }).join("").trim();
+            flow.replaceChildren(h("p", it.text || "這一頁沒有可擷取的文字"));
+            flow.firstChild.style.whiteSpace = "pre-wrap";
+            _context15.n = 8;
+            break;
+          case 5:
+            base = pg.getViewport({
+              scale: 1
+            }), view = $("view");
+            scale = Math.min(view.clientWidth / base.width, view.clientHeight / base.height);
+            dpr = Math.min(window.devicePixelRatio || 1, 2), vp = pg.getViewport({
+              scale: scale * dpr
+            });
+            c = h("canvas");
+            c.width = vp.width;
+            c.height = vp.height;
+            c.style.width = vp.width / dpr + "px";
+            _context15.n = 6;
+            return pg.render({
+              canvasContext: c.getContext("2d"),
+              viewport: vp
+            }).promise;
+          case 6:
+            if (!(mine !== drawing || open !== it)) {
+              _context15.n = 7;
+              break;
+            }
+            return _context15.a(2);
+          case 7:
+            flow.replaceChildren(c);
+          case 8:
+            page = 0;
+            turn();
+            _context15.n = 10;
+            break;
+          case 9:
+            _context15.p = 9;
+            _t31 = _context15.v;
+            status("PDF 頁面無法顯示：" + _t31.message);
+          case 10:
+            return _context15.a(2);
+        }
+      }, _callee13, null, [[1, 9]]);
+    }));
+    return _drawPdf.apply(this, arguments);
+  }
+  function readPptx(_x0, _x1) {
+    return _readPptx.apply(this, arguments);
+  }
+  function _readPptx() {
+    _readPptx = _asyncToGenerator(_regenerator().m(function _callee16(buf, name) {
+      var load, tags, rels, main, slides, out, _iterator4, _step4, _loop3, _t34, _t35, _t36;
+      return _regenerator().w(function (_context19) {
+        while (1) switch (_context19.p = _context19.n) {
+          case 0:
+            _context19.n = 1;
+            return JSZip.loadAsync(buf);
+          case 1:
+            bookZip = _context19.v;
+            load = function () {
+              var _load = _asyncToGenerator(_regenerator().m(function _callee14(p) {
+                var f, _t32;
+                return _regenerator().w(function (_context16) {
+                  while (1) switch (_context16.n) {
+                    case 0:
+                      f = bookZip.file(p);
+                      if (f) {
+                        _context16.n = 1;
+                        break;
+                      }
+                      throw new Error("缺少 " + p);
+                    case 1:
+                      _t32 = xmlDoc;
+                      _context16.n = 2;
+                      return f.async("string");
+                    case 2:
+                      return _context16.a(2, _t32(_context16.v));
+                  }
+                }, _callee14);
+              }));
+              function load(_x17) {
+                return _load.apply(this, arguments);
+              }
+              return load;
+            }();
+            tags = function tags(d, n) {
+              return Array.from(d.getElementsByTagNameNS("*", n));
+            };
+            rels = function () {
+              var _rels = _asyncToGenerator(_regenerator().m(function _callee15(p) {
+                var map, _t33;
+                return _regenerator().w(function (_context17) {
+                  while (1) switch (_context17.n) {
+                    case 0:
+                      map = {};
+                      _t33 = tags;
+                      _context17.n = 1;
+                      return load(p.replace(/([^\/]+)$/, "_rels/$1.rels"));
+                    case 1:
+                      _t33(_context17.v, "Relationship").forEach(function (r) {
+                        return map[r.getAttribute("Id")] = join(p, r.getAttribute("Target"));
+                      });
+                      return _context17.a(2, map);
+                  }
+                }, _callee15);
+              }));
+              function rels(_x18) {
+                return _rels.apply(this, arguments);
+              }
+              return rels;
+            }();
+            main = "ppt/presentation.xml";
+            _context19.n = 2;
+            return rels(main);
+          case 2:
+            slides = _context19.v;
+            out = [];
+            _t34 = _createForOfIteratorHelper;
+            _t35 = tags;
+            _context19.n = 3;
+            return load(main);
+          case 3:
+            _iterator4 = _t34(_t35(_context19.v, "sldId"));
+            _context19.p = 4;
+            _loop3 = _regenerator().m(function _loop3() {
+              var id, path, doc, links, box, lines, n;
+              return _regenerator().w(function (_context18) {
+                while (1) switch (_context18.n) {
+                  case 0:
+                    id = _step4.value;
+                    path = slides[id.getAttribute("r:id")];
+                    _context18.n = 1;
+                    return load(path);
+                  case 1:
+                    doc = _context18.v;
+                    _context18.n = 2;
+                    return rels(path);
+                  case 2:
+                    links = _context18.v;
+                    box = h("div");
+                    lines = tags(doc, "p").map(function (p) {
+                      return tags(p, "t").map(function (t) {
+                        return t.textContent;
+                      }).join("");
+                    }).filter(function (x) {
+                      return x.trim();
+                    });
+                    lines.forEach(function (x) {
+                      return box.append(h("p", x));
+                    });
+                    tags(doc, "blip").forEach(function (b) {
+                      var target = links[b.getAttribute("r:embed")];
+                      if (target) {
+                        var i = h("img");
+                        i.setAttribute("data-zip", target);
+                        box.append(i);
+                      }
+                    });
+                    n = out.length + 1;
+                    out.push(chapter(name, n - 1, n + ". " + (lines[0] || "投影片"), box.innerHTML, lines.join("\n")));
+                  case 3:
+                    return _context18.a(2);
+                }
+              }, _loop3);
+            });
+            _iterator4.s();
+          case 5:
+            if ((_step4 = _iterator4.n()).done) {
+              _context19.n = 7;
+              break;
+            }
+            return _context19.d(_regeneratorValues(_loop3()), 6);
+          case 6:
+            _context19.n = 5;
+            break;
+          case 7:
+            _context19.n = 9;
+            break;
+          case 8:
+            _context19.p = 8;
+            _t36 = _context19.v;
+            _iterator4.e(_t36);
+          case 9:
+            _context19.p = 9;
+            _iterator4.f();
+            return _context19.f(9);
+          case 10:
+            return _context19.a(2, out);
+        }
+      }, _callee16, null, [[4, 8, 9, 10]]);
+    }));
+    return _readPptx.apply(this, arguments);
+  }
+  function setFull(on) {
+    $("dev").classList.toggle("full", on);
+    render();
+  }
+  $("view").addEventListener("click", function (e) {
+    if (!open || e.target.closest("a,button,input,select")) return;
+    var r = $("view").getBoundingClientRect(),
+      x = (e.clientX - r.left) / r.width;
+    if (x < 0.33) move(-1);else if (x > 0.67) move(1);else setFull(!$("dev").classList.contains("full"));
+  });
+  $("back").addEventListener("click", function () {
+    if ($("dev").classList.contains("full")) setFull(false);
+  });
+  function bookStore(value) {
+    return new Promise(function (ok) {
+      if (!window.indexedDB) return ok();
+      var req = indexedDB.open("x4books", 1);
+      req.onupgradeneeded = function () {
+        return req.result.createObjectStore("b");
+      };
+      req.onerror = function () {
+        return ok();
+      };
+      req.onsuccess = function () {
+        var st = req.result.transaction("b", value ? "readwrite" : "readonly").objectStore("b");
+        var r = value ? st.put(value, "last") : st.get("last");
+        r.onsuccess = function () {
+          return ok(r.result);
+        };
+        r.onerror = function () {
+          return ok();
+        };
+      };
+    });
+  }
+  function openBook(_x10, _x11) {
+    return _openBook.apply(this, arguments);
+  }
+  function _openBook() {
+    _openBook = _asyncToGenerator(_regenerator().m(function _callee17(buf, name) {
+      var ext, list, last, _t37, _t38, _t39;
+      return _regenerator().w(function (_context20) {
+        while (1) switch (_context20.n) {
+          case 0:
+            ext = name.split(".").pop().toLowerCase();
+            if (!(ext === "epub")) {
+              _context20.n = 2;
+              break;
+            }
+            _context20.n = 1;
+            return readEpub(buf, name);
+          case 1:
+            _t37 = _context20.v;
+            _context20.n = 9;
+            break;
+          case 2:
+            if (!(ext === "pdf")) {
+              _context20.n = 4;
+              break;
+            }
+            _context20.n = 3;
+            return readPdf(buf, name);
+          case 3:
+            _t38 = _context20.v;
+            _context20.n = 8;
+            break;
+          case 4:
+            if (!(ext === "pptx")) {
+              _context20.n = 6;
+              break;
+            }
+            _context20.n = 5;
+            return readPptx(buf, name);
+          case 5:
+            _t39 = _context20.v;
+            _context20.n = 7;
+            break;
+          case 6:
+            _t39 = readTxt(buf, name);
+          case 7:
+            _t38 = _t39;
+          case 8:
+            _t37 = _t38;
+          case 9:
+            list = _t37;
+            if (list.length) {
+              _context20.n = 10;
+              break;
+            }
+            throw new Error("沒有可讀的內容");
+          case 10:
+            book = list;
+            open = null;
+            sel = 0;
+            $("q").value = "";
+            $("mode").value = "book";
+            last = load_("last:" + name, 0);
+            if (book[last]) sel = last;
+            render();
+            status(name + (/\.txt$/i.test(name) ? "（編碼：" + encUsed + "）" : ""));
+          case 11:
+            return _context20.a(2);
+        }
+      }, _callee17);
+    }));
+    return _openBook.apply(this, arguments);
+  }
+  $("book").onchange = function () {
+    var _ref3 = _asyncToGenerator(_regenerator().m(function _callee(e) {
+      var file, buf, _t2;
+      return _regenerator().w(function (_context) {
+        while (1) switch (_context.p = _context.n) {
+          case 0:
+            file = e.target.files[0];
+            e.target.value = "";
+            if (file) {
+              _context.n = 1;
+              break;
+            }
+            return _context.a(2);
+          case 1:
+            status("開啟中…");
+            _context.p = 2;
+            _context.n = 3;
+            return readBuf(file);
+          case 3:
+            buf = _context.v;
+            _context.n = 4;
+            return openBook(buf, file.name);
+          case 4:
+            _context.n = 5;
+            return bookStore({
+              buf: buf,
+              name: file.name
+            });
+          case 5:
+            _context.n = 7;
+            break;
+          case 6:
+            _context.p = 6;
+            _t2 = _context.v;
+            status("無法開啟：" + _t2.message);
+          case 7:
+            return _context.a(2);
+        }
+      }, _callee, null, [[2, 6]]);
+    }));
+    return function (_x12) {
+      return _ref3.apply(this, arguments);
+    };
+  }();
+  $("mode").addEventListener("change", _asyncToGenerator(_regenerator().m(function _callee2() {
+    var saved;
+    return _regenerator().w(function (_context2) {
+      while (1) switch (_context2.n) {
+        case 0:
+          if (!($("mode").value !== "book" || book.length)) {
+            _context2.n = 1;
+            break;
+          }
+          return _context2.a(2);
+        case 1:
+          _context2.n = 2;
+          return bookStore();
+        case 2:
+          saved = _context2.v;
+          if (saved) openBook(saved.buf, saved.name);else status("請按「開啟電子書」");
+        case 3:
+          return _context2.a(2);
+      }
+    }, _callee2);
+  })));
+  function turnChapter(d) {
+    if (!open.book) return false;
+    var edge = d > 0 ? page >= pages() - 1 : page <= 0;
+    var next = vis[sel + d];
+    if (!edge || !next) return false;
+    sel += d;
+    show();
+    if (d < 0) {
+      resume = 0.999;
+      restore();
+      turn();
+    }
+    return true;
+  }
+  $("prev").onclick = function () {
+    return move(-1);
+  };
+  $("next").onclick = function () {
+    return move(1);
+  };
+  $("back").onclick = function () {
+    open = null;
+    status("");
+    render();
+  };
+  $("ok").onclick = function () {
+    if (open) {
+      original = !original;
+      page = 0;
+      status(original ? "原文" : "");
+      render();
+    } else if (vis[sel]) show();
+  };
+  $("toggle").onclick = function () {
+    $("menu").hidden = !$("menu").hidden;
+    render();
+  };
+  $("lang").onchange = function () {
+    lang = $("lang").value;
+    save("lang", lang);
+    render();
+  };
+  var size = function size(d) {
+    fs = Math.max(14, Math.min(28, fs + d));
+    save("fs", fs);
+    page = 0;
+    render();
+  };
+  $("small").onclick = function () {
+    return size(-2);
+  };
+  $("big").onclick = function () {
+    return size(2);
+  };
+  $("inv").onclick = function () {
+    return save("inv", document.body.classList.toggle("inv"));
+  };
+  $("reload").onclick = refresh;
+  $("feed").onchange = function () {
+    $("mode").value = "all";
+    refresh();
+  };
+  function options() {
+    var _$;
+    _callSpread((_$ = $("feed")).replaceChildren, _$, _toConsumableArray(feeds.map(function (f, i) {
+      return new Option(f.name, i);
+    })));
+  }
+  $("add").onclick = function () {
+    var url = prompt("RSS 網址（https）");
+    if (!url || !/^https:\/\//.test(url)) return;
+    var l = prompt("內容語言代碼（例如 en、zh-TW、ja）", "en") || "en";
+    feeds.push({
+      name: new URL(url).hostname,
+      url: url,
+      lang: l
+    });
+    save("feeds", feeds);
+    options();
+    $("feed").value = feeds.length - 1;
+    refresh();
+  };
+  $("star").onclick = function () {
+    var it = open || vis[sel];
+    if (!it) return;
+    stars[it.id] ? delete stars[it.id] : stars[it.id] = _objectSpread(_objectSpread({}, it), {}, {
+      lang: it.lang || cur().lang
+    });
+    save("stars", stars);
+    status(stars[it.id] ? "已收藏" : "已取消收藏");
+    if (!open) render();
+  };
+  $("txt").onclick = function () {
+    var list = open ? [open] : Object.values(stars);
+    if (!list.length) return status("請先收藏或開啟文章");
+    var a = h("a");
+    a.href = URL.createObjectURL(new Blob([list.map(function (i) {
+      return "".concat(i.title, "\n\n").concat(i.text, "\n\n").concat(i.link);
+    }).join("\n\n----\n\n")], {
+      type: "text/plain;charset=utf-8"
+    }));
+    a.download = "rss-x4.txt";
+    a.click();
+    setTimeout(function () {
+      return URL.revokeObjectURL(a.href);
+    }, 1e3);
+  };
+  $("file").onchange = function () {
+    var _ref5 = _asyncToGenerator(_regenerator().m(function _callee3(e) {
+      var xml, list, _t3;
+      return _regenerator().w(function (_context3) {
+        while (1) switch (_context3.p = _context3.n) {
+          case 0:
+            _context3.p = 0;
+            _context3.n = 1;
+            return e.target.files[0].text();
+          case 1:
+            xml = _context3.v;
+            _context3.n = 2;
+            return parse(xml);
+          case 2:
+            list = _context3.v;
+            seq++;
+            items = list;
+            open = null;
+            sel = 0;
+            save("xml:" + cur().url, xml);
+            status("已匯入");
+            render();
+            _context3.n = 4;
+            break;
+          case 3:
+            _context3.p = 3;
+            _t3 = _context3.v;
+            status("無效的 RSS 檔");
+          case 4:
+            return _context3.a(2);
+        }
+      }, _callee3, null, [[0, 3]]);
+    }));
+    return function (_x13) {
+      return _ref5.apply(this, arguments);
+    };
+  }();
+  addEventListener("keydown", function (e) {
+    var id = {
+      ArrowLeft: "prev",
+      ArrowUp: "prev",
+      ArrowRight: "next",
+      ArrowDown: "next",
+      Escape: "back",
+      Enter: "ok"
+    }[e.key];
+    if (id && !e.target.closest("input,select,button,a")) $(id).click();
+  });
+  var x0 = 0;
+  $("view").ontouchstart = function (e) {
+    return x0 = e.touches[0].clientX;
+  };
+  $("view").ontouchend = function (e) {
+    var d = e.changedTouches[0].clientX - x0;
+    if (Math.abs(d) > 50) {
+      if (open) move(d < 0 ? 1 : -1);else move((d < 0 ? 1 : -1) * perPage());
+    }
+  };
+  addEventListener("resize", render);
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden && !open && Date.now() - loaded > 9e5) refresh();
+  });
+  document.body.classList.toggle("inv", load_("inv", false));
+  $("q").oninput = $("mode").onchange = function () {
+    open = null;
+    sel = 0;
+    render();
+  };
+  $("allread").onclick = function () {
+    items.forEach(function (i) {
+      return read.add(i.id);
+    });
+    save("read", _toConsumableArray(read).slice(-500));
+    open = null;
+    render();
+    status("已全部標為已讀");
+  };
+  $("lh").onclick = function () {
+    lh = lh >= 2 ? 1.4 : +(lh + 0.3).toFixed(1);
+    save("lh", lh);
+    render();
+  };
+  var FONTS = {
+    serif: '"Noto Serif TC","Songti TC","PMingLiU","MingLiU",serif',
+    sans: '"PingFang TC","Heiti TC","Microsoft JhengHei","Noto Sans TC",sans-serif',
+    kai: '"Kaiti TC","BiauKai","DFKai-SB","KaiTi",serif',
+    round: '"Yuanti TC","Hiragino Maru Gothic ProN","Microsoft JhengHei UI","Noto Sans TC",sans-serif',
+    mono: '"Menlo","Consolas","Noto Sans Mono CJK TC",monospace'
+  };
+  var fontKey = load_("font", "serif");
+  if (!FONTS[fontKey]) fontKey = "serif";
+  var applyFont = function applyFont() {
+    return document.documentElement.style.setProperty("--ff", FONTS[fontKey]);
+  };
+  applyFont();
+  $("font").value = fontKey;
+  $("font").onchange = function () {
+    fontKey = $("font").value;
+    save("font", fontKey);
+    applyFont();
+    page = 0;
+    render();
+  };
+  $("enc").onchange = function () {
+    encKey = $("enc").value;
+    if (lastTxt) openBook(lastTxt.buf, lastTxt.name).catch(function (e) {
+      return status("無法開啟：" + e.message);
+    });else status("下次開啟文字檔時套用");
+  };
+  var reselect = function reselect(i) {
+    save("feeds", feeds);
+    options();
+    $("feed").value = i;
+    refresh();
+  };
+  $("up").onclick = function () {
+    var i = +$("feed").value;
+    if (!i) return;
+    var _ref6 = [feeds[i], feeds[i - 1]];
+    feeds[i - 1] = _ref6[0];
+    feeds[i] = _ref6[1];
+    reselect(i - 1);
+  };
+  $("del").onclick = function () {
+    if (feeds.length < 2 || !confirm("刪除「".concat(cur().name, "」？"))) return;
+    feeds.splice(+$("feed").value, 1);
+    reselect(0);
+  };
+  var esc = function esc(t) {
+    return String(t).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, "").replace(/[&<>"]/g, function (c) {
+      return {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;"
+      }[c];
+    });
+  };
+  function download(blob, name) {
+    var a = h("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    a.click();
+    setTimeout(function () {
+      return URL.revokeObjectURL(a.href);
+    }, 1e3);
+  }
+  $("opmlout").onclick = function () {
+    return download(new Blob(["<?xml version=\"1.0\" encoding=\"UTF-8\"?><opml version=\"2.0\"><head><title>RSS</title></head><body>".concat(feeds.map(function (f) {
+      return "<outline type=\"rss\" text=\"".concat(esc(f.name), "\" xmlUrl=\"").concat(esc(f.url), "\" language=\"").concat(esc(f.lang), "\"/>");
+    }).join(""), "</body></opml>")]), "feeds.opml");
+  };
+  $("opmlin").onchange = function () {
+    var _ref7 = _asyncToGenerator(_regenerator().m(function _callee4(e) {
+      var d, n, i, _t4, _t5;
+      return _regenerator().w(function (_context4) {
+        while (1) switch (_context4.n) {
+          case 0:
+            _t4 = new DOMParser();
+            _t5 = _t4.parseFromString;
+            _context4.n = 1;
+            return e.target.files[0].text();
+          case 1:
+            d = _t5.call(_t4, _context4.v, "text/xml");
+            n = 0;
+            d.querySelectorAll("outline[xmlUrl]").forEach(function (o) {
+              var url = o.getAttribute("xmlUrl");
+              if (!/^https:\/\//.test(url) || feeds.some(function (f) {
+                return f.url === url;
+              })) return;
+              feeds.push({
+                url: url,
+                name: o.getAttribute("text") || new URL(url).hostname,
+                lang: o.getAttribute("language") || "en"
+              });
+              n++;
+            });
+            e.target.value = "";
+            save("feeds", feeds);
+            i = $("feed").value;
+            options();
+            $("feed").value = i;
+            status("已匯入 ".concat(n, " 個來源"));
+          case 2:
+            return _context4.a(2);
+        }
+      }, _callee4);
+    }));
+    return function (_x14) {
+      return _ref7.apply(this, arguments);
+    };
+  }();
+  $("epub").onclick = _asyncToGenerator(_regenerator().m(function _callee5() {
+    var list, zip, xml, id, name, _t6;
+    return _regenerator().w(function (_context5) {
+      while (1) switch (_context5.n) {
+        case 0:
+          list = (open ? [open] : filter()).slice(0, 50);
+          if (list.length) {
+            _context5.n = 1;
+            break;
+          }
+          return _context5.a(2, status("沒有可匯出的文章"));
+        case 1:
+          zip = new JSZip(), xml = '<?xml version="1.0" encoding="UTF-8"?>';
+          zip.file("mimetype", "application/epub+zip", {
+            compression: "STORE"
+          });
+          zip.file("META-INF/container.xml", "".concat(xml, "<container version=\"1.0\" xmlns=\"urn:oasis:names:tc:opendocument:xmlns:container\"><rootfiles><rootfile full-path=\"book.opf\" media-type=\"application/oebps-package+xml\"/></rootfiles></container>"));
+          list.forEach(function (it, i) {
+            var title = tr[lang + "|" + it.title] || it.title,
+              text = !original && tr[lang + "|" + it.text] || it.text;
+            zip.file("c".concat(i, ".xhtml"), "".concat(xml, "<html xmlns=\"http://www.w3.org/1999/xhtml\"><head><title>").concat(esc(title), "</title></head><body><h2>").concat(esc(title), "</h2>").concat(text.split("\n").map(function (p) {
+              return "<p>".concat(esc(p), "</p>");
+            }).join(""), "<p>").concat(esc(it.link), "</p></body></html>"));
+          });
+          id = "rss-" + Date.now(), name = "RSS ".concat((new Date()).toISOString().slice(0, 10));
+          zip.file("book.opf", "".concat(xml, "<package xmlns=\"http://www.idpf.org/2007/opf\" version=\"2.0\" unique-identifier=\"id\"><metadata xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><dc:identifier id=\"id\">").concat(id, "</dc:identifier><dc:title>").concat(name, "</dc:title><dc:language>").concat(lang, "</dc:language></metadata><manifest><item id=\"ncx\" href=\"toc.ncx\" media-type=\"application/x-dtbncx+xml\"/>").concat(list.map(function (_, i) {
+            return "<item id=\"c".concat(i, "\" href=\"c").concat(i, ".xhtml\" media-type=\"application/xhtml+xml\"/>");
+          }).join(""), "</manifest><spine toc=\"ncx\">").concat(list.map(function (_, i) {
+            return "<itemref idref=\"c".concat(i, "\"/>");
+          }).join(""), "</spine></package>"));
+          zip.file("toc.ncx", "".concat(xml, "<ncx xmlns=\"http://www.daisy.org/z3986/2005/ncx/\" version=\"2005-1\"><head><meta name=\"dtb:uid\" content=\"").concat(id, "\"/></head><docTitle><text>").concat(name, "</text></docTitle><navMap>").concat(list.map(function (it, i) {
+            return "<navPoint id=\"n".concat(i, "\" playOrder=\"").concat(i + 1, "\"><navLabel><text>").concat(esc(tr[lang + "|" + it.title] || it.title), "</text></navLabel><content src=\"c").concat(i, ".xhtml\"/></navPoint>");
+          }).join(""), "</navMap></ncx>"));
+          _t6 = download;
+          _context5.n = 2;
+          return zip.generateAsync({
+            type: "blob",
+            mimeType: "application/epub+zip"
+          });
+        case 2:
+          _t6(_context5.v, "rss-x4.epub");
+        case 3:
+          return _context5.a(2);
+      }
+    }, _callee5);
+  }));
+  _asyncToGenerator(_regenerator().m(function _callee6() {
+    var _iterator, _step, _loop, _t7, _t8, _t9, _t0, _t1;
+    return _regenerator().w(function (_context7) {
+      while (1) switch (_context7.p = _context7.n) {
+        case 0:
+          _context7.p = 0;
+          _t7 = _createForOfIteratorHelper;
+          _t8 = JSON;
+          _t9 = _t8.parse;
+          _context7.n = 1;
+          return get("feeds.json?t=" + Date.now());
+        case 1:
+          _iterator = _t7(_t9.call(_t8, _context7.v));
+          _context7.p = 2;
+          _loop = _regenerator().m(function _loop() {
+            var f, mine;
+            return _regenerator().w(function (_context6) {
+              while (1) switch (_context6.n) {
+                case 0:
+                  f = _step.value;
+                  mine = feeds.find(function (x) {
+                    return x.url === f.url;
+                  });
+                  mine ? Object.assign(mine, f) : feeds.push(f);
+                case 1:
+                  return _context6.a(2);
+              }
+            }, _loop);
+          });
+          _iterator.s();
+        case 3:
+          if ((_step = _iterator.n()).done) {
+            _context7.n = 5;
+            break;
+          }
+          return _context7.d(_regeneratorValues(_loop()), 4);
+        case 4:
+          _context7.n = 3;
+          break;
+        case 5:
+          _context7.n = 7;
+          break;
+        case 6:
+          _context7.p = 6;
+          _t0 = _context7.v;
+          _iterator.e(_t0);
+        case 7:
+          _context7.p = 7;
+          _iterator.f();
+          return _context7.f(7);
+        case 8:
+          save("feeds", feeds);
+          _context7.n = 10;
+          break;
+        case 9:
+          _context7.p = 9;
+          _t1 = _context7.v;
+        case 10:
+          options();
+          $("lang").value = lang;
+          refresh();
+        case 11:
+          return _context7.a(2);
+      }
+    }, _callee6, null, [[2, 6, 7, 8], [0, 9]]);
+  }))();
+})();
 </script>
 </body>
 </html>
